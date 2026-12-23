@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Notebook Google Colab no te papa’i i te reo Tapone no roto mai i te audio e te video ma te Third Intelligence **Haas-ja-v1.0**.
+Puta Google Colab no te pāpa'i i te haruru e te video Tāpōnē mā te **Haas-ja-v1.5** no Third Intelligence.
 
-[![Tatara i Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ty.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ty.ipynb)
 
-## Te mau aravihi
+## Mau Huru Ohipa
 
-- **Aita e aufau:** E tere i nia i te GPU runtime tamoni ore a Google Colab.
-- **ASR reo Tapone:** E faaohipa i [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), e model e fatata 0.6B parameter no te ite i te reo Tapone.
-- **Vitiviti:** E nehenehe te transcription e rave vitiviti.
-- **Mau tapao papa’i:** E horoa te model i te mau tapao papa’i reo Tapone i mana’ohia.
-- **Mau taime e subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Raveraa file roa:** E nehenehe atoa e rave i te mau file audio e video roa.
-- **Tauturu Google Drive:** Upload tia i te mau file e aore ra taio mai roto mai i Google Drive; e nehenehe te ZIP hopea e haaputu i Drive ia hinaarohia.
-- **Mau output rau:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest e ZIP.
+- **Tāmoni 'ore:** E tere i ni'a i te GPU runtime tāmoni 'ore o Google Colab.
+- **ASR Tāpōnē:** E fa'aohipa i te [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Mau huru pāpa'ira'a:** Mā'iti i rotopū i te `intended` (mātāmua) 'e te `verbatim`.
+- **Focus mode:** Tu'u mai i hō'ē haruru hi'ora'a (0.5–60 s) o hō'ē ta'ata parau no te pāpa'i i tāna noa parau.
+- **Pu'e parau ta'a 'ē:** Ha'apūai i te mau i'oa e te mau parau 'ihi.
+- **Mātini vitiviti (mā'itira'a):** `USE_FAST_ENGINE` e `False` i te mātāmua; i ni'a i Colab T4 ~2 miniti te compilation mātāmua.
+- **Mau tāpa'o taime e te subtitles:** E hāmani te `subtitle` i te SRT; e tāpo'i te `none` i te taime.
+- **Mau pu'e roa:** E tūru ato'a i te mau pu'e haruru e video roa.
+- **Tūru Google Drive:** Tu'u 'āfaro 'aore rā tai'o mai Google Drive; e nehenehe e tāpe'a i te ZIP i ni'a i Drive.
+- **Mau huru pu'e e rave rahi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest 'e ZIP.
 
-## Te faaohiparaa
+## Huru Fa'aohipara'a
 
-1. Ma’iti `INPUT_MODE` i roto i **1. Mau faanahoraa** e taui i te tahi atu mau faanahoraa ia titauhia.
-2. Ma’iti **Runtime → Run all**.
-3. Ia `INPUT_MODE = "upload"`, ma’iti i te mau file i roto i **2. Ma’itiraa file / faatira Google Drive**.
-4. E download aunoa te ZIP hopea i muri a’e i te raveraa.
+1. Mā'iti i te `INPUT_MODE` i roto i **1. Settings**.
+2. Mā'iti **Runtime → Run all**.
+3. Mā te `INPUT_MODE = "upload"`, mā'iti i te mau pu'e i roto i **2. File selection / Google Drive mount**.
+4. E tīkihia mai te ZIP i muri a'e i te otira'a.
 
-## Mau mode taime
+## Huru pāpa'ira'a, focus mode 'e pu'e parau ta'a 'ē
 
-- `none`: aita e parau no te taime.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (mātāmua) pāpa'ira'a mā; `verbatim` mai tei parauhia.
+- `USE_FAST_ENGINE`: mai te peu `True`, e fa'a'ora i te `haas_asr.fast.accelerate(model)` (`False` mātāmua).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: vaiiho 'ia pāpū 'ore no te tu'u 0.5–60 s i te tuha'a 2, 'aore rā pāpa'i i te 'ē'a MyDrive.
+- `CUSTOM_VOCABULARY`: pāpa'i `Term=reading1,reading2; Term2=reading` (`=reading` mā'itira'a).
+
+## Mau huru taime
+
+- `none`: 'aore e parau no te taime.
+- `subtitle`: SRT ma te taime o te mau tuha'a.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+E fa'aohipa noa te Haas-ja-v1.5 i te TDT; 'aore e CTC.
 
-## Mau file roa
+## Mau pu'e roa
 
-`CHUNK_SECONDS` e faatere i te roaraa o te chunk o roto no te mau file roa. Te mau faito rahi e faaiti i te mau otia e e tape’a rahi atu i te context, tera râ e teimaha atu te inference tataitahi e e nehenehe e faaohipa rahi atu i te GPU memory. Te mau faito iti e mama ai te inference tataitahi tera râ e faatupu rahi atu i te mau otia, e nehenehe hoi e haafifi i te iteraa i reira. E maitai te default i te rahiraa o te taime.
+E fa'atere te `CHUNK_SECONDS` i te roara'a o te mau tuha'a i roto. E maita'i te nūmera mātāmua i te rahira'a o te taime.
 
-## UI i hurihia
+## UI i roto i te mau reo rau
 
-Te model ASR iho **no te reo Tapone ana’e**. Te huriraa o README e te UI Colab e tapo'i i te **183 reo ISO 639 Set 1 e faaohipahia nei** (`sh` tahito aita e tapirihia).
+Te model ASR iho no te **reo Tāpōnē ana'e**. Te hurira'a o README e Colab UI e tāpo'i i te **mau reo 183 ato'a o ISO 639 Set 1** ('aore e `sh`).
 
-Te reo Beretane (`en`) te puna canonical no te huriraa. Te reo Tapone (`ja`) e huriraa tei hi'opo'ahia e e kopi i te tumu repository ei `README.md` default. Te README Tapone i te tumu **aita** e faaohipahia ei puna huriraa. Te tahi atu 181 locale e hurihia e te matini mai te reo Beretane.
+Reo Peretāne (`en`) te tumu o te hurira'a. Reo Tāpōnē (`ja`) te hurira'a hi'opo'ahia 'e te `README.md`. E 181 atu mau reo i hurihia mai te reo Peretāne.
 
-## Mau nota
+## Ha'apa'ora'a
 
-- E faaea te notebook hou te transcription mai te mea aita e GPU.
-- Te taime raveraa e ti'a i te roaraa o te input, te mau faanahoraa e te GPU ta Colab e horoa. I te hororaa matamua e download atoa i NeMo e te model fatata 1.23 GB.
-- Te audio roa e ravehia i roto i te mau chunk o roto, no reira e nehenehe te iteraa e haafifihia i pihai iho i te mau otia chunk.
+- E fa'aea te puta mai te peu 'aore e GPU.
+- E tīki mai te terera'a mātāmua i te NeMo 'e te model (~1.29 GB).
+- E ravera'ahia te haruru roa nā roto i te mau tuha'a i roto.
 
-## Puna canonical e te hamaniraa
+## Tumu e te hāmanira'a
 
 Mau puna canonical e hurihia:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` te snapshot canonical i faatanohia. Te reo Tapone e faatiahia ei huriraa tei hi'opo'ahia i `locales/ja.json`, e e kopi te snapshot README i te tumu `README.md`.
+`locales/en.json` te tumu; `locales/ja.json` te hurira'a Tāpōnē hi'opo'ahia.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Te atuaturaa huriraa e taa ê ïa i te CI matauhia. Aita te feia faaohipa matauhia e te CI e hinaaro i te credentials huriraa.
+Ua taa 'ē te fa'a'āfarora'a hurira'a mai te CI.
 
-## Raihana
+## Parau Fa'ati'a
 
-Te scaffold notebook e te mau script build/check e raihana MIT. Aita te model Third Intelligence e opere-faahou-hia i ô nei e e faaterehia e **Apache-2.0**. Te mau dependency no te tahi atu mau pae e tape’a i ta ratou iho raihana.
+Tei raro a'e teie pū'ohu i te Parau Fa'ati'a MIT. E 'ore e tufa fa'ahouhia te model Third Intelligence i'ō nei e tei raro a'e i te **Apache-2.0**. Te tāpe'a nei te tahi atu mau tauiha'a i tō rātou iho parau fa'ati'a.

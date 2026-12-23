@@ -1,51 +1,60 @@
 # Haas Japanese Colab
 
-Notebook Google Colab pro trascrìere àudio e vìdeo giaponesos cun Third Intelligence **Haas-ja-v1.0**.
+Cuadernu Google Colab pro transcrìere àudio e vìdeo in giaponesu cun **Haas-ja-v1.5** de Third Intelligence.
 
-[![Aberi in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_sc.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_sc.ipynb)
 
-## Caraterìsticas
+## Funtzionalidades
 
-- **Gràtzis:** Funtzionat in su runtime GPU gràtuis de Google Colab.
-- **ASR giaponesu:** Imprea [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), unu modellu de circa 0.6B paràmetros pro su reconnoschimentu de sa boghe giaponesa.
-- **Lestru:** Sa trascritzione podet èssere elaborada lestru.
-- **Puntegiadura:** Su modellu produet puntegiadura giaponesa istimada.
-- **Marcas de tempus e sutatìtulos:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Elaboratzione de archìvios longos:** Si podent elaborare fintzas archìvios àudio e vìdeo longos.
-- **Suportu Google Drive:** Carrigade archìvios diretamente o legìdelos dae Google Drive; su ZIP de essida podet èssere sarvadu in Drive a isseberu.
-- **Prus essidas:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest e ZIP.
+- **De badas:** Funtzionat in sa GPU de badas de Google Colab.
+- **ASR giaponesu:** Impreat [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B paràmetros) cun resistèntzia mezorada a su rimore e puntegiadura.
+- **Istiles de essida:** Càmbia intre `intended` (predefinidu) e `verbatim`.
+- **Modalidade focus:** Fruni unu tretu de riferimentu (0.5–60 s) de unu faeddadori pro ti cuntzentrare subra de isse cando sas boghes si subraponent.
+- **Vocabulàriu personalizadu:** Afortiat nùmenes e tèrmines tècnicos cun leturas optzionales.
+- **Motore lestru optzionale:** `USE_FAST_ENGINE` est `False` comente predefinidu; ativa pro esecutziones longas o lotes (~2 minutos prima compilatzione in Colab T4).
+- **Marcas de tempus e sutatìtulos:** `subtitle` generat SRT cun làcanas aprossimadas de segmentos; `none` disativat su tempus.
+- **File longos:** Elaborat fintzas file longos de àudio e vìdeo.
+- **Suportu Google Drive:** Càrriga diretamente o leghe dae Google Drive; su ZIP de essida si podet sarvare in Drive.
+- **Essidas mùltiplas:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest e ZIP.
 
 ## Impreu
 
-1. Isseberade `INPUT_MODE` in **1. Impostatziones** e acomodade àteras impostatziones si faghet mestieri.
-2. Isseberade **Runtime → Run all**.
-3. Cun `INPUT_MODE = "upload"`, isseberade archìvios in **2. Isseberu de archìvios / montàgiu Google Drive**.
-4. Su ZIP de essida est iscarrigadu automaticamente a pustis chi s’elaboratzione est acabada.
+1. Sèbera `INPUT_MODE` in **1. Settings** e càmbia àteras impostatziones si serbit.
+2. Sèbera **Runtime → Run all**.
+3. Cun `INPUT_MODE = "upload"`, sèbera sos file in **2. File selection / Google Drive mount**.
+4. Su ZIP de essida benit iscarrigadu automaticamente a sa fine.
 
-## Modos de marcas de tempus
+## Istile de essida, modalidade focus e vocabulàriu personalizadu
+
+- `OUTPUT_STYLE`: `intended` (predefinidu) dat testu lìmpiu chene paràulas de prenimentu; `verbatim` transcriet paràula pro paràula.
+- `USE_FAST_ENGINE`: ativat `haas_asr.fast.accelerate(model)` cando est `True` (`False` predefinidu).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: lassa bòidu pro carrigare 0.5–60 s in sa setzione 2 o ìndica unu caminu in MyDrive (o assolutu).
+- `CUSTOM_VOCABULARY`: inserta `Term=reading1,reading2; Term2=reading` (leturas de sòlitu in kana; `=reading` est optzionale).
+
+## Modalidades de marca de tempus
 
 - `none`: peruna informatzione de tempus.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `subtitle`: SRT cun tempos aprossimados de incumintzu/fine de segmentos (no a livellu de paràula).
 
 ## Decodificadore
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 impreat solu TDT; CTC no est disponìbile.
 
-## Archìvios longos
+## File longos
 
-`CHUNK_SECONDS` controllat sa durada de sos truncones internos impreaos pro archìvios longos. Balores prus mannos disminuint sos làcanos e mantenent prus cuntestu, ma onni inferèntzia est prus pesada e podet impreare prus memòria GPU. Balores prus piticos faghent onni inferèntzia prus lèbia ma creant prus làcanos, chi podent influentare su reconnoschimentu in giru a cussos puntos. Su balore predefinidu est cussigiadu in sa majoria de sos casos.
+`CHUNK_SECONDS` controllat sa durada de sos segmentos internos pro file longos. Su valore predefinidu est cussigiadu in sa prus parte de sos casos.
 
 ## Interfache localizada
 
-Su modellu ASR in issoro est **isceti giaponesu**. Sa localizatzione de README e de s’interfache Colab coberrit totu sas **183 limbas ativas ISO 639 Set 1** (`sh` obsoletu escludidu).
+Su modellu ASR etotu est **solu pro su giaponesu**. Sa localizatzione de README e Colab UI còberit totu sas **183 limbas ativas de ISO 639 Set 1** (`sh` esclùdida).
 
-S’inglesu (`en`) est sa fonte canònica de tradutzione. Su giaponesu (`ja`) est una tradutzione revisionada e est copiadu a sa ràdighe de su repositoriu comente presentatzione predefinida `README.md`. Su README giaponesu de ràdighe **no est** impreau comente fonte de tradutzione. Sos àteros 181 locales sunt tradùidos automaticamente dae s’inglesu.
+S'inglesu (`en`) est sa fonte canònica de tradutzione. Su giaponesu (`ja`) est una tradutzione revisionada e copiada comente `README.md`. Sas àteras 181 limbas sunt traduidas dae s'inglesu.
 
 ## Notas
 
-- Su notebook si firmat in antis de sa trascritzione si no b’at una GPU a disponimentu.
-- Su tempus de elaboratzione dipendet dae sa longària de s’input, sas impostatziones e sa GPU assignada dae Colab. Sa prima esecutzione iscarrigat fintzas NeMo e su modellu de circa 1.23 GB.
-- S’àudio longu est elaboradu in truncones internos, duncas su reconnoschimentu podet èssere influentzadu in giru a sos làcanos de truncone.
+- Su cuadernu si firmat si no b'at GPU disponìbile.
+- Sa prima esecutzione iscàrrigat NeMo e su modellu (~1.29 GB).
+- S'àudio longu est elaboradu in segmentos internos, chi podet influentzare su reconnoschimentu a sas làcanas.
 
 ## Fonte canònica e generatzione
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` est su snapshot canònicu sincronizadu. Su giaponesu est mantènnidu comente tradutzione revisionada in `locales/ja.json`, e su snapshot README suo est copiadu a `README.md` in sa ràdighe.
+`locales/en.json` est sa còpia canònica sincronizada. Su giaponesu est mantènnidu in `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Sa manutentzione de sas tradutziones est separada dae su CI ordinàriu. Utentes ordinàrios e CI no ant bisòngiu de credentziales de tradutzione.
+Su mantenimentu de sas tradutziones est separadu dae sa CI ordinària.
 
-## Lissèntzia
+## Litzèntzia
 
-S’istrutura de su notebook e sos scripts build/check sunt sut a lissèntzia MIT. Su modellu Third Intelligence no est torra-distribuidu inoghe e est reguladu dae **Apache-2.0**. Sas dipendèntzias de tertzas partes mantenent sas lissèntzias issoro.
+Custu depòsitu est suta sa litzèntzia MIT. Su modellu Third Intelligence no est ridistribuidu inoghe e est suta **Apache-2.0**. Sas dipendèntzias de tertzos mantenent sas litzèntzias issoro.

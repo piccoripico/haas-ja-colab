@@ -192,10 +192,12 @@ class FullSet1Contract(unittest.TestCase):
     def test_generators_explicitly_write_lf(self) -> None:
         # Windows translates newlines in Path.write_text unless newline is set.
         for script in (
+            "apply_direct_translations.py",
             "build_languages.py",
             "build_notebooks.py",
             "build_readmes.py",
             "sync_from_english.py",
+            "translate_full_locales.py",
         ):
             tree = ast.parse((ROOT / "scripts" / script).read_text(encoding="utf-8"))
             writes = [

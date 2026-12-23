@@ -15,7 +15,7 @@ def notebook(code: str) -> dict:
 
 class HaasModelContract(unittest.TestCase):
     def test_version_fixed_and_source_repository_complete(self) -> None:
-        self.assertEqual((ROOT / "VERSION").read_text().strip(), "v1.0.0")
+        self.assertEqual((ROOT / "VERSION").read_text().strip(), "v1.5.0")
         self.assertTrue((ROOT / "scripts/build_notebooks.py").exists())
         self.assertTrue((ROOT / "scripts/build_readmes.py").exists())
         self.assertTrue((ROOT / "scripts/sync_from_english.py").exists())
@@ -28,7 +28,7 @@ class HaasModelContract(unittest.TestCase):
         for code in ("en", "ja"):
             data = notebook(code)
             self.assertEqual(len(data["cells"]), 8)
-            self.assertEqual(data["metadata"]["haas_ja_colab"]["version"], "v1.0.0")
+            self.assertEqual(data["metadata"]["haas_ja_colab"]["version"], "v1.5.0")
             for cell in data["cells"][1:]:
                 ast.parse("".join(cell["source"]))
                 self.assertIsNone(cell.get("execution_count"))
@@ -36,7 +36,7 @@ class HaasModelContract(unittest.TestCase):
 
     def test_official_model_and_no_unavailable_features(self) -> None:
         source = "\n".join("".join(c["source"]) for c in notebook("en")["cells"][1:])
-        self.assertIn('MODEL_ID = "third-intelligence/Haas-ja-v1.0"', source)
+        self.assertIn('MODEL_ID = "third-intelligence/Haas-ja-v1.5"', source)
         self.assertIn('TRANSFORMERS_VERSION = "4.57.6"', source)
         self.assertIn('os.environ["USE_TF"] = "0"', source)
         self.assertIn("haas_asr.load_model(", source)
@@ -55,7 +55,7 @@ class HaasModelContract(unittest.TestCase):
             row = json.loads(path.read_text(encoding="utf-8"))
             readme = row["readme_markdown"]
             self.assertNotIn("- ** `subtitle`", readme, path.stem)
-            self.assertIn("Haas-ja-v1.0", readme, path.stem)
+            self.assertIn("Haas-ja-v1.5", readme, path.stem)
 
     def test_input_and_zip_cells_preserved(self) -> None:
         a = notebook("en")

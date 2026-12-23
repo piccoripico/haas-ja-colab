@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** xoqoysima, Jappan audio kee video faylitte xaagu-gacsa kinni Google Colab notebook.
+Google Colab notebook Third Intelligence **Haas-ja-v1.5** xiqsitaah Japanih afih xagar kee vidiyo faylitte kitabiyya abah.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_aa.ipynb)
 
-## Fayriitte
+## Ximmooma
 
-- **Qasri maleh:** Google Colab qasri maleh GPU runtime addal taamitta.
-- **Jappan ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) xoqoysimta; tama Jappan raddi yaaxigeh 0.6B parameter takke model kinni.
-- **Sissik:** Xaagu-gacsi sissikuk abam duuda.
-- **Maqna-tamaat:** Model Jappan maqna-tamaat qiyaasak baysa.
-- **Waqti tamgitte kee subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Dheer faylitte taamisiis:** Dheer audio kee video faylitte kaaduk taamisiisam duuda.
-- **Google Drive cateena:** Faylitte beyak upload aba hinnay Google Drive kaak akri; output ZIP faxxi iyyaanah Drive addat dacrisam duuda.
-- **Baxaabaxsa le output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, kee ZIP.
+- **Bilaash:** Google Colab bilaash GPU runtime-il taamitah.
+- **Japanih ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) xiqsitah, 0.63B parameter-le Japanih afih yaabih model.
+- **Yewqeh suura:** `intended` (naharsi) kee `verbatim` fanat milaagimta.
+- **Focus mode:** 0.5–60 s yaabah xagar culusak inki numih yaabal dubuk kitabiyya aba.
+- **Custom vocabulary:** Migaaqitte kee teknikal qangoora maqarrisa.
+- **Sissik inference engine (doorit):** `USE_FAST_ENGINE` naharsi `False`; derre taamah fak (Colab T4-il naharsi compilation 2 minit).
+- **Wakti kee subtitle:** `subtitle` chunk waktil SRT hadlah; `none` wakti kala.
+- **Derre faylitte:** Derre xagar kee vidiyo faylitte taamitah.
+- **Google Drive:** Faylitte upload ab hinnay Google Drive-ik akri; ZIP Drive-il daanisimta.
+- **Mango yewqeh:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest kee ZIP.
 
-## Xoqoysima
+## Xiqsita inna
 
-1. **1. Settings** addal `INPUT_MODE` doori, kaaduk faxxek kalah settings massos.
-2. **Runtime → Run all** doori.
-3. `INPUT_MODE = "upload"` tekkek **2. File selection / Google Drive mount** addal faylitte doori.
-4. Taamisiis gaba kalteek output ZIP isih download takke.
+1. **1. Settings** addat `INPUT_MODE` doorit.
+2. **Runtime → Run all** doorit.
+3. `INPUT_MODE = "upload"` tekkeek, **2. File selection / Google Drive mount** addat faylitte doorit.
+4. Taama gaba kaltaah ZIP ummanih oobisima.
 
-## Timestamp mode
+## Output style, focus mode, kee custom vocabulary
 
-- `none`: waqti oyti mali.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (naharsi) filler kalah qaddo kitabiyya; `verbatim` yaaben innal.
+- `USE_FAST_ENGINE`: `True` tekkeek `haas_asr.fast.accelerate(model)` faka (naharsi `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: Section 2-il 0.5–60 s xagar upload ab, hinnay MyDrive gita culus.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` suural culus (`=reading` doorit).
+
+## Timestamp modes
+
+- `none`: wakti mayan.
+- `subtitle`: chunk waktil SRT hadlah.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 TDT dubuk xiqsitah; CTC mayan.
 
-## Dheer faylitte
+## Derre faylitte
 
-`CHUNK_SECONDS` dheer faylitteh xoqoysima internal chunk waqti xiqsisa. Kaxxa qadditte boundary dagnal xiqsisa kaaduk context dacrissa, kinnih immay inference inkih gibdi xiqsisa kaaduk GPU memory xoqoysima ossam duuda. Xiqqo qadditte inference salphisa kinnih immay boundary mango ginta, tah recognition xiqsima aracal ellecaboh duuda. Mango caalal default faxximta.
+`CHUNK_SECONDS` derre faylitte addat kurruuma waktih gid xiqta. Naharsi doorit mangom uddur kassiisima.
 
-## Baaxô afat qindaa’ime UI
+## Mango afih UI
 
-ASR model isih **Jappan qangara dubuk** kinni. README kee Colab UI localization **183 active ISO 639 Set 1 qangara** inkih (deprecated `sh` akkuk) xiqsisa.
+ASR model **Japanih af dubuk** xiqsitah. README kee Colab UI **183 active ISO 639 Set 1** afitteh hadlimteh (`sh` kalak).
 
-Ingiliz (`en`) canonical translation source kinni. Jappan (`ja`) reviewed translation kinni kaaduk default `README.md` baxsa repository root fanah copy takke. Root Jappan README **translation source akkuk maxoqoysiminna**. Kalah 181 locale Ingilizik machine-translate takke.
+Ingiliz af (`en`) naharsi source kinni. Japanih af (`ja`) cubbusen tafsira kinni, `README.md`-il gacsimta. Kalah tan 181 afitte Ingiliz afak tafsirimeh.
 
-## Qaddow
+## Kassiisitte
 
-- GPU mageytimtek notebook transcription naharal soolissa.
-- Processing waqti input dheerina, settings, kee Colab kee GPU duddah xiqsima. Naharsi run NeMo kee 1.23 GB model qiyaasak download abta.
-- Dheer audio internal chunk addal taamitta, tohih chunk boundary aracal recognition ellecaboh duuda.
+- GPU ane waytek, kitabiyya qimbissah naharat notebook soolah.
+- Naharsi gexso NeMo kee 1.29 GB model oobisima.
+- Derre xagar addat kurrumak taamitah.
 
-## Canonical source kee generation
+## Canonical source kee hadla
 
 Canonical translate takke sources:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot kinni. Jappan `locales/ja.json` addal reviewed translation akkuk dacrisan, isih README snapshot root `README.md` fanah copy takke.
+`locales/en.json` canonical snapshot kinni. `locales/ja.json` cubbusen Japanih af tafsira kinni.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ordinary CI kaak baxa kinni. Ordinary users kee CI translation credentials faxximta mali.
+Tafsira dacayri CI-k baxsa. CI kee Colab xiqsittoh tafsira API key mafaxxima.
 
 ## License
 
-Notebook scaffolding kee build/check scripts MIT license le. Third Intelligence model tama aracal redistributem mali kaaduk **Apache-2.0** gubal geytima. Third-party dependencies isih license dacrissa.
+Ta repository MIT License guba tan. Third Intelligence model akkek ma-yace, **Apache-2.0** guba tan. Gersi malkititte sinni license leh.

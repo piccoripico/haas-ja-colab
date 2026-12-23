@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook yo guhindura amajwi n'amashusho y'Ikijapani mo inyandiko ukoresheje Third Intelligence **Haas-ja-v1.0**.
+Igitabo cya Google Colab cyo kwandika amajwi n'amashusho y'Ikiyapani hakoreshejwe **Haas-ja-v1.5** ya Third Intelligence.
 
-[![Fungura muri Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_rw.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_rw.ipynb)
 
 ## Ibiranga
 
-- **Ubuntu:** Ikorera kuri GPU runtime y'ubuntu ya Google Colab.
-- **Japanese ASR:** Ikoresha [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model ifite parameters hafi 0.6B yo kumenya imvugo y'Ikijapani.
-- **Yihuta:** Transcription ishobora gukorwa vuba.
-- **Utumenyetso tw'inyandiko:** Model isohora Japanese punctuation yagereranijwe.
-- **Timestamps na subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Gutunganya files ndende:** Audio na video files ndende na zo zishobora gutunganywa.
-- **Google Drive support:** Upload files ako kanya cyangwa uzisome muri Google Drive; output ZIP ishobora kubikwa muri Drive ku bushake.
-- **Outputs nyinshi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, na ZIP.
+- **Ku buntu:** Gikorera kuri GPU runtime y'ubuntu ya Google Colab.
+- **ASR y'Ikiyapani:** Gikoresha [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) gifite ubushobozi bunoze bwo guhangana n'urusaku n'utumenyetso tw'imyandikire.
+- **Uburyo bwo gusohora:** Hitamo hagati ya `intended` (ibisanzwe) na `verbatim`.
+- **Focus mode:** Tanga ijwi ry'icyitegererezo (0.5–60 s) ry'uvuga umwe kugira ngo wibande kuri we igihe amajwi ahuriranye.
+- **Inkoranyamagambo yihariye:** Ongera imbaraga mu kumenya amazina n'amagambo ya tekiniki.
+- **Imashini yihuta (guhitamo):** `USE_FAST_ENGINE` ni `False` ku ikubitiro; kuri Colab T4 compilation ya mbere ~iminota 2.
+- **Ibihe na subtitles:** `subtitle` ikora SRT ikoresheje imipaka igereranywa; `none` ihagarika ibihe.
+- **Amadosiye maremare:** Gikora no ku madosiye maremare y'amajwi n'amashusho.
+- **Ubufasha bwa Google Drive:** Ohereza ako kanya cyangwa usome muri Google Drive; ZIP ishobora kubikwa muri Drive.
+- **Ibisohorwa byinshi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest na ZIP.
 
-## Uko ikoreshwa
+## Uko gikoreshwa
 
-1. Hitamo `INPUT_MODE` muri **1. Settings** hanyuma uhindure izindi settings niba bikenewe.
+1. Hitamo `INPUT_MODE` muri **1. Settings** maze uhindure ibindi byifuzo niba bikenewe.
 2. Hitamo **Runtime → Run all**.
-3. Iyo `INPUT_MODE = "upload"`, hitamo files muri **2. File selection / Google Drive mount**.
-4. Output ZIP ihita download nyuma y'uko processing irangiye.
+3. Na `INPUT_MODE = "upload"`, hitamo amadosiye muri **2. File selection / Google Drive mount**.
+4. ZIP iramanuka ubwayo igikorwa kirangiye.
 
-## Timestamp modes
+## Uburyo bwo gusohora, focus mode n'inkoranyamagambo
 
-- `none`: nta timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ibisanzwe) itanga inyandiko isukuye; `verbatim` yandika ijambo ku ijambo.
+- `USE_FAST_ENGINE`: igihe ari `True`, ifungura `haas_asr.fast.accelerate(model)` (`False` ku ikubitiro).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: siga ubusa kugira ngo wohereze 0.5–60 s mu gice cya 2, cyangwa wandike inzira muri MyDrive (cyangwa inzira yuzuye).
+- `CUSTOM_VOCABULARY`: andika `Term=reading1,reading2; Term2=reading` (uburyo bwo gusoma kenshi mu kana; `=reading` ni ubushake).
+
+## Uburyo bw'ibihe
+
+- `none`: nta makuru y'ibihe.
+- `subtitle`: SRT n'ibihe bigereranywa by'ibice (atari ku rwego rw'ijambo).
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 ikoresha TDT gusa; CTC ntiboneka.
 
-## Files ndende
+## Amadosiye maremare
 
-`CHUNK_SECONDS` igenzura internal chunk duration ikoreshwa kuri files ndende. Values nini zigabanya boundaries kandi zigumana context nyinshi, ariko zikomeza inference imwe iremereye kandi zishobora kongera GPU memory usage. Values nto zoroshya inference imwe ariko zigakora boundaries nyinshi, zishobora kugira ingaruka kuri recognition hafi y'aho. Default irasabwa mu bihe byinshi.
+`CHUNK_SECONDS` igenzura uburebure bw'ibice imbere. Umubare usanzwe urasabwa mu bihe byinshi.
 
-## UI yahinduwe mu ndimi
+## UI y'indimi nyinshi
 
-ASR model ubwayo ni **iy'Ikijapani gusa**. Localization ya README na Colab UI ikubiyemo **183 active ISO 639 Set 1 languages** zose (deprecated `sh` yakuweho).
+Model ya ASR ubwayo ni **y'Ikiyapani gusa**. Ubusobanuro bwa README na Colab UI burimo **indimi zose 183 zikora za ISO 639 Set 1** (udashyizemo `sh`).
 
-English (`en`) ni canonical translation source. Japanese (`ja`) ni reviewed translation kandi ikopororwa kuri repository root nka default `README.md` presentation. Root Japanese README **ntikoreshwa** nka translation source. Izindi locales 181 zose ni machine-translated zivuye muri English.
+Icyongereza (`en`) ni isoko nyamukuru y'ubusobanuro. Ikiyapani (`ja`) ni ubusobanuro bwasuzumwe kandi bukaba `README.md`. Izindi ndimi 181 zahinduwe zivuye mu Cyongereza.
 
-## Ibyitonderwa
+## Ibyo kwitondera
 
-- Notebook ihagarara mbere ya transcription niba GPU itabonetse.
-- Processing time iterwa n'uburebure bwa input, settings, na GPU Colab yaguhaye. Ku run ya mbere, NeMo na model hafi 1.23 GB na byo biradownloadwa.
-- Long audio itunganywa mu internal chunks, bityo recognition ishobora kugira ikibazo hafi ya chunk boundaries.
+- Igitabo gihagarara nta GPU ihari.
+- Ku nshuro ya mbere gimanura NeMo na model (~1.29 GB).
+- Ijwi rirerire rikorwa mu bice imbere.
 
-## Canonical source na generation
+## Isoko nyamukuru n'ikora
 
 Inkomoko nyamukuru zishobora guhindurwa:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ni synchronized canonical snapshot. Japanese ibikwa nka reviewed translation muri `locales/ja.json`, kandi README snapshot yayo ikopororwa kuri root `README.md`.
+`locales/en.json` ni isoko nyamukuru; `locales/ja.json` ni ubusobanuro bw'Ikiyapani bwasuzumwe.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance itandukanye na ordinary CI. Ordinary users na CI ntibakeneye translation credentials.
+Kubungabunga ubusobanuro bitandukanyijwe na CI isanzwe.
 
 ## Uruhushya
 
-Notebook scaffolding na build/check scripts biri MIT licensed. Third Intelligence model ntisubirwamo hano kandi igenzurwa na **Apache-2.0**. Third-party dependencies zigumana licenses zazo.
+Iki kigega kiri munsi y'uruhushya rwa MIT. Model ya Third Intelligence ntisubira gukwirakwizwa hano kandi iri munsi ya **Apache-2.0**. Ibindi bikoresho bikomeza kugira impushya zabyo.

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "notebook_template" / "Haas_Japanese_Colab.template.ipynb"
 LOCALES = ROOT / "locales"
 OUT = ROOT / "notebooks"
-VERSION = (ROOT / "VERSION").read_text().strip()
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 CANONICAL_ROW = json.loads(
     (LOCALES / f"{CANONICAL}.json").read_text(encoding="utf-8")
 )
@@ -31,7 +31,7 @@ def load(code: str) -> dict:
     return json.loads((LOCALES / f"{code}.json").read_text(encoding="utf-8"))
 
 
-def render(code: str) -> dict | None:
+def render(code: str, template: dict | None = None) -> dict | None:
     if code == CANONICAL:
         return None
     locale = load(code)
@@ -40,7 +40,8 @@ def render(code: str) -> dict | None:
     if locale.get("canonical_source_sha256") != CANONICAL_HASH:
         return None
 
-    nb = copy.deepcopy(json.loads(TEMPLATE.read_text(encoding="utf-8")))
+    base = template if template is not None else json.loads(TEMPLATE.read_text(encoding="utf-8"))
+    nb = copy.deepcopy(base)
     placeholders = locale["placeholders"]
     for cell in nb["cells"]:
         source = text(cell).replace("{{LANG}}", code)
@@ -80,9 +81,10 @@ def main() -> None:
         if path.name != canonical_name:
             path.unlink()
 
+    template = json.loads(TEMPLATE.read_text(encoding="utf-8"))
     count = 1
     for code in LANGUAGES:
-        nb = render(code)
+        nb = render(code, template=template)
         if nb is None:
             continue
         path = OUT / f"Haas_Japanese_Colab_{code}.ipynb"

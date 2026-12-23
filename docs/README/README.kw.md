@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Notebook Google Colab rag treuskrifa son ha gwydhyow Japanek gans Third Intelligence **Haas-ja-v1.0**.
+Lyver-nodennow Google Colab rag treuskrifa son ha gwydhyow Japanek gans **Haas-ja-v1.5** dhyworth Third Intelligence.
 
-[![Ygeri yn Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kw.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kw.ipynb)
 
-## Gallosow
+## Nasyow
 
-- **Rydh:** Redya war runtime GPU rydh Google Colab.
-- **ASR Japanek:** Devnydhya [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model a-dro dhe 0.6B parametrow rag aswon lavar Japanek.
-- **Syger:** Gallos yw gul an treuskrif yn uskis.
-- **Poyntya:** An model a dhispleg poyntya Japanek ragwelys.
-- **Amsernodow ha islavarow:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Oberyans restrennow hir:** Gallos yw oberi restrennow son ha gwydhyow hir ynwedh.
-- **Skoodhyans Google Drive:** Ughkarga restrennow yn unnfordh po redya anedha dhyworth Google Drive; gallos yw gwitha an ZIP askorrans yn Drive mar mynner.
-- **Askorransow liesek:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ha ZIP.
+- **Heb kost:** Yma ow resek war GPU heb kost Google Colab.
+- **ASR Japanek:** Yma ow kul devnydh a [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B paramedrow) gans gwell gorthtro orth tros ha poyntyans.
+- **Stylyow eskorrans:** Chanjya ynter `intended` (defowt) ha `verbatim`.
+- **Modh fokus:** Profya klipp derivadow 0.5–60 s a unn kowsyas rag fokusya warno pan yw levow war-barth.
+- **Gerva bersonel:** Krevhe henwyn ha termow teknek gans redyansow dewisek.
+- **Jynn uskis dewisek:** `USE_FAST_ENGINE` yw `False` dre dhefowt; galosegi rag ober hir po bagasow (~2 vynysen kynsa kompylyans war Colab T4).
+- **Stampyow termyn hag is-titlow:** `subtitle` a wra SRT gans oryon ogas a dharnow; `none` a dhifun termyn.
+- **Restrennow hir:** Yma ow skoodhya restrennow hir a son ha gwydhyow.
+- **Skoodhyans Google Drive:** Ughkarga yn teythyek po redya dhyworth Google Drive; an ZIP a yll bos gwithys yn Drive.
+- **Meur a eskorransow:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ha ZIP.
 
 ## Devnydh
 
-1. Dewis `INPUT_MODE` yn **1. Settyansow** ha chanjya settyansow erel mar res.
+1. Dewis `INPUT_MODE` yn **1. Settings** ha chanjya settyansow erel mar pydh edhom.
 2. Dewis **Runtime → Run all**.
-3. Gans `INPUT_MODE = "upload"`, dewis restrennow yn **2. Dewis restrenn / mountya Google Drive**.
-4. An ZIP askorrans a vydh iskargeth yn awtomatek wosa an oberyans.
+3. Gans `INPUT_MODE = "upload"`, dewis restrennow yn **2. File selection / Google Drive mount**.
+4. An ZIP eskorrans a vydh iskergys yn awtomatek wosa an ober.
 
-## Modhow amsernod
+## Styl eskorrans, modh fokus ha gerva bersonel
 
-- `none`: data amser vyth.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (defowt) a re tekst glan heb geryow leunhe; `verbatim` a dreuskrif ger-worth-ger.
+- `USE_FAST_ENGINE`: galosegi `haas_asr.fast.accelerate(model)` pan yw `True` (`False` dre dhefowt).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: gasa gwag rag ughkarga 0.5–60 s yn rann 2 po ri hyns yn MyDrive (po hyns leun).
+- `CUSTOM_VOCABULARY`: entra `Term=reading1,reading2; Term2=reading` (redyansow yn kana dell yw usys; `=reading` yw dewisek).
 
-## Decoder
+## Modhow stamp termyn
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: heb kedhlow termyn.
+- `subtitle`: SRT gans termynyow dalleth/diwedh ogas a dharnow (nag yn level ger).
+
+## Dekodyer
+
+Haas-ja-v1.5 a wra devnydh a TDT yn unnik; nyns yw CTC kavadow.
 
 ## Restrennow hir
 
-`CHUNK_SECONDS` a dhyghtya hirder an chunk a-devnydhir yn an-kres rag restrennow hir. Gwerthow brassa a lehe rannow ha a with moy a destenn, mes a wra pub inference moy posek hag a yll devnydhya moy kov GPU. Gwerthow byhan a wra pub inference esya mes a wra moy a rannow, hag an re ma a yll bos posek dhe aswonnans yn ogas dhe’n poyntys. An gwerth defowt a wra talvos yn an liesa kasow.
+`CHUNK_SECONDS` a rewlya hirder an darnow a-ji rag restrennow hir. An defowt yw komendys yn brassa rann a gasow.
 
-## UI leel
+## Ynterfas leelhes
 
-An model ASR y honan yw **Japanek hepken**. Leelheans an README ha UI Colab a wra kudha oll an **183 taves ISO 639 Set 1 oberys** (`sh` koselhes a-dhiawel).
+An model ASR y honan yw **rag Japanek yn unnik**. Leelheans README ha Colab UI a gudh oll an **183 yeth weythresek yn ISO 639 Set 1** (heb `sh`).
 
-Sowsnek (`en`) yw an pennfenten canonical rag treusheans. Japanek (`ja`) yw treusheans adolygyes hag a vydh kopyes dhe wris an repository avel displegyans defowt `README.md`. README Japanek an wris **na vydh** devnydhys avel pennfenten treusheans. An 181 locale arall a vydh treusys dre beythin dhyworth Sowsnek.
+Sowsnek (`en`) yw an fenten treylyans ganonek. Japanek (`ja`) yw treylyans hwithrys ha kopies avel `README.md`. An 181 yeth aral yw treylys dhyworth Sowsnek.
 
-## Notennow
+## Nodennow
 
-- An notebook a hedha kyns treuskrifa mar nyns eus GPU kavadow.
-- An termyn oberyans a omgelwel orth hirder an input, an settyansow ha'n GPU roys gans Colab. An kensa redyans a iskarg ynwedh NeMo ha'n model a-dro dhe 1.23 GB.
-- Son hir a vydh oberys yn chunkow yn an-kres, hag y fydh possybyl dhe aswonnans bos effeythys yn ogas dhe rannow chunk.
+- An lyver-nodennow a hedha mar nyns eus GPU kavadow.
+- An kynsa resek a iskarg NeMo ha'n model (~1.29 GB).
+- Son hir yw oberys yn darnow a-ji.
 
-## Pennfenten canonical ha genesans
+## Fenten ganonek ha dinythyans
 
 Pennfentenow canonical treusadow:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` yw an snapshot canonical synkronys. Japanek yw gwithys avel treusheans adolygyes yn `locales/ja.json`, hag y snapshot README a vydh kopyes dhe wris `README.md`.
+`locales/en.json` yw an kopi ganonek. Japanek yw gwithys yn `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Dalyans treusheans yw diblans dhyworth CI gnasek. Nyns eus res dhe devnydhoryon gnasek na CI kavos kredensyals treusheans.
+Mentena treylyansow yw dibarow dhyworth CI usadow.
 
-## Lysens
+## Leshyans
 
-Scaffold an notebook ha scriptow build/check yw lysensys MIT. An model Third Intelligence na vydh dasrannys omma hag yw gouvernys gans **Apache-2.0**. Dependensow parti tressa a with aga lysensow aga honan.
+An gwithva ma yw yn-dann an leshyans MIT. Nyns yw model Third Intelligence daslesys omma ha yma yn-dann **Apache-2.0**. Tredhe-parti krestennow a with aga leshyansow aga honan.

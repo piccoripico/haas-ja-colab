@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Notebook Google Colab untuk mentranskripsikan audio dan video bahasa Jepang dengan Third Intelligence **Haas-ja-v1.0**.
+Notebook Google Colab untuk mentranskripsi audio dan video berbahasa Jepang dengan **Haas-ja-v1.5** dari Third Intelligence.
 
-[![Buka di Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_id.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_id.ipynb)
 
 ## Fitur
 
-- **Gratis:** Berjalan pada runtime GPU gratis Google Colab.
-- **ASR bahasa Jepang:** Menggunakan [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model sekitar 0,6 miliar parameter untuk pengenalan ucapan bahasa Jepang.
-- **Cepat:** Transkripsi dapat diproses dengan cepat.
-- **Tanda baca:** Model menghasilkan perkiraan tanda baca bahasa Jepang.
-- **Timestamp dan subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Pemrosesan file panjang:** File audio dan video panjang juga dapat diproses.
-- **Dukungan Google Drive:** Unggah file secara langsung atau baca dari Google Drive; ZIP keluaran dapat disimpan ke Drive secara opsional.
-- **Beragam keluaran:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, dan ZIP.
+- **Gratis:** Berjalan di runtime GPU gratis Google Colab.
+- **ASR Bahasa Jepang:** Menggunakan [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameter) dengan ketahanan kebisingan dan tanda baca yang ditingkatkan.
+- **Gaya keluaran:** Pilih antara `intended` (bawaan) dan `verbatim`.
+- **Mode fokus:** Berikan klip referensi 0.5–60 detik dari satu pembicara untuk berfokus padanya saat suara tumpang tindih.
+- **Kosakata kustom:** Tingkatkan pengenalan nama dan istilah teknis dengan cara baca opsional.
+- **Mesin cepat opsional:** `USE_FAST_ENGINE` bernilai `False` secara bawaan; aktifkan untuk file panjang atau batch (~2 menit kompilasi pertama di Colab T4).
+- **Penanda waktu dan takarir:** `subtitle` menghasilkan SRT dengan batas segmen perkiraan; `none` menonaktifkan penanda waktu.
+- **Pemrosesan file panjang:** Mendukung file audio dan video berdurasi panjang.
+- **Dukungan Google Drive:** Unggah langsung atau baca dari Google Drive; ZIP keluaran dapat disimpan ke Drive.
+- **Berbagai keluaran:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, dan ZIP.
 
-## Penggunaan
+## Cara Penggunaan
 
-1. Pilih `INPUT_MODE` di **1. Pengaturan** dan sesuaikan pengaturan lain jika diperlukan.
+1. Pilih `INPUT_MODE` di **1. Settings** dan sesuaikan pengaturan lain jika perlu.
 2. Pilih **Runtime → Run all**.
-3. Dengan `INPUT_MODE = "upload"`, pilih file di **2. Pemilihan file / pemasangan Google Drive**.
-4. ZIP keluaran diunduh secara otomatis setelah pemrosesan selesai.
+3. Dengan `INPUT_MODE = "upload"`, pilih file di **2. File selection / Google Drive mount**.
+4. ZIP keluaran diunduh otomatis setelah pemrosesan selesai.
 
-## Mode timestamp
+## Gaya keluaran, mode fokus, dan kosakata kustom
+
+- `OUTPUT_STYLE`: `intended` (bawaan) menghasilkan teks bersih tanpa kata pengisi; `verbatim` mentranskripsi secara harfiah.
+- `USE_FAST_ENGINE`: mengaktifkan `haas_asr.fast.accelerate(model)` saat `True` (`False` bawaan).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: kosongkan untuk mengunggah klip 0.5–60 detik di bagian 2, atau tentukan jalur di MyDrive (atau jalur absolut).
+- `CUSTOM_VOCABULARY`: masukkan `Term=reading1,reading2; Term2=reading` (cara baca biasanya dalam kana; `=reading` opsional).
+
+## Mode penanda waktu
 
 - `none`: tanpa informasi waktu.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `subtitle`: SRT dengan perkiraan waktu mulai/akhir segmen (bukan penyelarasan tingkat kata).
 
-## Decoder
+## Dekoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 hanya menggunakan TDT; CTC tidak tersedia.
 
 ## File panjang
 
-`CHUNK_SECONDS` mengontrol durasi chunk internal yang digunakan untuk file panjang. Nilai lebih besar mengurangi batas chunk dan mempertahankan lebih banyak konteks, tetapi membuat setiap inferensi lebih berat dan dapat menggunakan lebih banyak memori GPU. Nilai lebih kecil membuat setiap inferensi lebih ringan tetapi menciptakan lebih banyak batas, yang dapat memengaruhi pengenalan di sekitar titik tersebut. Nilai default direkomendasikan dalam kebanyakan kasus.
+`CHUNK_SECONDS` mengatur durasi segmen internal untuk file panjang. Nilai bawaan disarankan untuk sebagian besar kasus.
 
-## UI terlokalisasi
+## Antarmuka terlokalisasi
 
-Model ASR itu sendiri **hanya untuk bahasa Jepang**. Pelokalan README dan UI Colab mencakup semua **183 bahasa aktif ISO 639 Set 1** (`sh` yang usang dikecualikan).
+Model ASR sendiri **khusus bahasa Jepang**. Lokalisasi README dan antarmuka Colab mencakup seluruh **183 bahasa aktif ISO 639 Set 1** (tidak termasuk `sh` yang usang).
 
-Bahasa Inggris (`en`) adalah sumber terjemahan kanonik. Bahasa Jepang (`ja`) adalah terjemahan yang telah ditinjau dan disalin ke root repositori sebagai tampilan default `README.md`. README bahasa Jepang di root **tidak** digunakan sebagai sumber terjemahan. 181 locale lainnya diterjemahkan mesin dari bahasa Inggris.
+Bahasa Inggris (`en`) adalah sumber terjemahan kanonis. Bahasa Jepang (`ja`) merupakan terjemahan yang telah ditinjau dan disalin sebagai `README.md` utama. 181 bahasa lainnya diterjemahkan dari bahasa Inggris.
 
 ## Catatan
 
-- Notebook berhenti sebelum transkripsi jika GPU tidak tersedia.
-- Waktu pemrosesan bergantung pada panjang input, pengaturan, dan GPU yang diberikan oleh Colab. Pada eksekusi pertama, NeMo dan model sekitar 1.23 GB juga diunduh.
-- Audio panjang diproses dalam chunk internal, sehingga pengenalan dapat terpengaruh di sekitar batas chunk.
+- Notebook berhenti jika GPU tidak tersedia.
+- Eksekusi pertama mengunduh NeMo dan model (~1.29 GB).
+- Audio panjang diproses dalam segmen internal sehingga pengenalan di sekitar batas segmen dapat terpengaruh.
 
-## Sumber kanonik dan pembuatan
+## Sumber kanonis dan pembuatan
 
 Sumber kanonik yang dapat diterjemahkan:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` adalah snapshot kanonik yang tersinkronisasi. Bahasa Jepang dipelihara sebagai terjemahan yang ditinjau di `locales/ja.json`, dan snapshot README-nya disalin ke `README.md` di root.
+`locales/en.json` adalah salinan kanonis tersinkronisasi. Bahasa Jepang dipelihara di `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Pemeliharaan terjemahan terpisah dari CI biasa. Pengguna biasa dan CI tidak memerlukan kredensial terjemahan.
+Pemeliharaan terjemahan dipisahkan dari CI biasa.
 
 ## Lisensi
 
-Kerangka notebook dan skrip build/check berlisensi MIT. Model Third Intelligence tidak didistribusikan ulang di sini dan diatur oleh **Apache-2.0**. Dependensi pihak ketiga mempertahankan lisensi masing-masing.
+Repositori ini berlisensi MIT. Model Third Intelligence tidak didistribusikan ulang di sini dan tunduk pada lisensi **Apache-2.0**. Dependensi pihak ketiga tetap mengikuti lisensinya masing-masing.

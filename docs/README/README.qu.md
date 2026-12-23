@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** nisqawan Japonés audio video-ta qillqaman tikraypaq Google Colab notebook.
+Google Colab qillqana mayt'u japonés rimaypi audio hinallataq video qillqanapaq **Haas-ja-v1.5** Third Intelligence-pa modelonwan.
 
-[![Colab-pi kichay](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_qu.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_qu.ipynb)
 
-## Imakunata ruwan
+## Ruwayninkuna
 
-- **Mana qullqipaq:** Google Colab-pa mana qullqiyuq GPU runtime-ninpi purin.
-- **Japonés ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) nisqata llamk'achin; Japonés rimayta riqsiyapaq 0.6B-parameter hina model-mi.
-- **Utqay:** Transcription utqaylla process-kuyta atin.
-- **Punctuation:** Model Japonés punctuation nisqata yuyasqanman hina output-rin.
-- **Timestamp subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Unay file processing:** Unay audio video file-kunatapas process-kuyta atin.
-- **Google Drive support:** File-ta chiqap upload-y, utaq Google Drive-manta ñawiriy; output ZIP-ta munaspa Drive-pi save-yta atin.
-- **Achka output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
+- **Mana qullqiyuq:** Google Colab-pa mana qullqiyuq GPU runtime-ninpi llamk'an.
+- **Japonés ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parámetros) aswan allin ch'aqwa hark'ayniyuq qillqa unanchakunawan llamk'achin.
+- **Lluqsiy rikch'aykuna:** Akllay `intended` (qallariymanta) hinallataq `verbatim` chawpipi.
+- **Focus mode:** Huk rimaqllap 0.5–60 s tupanachiq uyarinanta churay kunkakuna chaqrukaptin payllapi yuyayta churanapaq.
+- **Kikiykip simi taqiyki:** Sutikunata técnico simikunatapas ñawiriykunawan kallpachay.
+- **Utqaylla motor (akllanapaq):** `USE_FAST_ENGINE` qallariypi `False`; suni utaq achka llamk'aykunapaq kichariy (~2 minuto ñawpaq compilación Colab T4-pi).
+- **Pacha unanchakuna hinallataq subtítulos:** `subtitle` t'aqakunap qaylla pachankunawan SRT ruran; `none` pachata wañuchin.
+- **Suni willañiqikuna:** Suni audio hinallataq video willañiqikunatapas llamk'an.
+- **Google Drive yanapay:** Chiqalla wichariy utaq Google Drive-manta ñawiriy; ZIP-qa Drive-pi waqaychasqa kanman.
+- **Achka lluqsiykuna:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest hinallataq ZIP.
 
 ## Imayna llamk'achiy
 
-1. **1. Settings** nisqapi `INPUT_MODE` akllay, hinaspa munaspa huk setting-kunata tikray.
+1. **1. Settings** nisqapi `INPUT_MODE` akllay, munasqa kaptinqa huk churaykunata allichay.
 2. **Runtime → Run all** akllay.
-3. `INPUT_MODE = "upload"` kaptin, **2. File selection / Google Drive mount** nisqapi file-ta akllay.
-4. Processing tukukuptin output ZIP kikinmanta download-kun.
+3. `INPUT_MODE = "upload"` nisqawan **2. File selection / Google Drive mount** nisqapi willañiqikunata akllay.
+4. Llamk'ay tukukuptinqa ZIP kikillanmanta uraykun.
 
-## Timestamp modes
+## Lluqsiy rikch'ay, focus mode hinallataq simi taqi
 
-- `none`: mana timing information kanchu.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (qallariymanta) ch'uya qillqa; `verbatim` simimanta simiman.
+- `USE_FAST_ENGINE`: `True` kaptin `haas_asr.fast.accelerate(model)` kicharin (`False` qallariypi).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: ch'usaqta saqiy 2 kaq t'aqapi 0.5–60 s wicharinapaq, utaq MyDrive ñanta qillqay.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` qillqay (ñawiriykuna kana-pi; `=reading` akllanapaq).
 
-## Decoder
+## Pacha unancha rikch'aykuna
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: mana pacha willakuyniyuq.
+- `subtitle`: SRT t'aqakunap qaylla qallariy/tukukuy pachankunawan (manam sapa simimantachu).
 
-## Unay file-kuna
+## Decodificador
 
-`CHUNK_SECONDS` unay file-kunapaq internal chunk-paq hayk'a unay kayninta kamachin. Hatun value-kuna boundary-ta pisiyachinku, aswan context-ta waqaychanku, ichaqa sapa inference aswan llasaqmi, GPU memory-ta aswan llamk'achinman. Huch'uy value-kuna sapa inference-ta pisiyachinku, ichaqa achka boundary-ta ruwanku, chayqa chay chiqakunapi recognition-ta wakllichinman. Achka kutipi default nisqa allinmi.
+Haas-ja-v1.5qa TDT-llata llamk'achin; CTC mana kanchu.
 
-## Simi-man tikrasqa UI
+## Suni willañiqikuna
 
-ASR model kikinqa **Japanese-only**. README Colab UI localization tukuy **183 active ISO 639 Set 1 languages**-ta qarin (deprecated `sh` mana yupasqa).
+`CHUNK_SECONDS` suni willañiqikunap ukunpi t'aqankunap pachanta kamachin. Achka kutipi qallariymanta chani aswan allin.
 
-English (`en`) canonical translation source-mi. Japanese (`ja`) reviewed translation-mi, repository root-man default `README.md` presentation hina copy-kun. Root Japanese README-ta translation source hina **mana llamk'achinchikchu**. Huk 181 locale-kuna English-manta machine-translated kanku.
+## Achka simiyuq UI
 
-## Yuyachiykuna
+ASR modeloqa **japonés simillapaqmi**. README hinallataq Colab UI t'ikrayqa tukuy **183 kawsaq ISO 639 Set 1 simikunata** (`sh` mana yupasqa) qatapan.
 
-- GPU mana kaptin notebook transcription manaraq qallarispa sayan.
-- Processing time input-pa unaynin, setting, Colab-pa GPU qusqanman hina tikrakun. Ñawpaq run-pi NeMo-ta, 1.23 GB hina model-tapas download-n.
-- Unay audio internal chunks-pi process-kun, chayrayku chunk boundary-kuna qayllapi recognition wakllinman.
+Inglés (`en`) qallariy t'ikray pukyum. Japonés (`ja`) qhawasqa t'ikraymi, `README.md` hinam churasqa. Huk 181 simikunaqa inglés-manta t'ikrasqam.
 
-## Canonical source generation
+## Yuyarinapaq
+
+- GPU mana kaptinqa mayt'uqa sayan.
+- Ñawpaq kutipi NeMo hinallataq modelo (~1.29 GB) uraykachin.
+- Suni uyarinaqa ukunpi t'aqakunapi llamk'asqa.
+
+## Qallariy pukyu hinallataq ruray
 
 Tikray atina ñawpaq pukyukuna:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot-mi. Japanese `locales/ja.json` ukupi reviewed translation hina waqaychasqa, README snapshot-nin root `README.md`-man copy-kun.
+`locales/en.json` qallariy pukyu; `locales/ja.json` qhawasqa japonés t'ikray.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ordinary CI-manta sapanmi. Ordinary user-kuna CI-pas mana translation credentials-ta munankuchu.
+T'ikray waqaychayqa sapa p'unchaw CI-manta rakisqam.
 
-## License
+## Licencia
 
-Notebook scaffolding build/check scripts MIT licensed kanku. Third Intelligence model kaypi mana redistributed-chu, **Apache-2.0** kamachisqanman hina. Third-party dependencies kikin licenses-ninkuta waqaychanku.
+Kay repositorioqa MIT licencia urapi kachkan. Third Intelligence modeloqa manam kaypi hukmanta rakisqachu, **Apache-2.0** urapi kachkan. Wak yanapaqkunaqa kikinpa licenciankunata waqaychanku.

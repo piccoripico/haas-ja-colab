@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-אַ Google Colab notebook צו טראַנסקריבירן יאַפּאַניש אַודיאָ און ווידעאָ מיט Third Intelligence **Haas-ja-v1.0**.
+Google Colab נאָטיצבוך צו טראַנסקריבירן יאַפּאַנישע אַודיאָ און ווידעאָ מיט **Haas-ja-v1.5** פֿון Third Intelligence.
 
-[![עפֿענען אין Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_yi.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_yi.ipynb)
 
-## פֿעיִקייטן
+## אייגנשאַפֿטן
 
-- **פֿרײַ:** לויפט אויף Google Colab'ס פֿרײַעם GPU runtime.
-- **יאַפּאַנישער ASR:** ניצט [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), אַן בערך 0.6B-parameter model פֿאַר יאַפּאַנישער speech recognition.
-- **שנעל:** Transcription קען ווערן שנעל processירט.
-- **פּונקטואַציע:** דער Model גיט אַרויס געשאַצטע יאַפּאַנישע punctuation.
-- **Timestamp און subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **לאַנגע file processing:** לאַנגע audio און video file קענען אויך ווערן processירט.
-- **Google Drive support:** Upload file גלײַך אָדער לייענט זיי פֿון Google Drive; דער output ZIP קען אָפּציאָנעל ווערן saveד אויף Drive.
-- **פֿאַרשידענע outputs:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, און ZIP.
+- **בחינם:** לויפֿט אויף דער בחינם GPU-סבֿיבֿה פֿון Google Colab.
+- **יאַפּאַנישע ASR:** ניצט [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B פּאַראַמעטערס) מיט פֿאַרבעסערטער שטערונג-ווידערשטאַנד און פּונקטואַציע.
+- **אויסגאַנג-סטילן:** טוישט צווישן `intended` (גרונט־אויסוואַל) און `verbatim`.
+- **פֿאָקוס-מאָדע:** גיט אַ 0.5–60 סעק. רעפֿערענץ-קליפּ פֿון איין רעדנער זיך צו פֿאָקוסירן אויף אים ווען שטימעס מישן זיך.
+- **אייגענער ווערטערבוך:** פֿאַרשטאַרקט נעמען און פֿאַך-טערמינען מיט אָפּציאָנעלע לייען-וועגן.
+- **אָפּציאָנעלער שנעלער מאָטאָר:** `USE_FAST_ENGINE` איז `False` לויטן גרונט־אויסוואַל; אַקטיווירט פֿאַר לאַנגע אָדער גרופּע-אַרבעטן (~2 מינוט ערשטע קאָמפּילאַציע אויף Colab T4).
+- **צײַט-שטעמפּלען און אונטערקעפּלעך:** `subtitle` שאַפֿט SRT מיט אָפּגעשאַצטע אָפּטייל-גרענעצן; `none` שאַלט אויס צײַט.
+- **לאַנגע טעקעס:** באַאַרבעט אויך לאַנגע אַודיאָ- און ווידעאָ-טעקעס.
+- **Google Drive שטיצע:** לאָדט אַרויף גלייך אָדער לייענט פֿון Google Drive; דער ZIP קען אויפֿגעהיט ווערן אין Drive.
+- **פֿאַרשיידענע אויסגאַנגען:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest און ZIP.
 
 ## באַניץ
 
-1. קלײַבט `INPUT_MODE` אין **1. Settings** און פּאַסט אָן אַנדערע setting אויב נייטיק.
-2. קלײַבט **Runtime → Run all**.
-3. מיט `INPUT_MODE = "upload"`, קלײַבט file אין **2. File selection / Google Drive mount**.
-4. דער output ZIP ווערט אויטאָמאַטיש downloadעד נאָך processing איז פֿאַרענדיקט.
+1. קלייַבט אויס `INPUT_MODE` אין **1. Settings** און בײַט אַנדערע אײַנשטעלונגען אויב נייטיק.
+2. קלייַבט אויס **Runtime → Run all**.
+3. מיט `INPUT_MODE = "upload"`, קלייַבט אויס טעקעס אין **2. File selection / Google Drive mount**.
+4. דער אויסגאַנג-ZIP ווערט אַראָפּגעלאָדן אויטאָמאַטיש נאָך דער באַאַרבעטונג.
 
-## Timestamp modes
+## אויסגאַנג-סטיל, פֿאָקוס-מאָדע און אייגענער ווערטערבוך
 
-- `none`: קיין timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (גרונט־אויסוואַל) גיט ריינעם טעקסט אָן פֿילווערטער; `verbatim` טראַנסקריבירט וואָרט בײַ וואָרט.
+- `USE_FAST_ENGINE`: אַקטיווירט `haas_asr.fast.accelerate(model)` ווען `True` (`False` גרונט־אויסוואַל).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: לאָזט ליידיק כּדי אַרויפֿצולאָדן 0.5–60 סעק. אין אָפּטייל 2 אָדער גיט אָן אַ וועג אין MyDrive (אָדער פֿולן וועג).
+- `CUSTOM_VOCABULARY`: גיט אַרײַן `Term=reading1,reading2; Term2=reading` (לייען-וועגן געוויינטלעך אין קאַנאַ; `=reading` אָפּציאָנעל).
 
-## Decoder
+## צײַט-שטעמפּל מאָדעס
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: קיין צײַט-אינפֿאָרמאַציע.
+- `subtitle`: SRT מיט אָפּגעשאַצטע אָנהייב/סוף-צײַטן פֿון אָפּטיילן (נישט אויף וואָרט-ניוואָ).
 
-## לאַנגע files
+## דעקאָדירער
 
-`CHUNK_SECONDS` קאָנטראָלירט די internal chunk duration פֿאַר לאַנגע file. גרעסערע value רעדוצירן boundary און האַלטן מער context, אָבער יעדער inference ווערט שווערער און קען נוצן מער GPU memory. קלענערע value מאַכן יעדער inference לײַכטער, אָבער שאַפֿן מער boundary, וואָס קען ווירקן recognition אַרום יענע פּונקטן. אין רובֿ פֿאַלן ווערט דער default רעקאָמענדירט.
+Haas-ja-v1.5 ניצט בלויז TDT; CTC איז נישט פֿאַראַן.
 
-## לאָקאַליזירטער UI
+## לאַנגע טעקעס
 
-דער ASR model אַליין איז **Japanese-only**. README און Colab UI localization דעקט אַלע **183 active ISO 639 Set 1 languages** (deprecated `sh` איז אַרויסגענומען).
+`CHUNK_SECONDS` קאָנטראָלירט די לענג פֿון אינערלעכע אָפּטיילן פֿאַר לאַנגע טעקעס. דער גרונט־ווערט איז רעקאָמענדירט אין רובֿ פֿאַלן.
 
-English (`en`) איז דער canonical translation source. Japanese (`ja`) איז אַ reviewed translation און ווערט copyד צום repository root ווי דער default `README.md` presentation. דער root Japanese README ווערט **נישט** געניצט ווי translation source. די אַנדערע 181 locales זענען machine-translated פֿון English.
+## לאָקאַליזירטער אינטערפֿייס
+
+דער ASR-מאָדעל אַליין איז **בלויז פֿאַר יאַפּאַניש**. די לאָקאַליזאַציע פֿון README און Colab UI דעקט אַלע **183 אַקטיווע שפּראַכן פֿון ISO 639 Set 1** (אָן `sh`).
+
+ענגליש (`en`) איז דער קאַנאָנישער איבערזעצונג-מקור. יאַפּאַניש (`ja`) איז אַן איבערגעקוקטע איבערזעצונג און ווערט קאָפּירט ווי `README.md`. די אַנדערע 181 שפּראַכן זענען איבערגעזעצט פֿון ענגליש.
 
 ## באַמערקונגען
 
-- דער notebook שטעלט זיך אָפּ פֿאַר transcription אויב קיין GPU איז נישט פֿאַראַן.
-- Processing time ווענדט זיך אין input length, setting, און דעם GPU וואָס Colab גיט. בײַם ערשטן run ווערן אויך NeMo און דער בערך 1.23 GB model downloadעד.
-- לאַנג audio ווערט processירט אין internal chunks, דערפֿאַר קען recognition ווערן באַאיינפלוסט אַרום chunk boundaries.
+- דער נאָטיצבוך שטעלט זיך אָפּ אויב קיין GPU איז נישט פֿאַראַן.
+- דער ערשטער לויף לאָדט אַראָפּ NeMo און דעם מאָדעל (~1.29 GB).
+- לאַנגע אַודיאָ ווערט באַאַרבעט אין אינערלעכע טיילן, וואָס קען ווירקן אויף דערקענונג בײַ די גרענעצן.
 
-## Canonical source און generation
+## קאַנאָנישער מקור און גענעראַציע
 
 קאַנאָנישע קוועלער וואָס מע קען איבערזעצן:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` איז דער synchronized canonical snapshot. Japanese ווערט געהאַלטן ווי אַ reviewed translation אין `locales/ja.json`, און זײַן README snapshot ווערט copyד צו root `README.md`.
+`locales/en.json` איז די סינקראָניזירטע קאַנאָנישע קאָפּיע. יאַפּאַניש ווערט אויפֿגעהאַלטן אין `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance איז באַזונדער פֿון ordinary CI. Ordinary users און CI דאַרפֿן נישט translation credentials.
+איבערזעצונג-אויפֿהאַלטונג איז אָפּגעזונדערט פֿון געוויינטלעכער CI.
 
-## License
+## לייסענס
 
-Notebook scaffolding און build/check scripts זענען MIT licensed. דער Third Intelligence model ווערט דאָ נישט redistributed און ווערט רעגולירט דורך **Apache-2.0**. Third-party dependencies האַלטן זייערע אייגענע licenses.
+דאָס רעפּאָזיטאָריום איז אונטער דער MIT לייסענס. דער Third Intelligence מאָדעל ווערט דאָ נישט ווידער פֿאַרשפּרייט און איז אונטער **Apache-2.0**. דריטע-פּאַרטיי אָפּהענגיקייטן האַלטן זייערע אייגענע לייסענסן.

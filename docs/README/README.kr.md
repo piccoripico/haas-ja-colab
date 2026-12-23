@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook adə Third Intelligence **Haas-ja-v1.0** kəlan Japan audio-a video-a rubu kəjiro transcription dəga kəltə.
+Kitabu Google Colab audio-a video-a təlam Japan-be ruwotəro **Haas-ja-v1.5** Third Intelligence-be-lan.
 
-[![Colab lan fəle](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kr.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kr.ipynb)
 
-## Fáida-a
+## Kəla-kəla
 
-- **Kudin bawo:** Google Colab free GPU runtime lan suwó kəla.
-- **Japan ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) kəlan, Japan kalma fəlta ngam model 0.6B-parameter gade.
-- **Gashí:** Transcription də gashíro process kəltə.
-- **Punctuation:** Model də Japan punctuation təmajiro output kəla.
-- **Timestamps-a subtitles-a:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **File kəwur processing:** Audio-a video-a file kəwur so process kəltə.
-- **Google Drive support:** File-a direct upload kəltə wala Google Drive lan kərá; output ZIP so so Drive lan save kəltə.
-- **Output kada:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, a ZIP.
+- **Bana ba:** Google Colab GPU runtime bana ba-lan cida sədin.
+- **ASR təlam Japan-be:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) faidatəyin.
+- **Futu ruwobe:** Kəltəgə kate `intended` (buroye) kuru `verbatim`.
+- **Focus mode:** Audio misalbe 0.5–60 s manama falbe yikəne shi fal dəga ruwotəro.
+- **Kalma kəlabe:** Su-a kalma teknikal-a asutə duno’a.
+- **Injin duwaro (karni):** `USE_FAST_ENGINE` buroyen `False`; Colab T4-lan compilation buroye ~2 minti.
+- **Loktu-a subtitle-a:** `subtitle` SRT təndin; `none` loktu zakcin.
+- **File kuruwu:** File audio-a video-a kuruwu cida sədin.
+- **Bana Google Drive:** Upload di au Google Drive-lan kərane; ZIP Drive-lan gənatəyin.
+- **Futu ngəwu:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest kuru ZIP.
 
-## Kəla istifadə
+## Futu faidatəbe
 
-1. **1. Settings** lan `INPUT_MODE` fəle, setting gade so lazimma dəyiş kə.
-2. **Runtime → Run all** fəle.
-3. `INPUT_MODE = "upload"` ro, **2. File selection / Google Drive mount** lan file-a fəle.
-4. Processing kənde, output ZIP automatikro download kəltə.
+1. `INPUT_MODE` karnəne **1. Settings**-lan.
+2. **Runtime → Run all** karnəne.
+3. `INPUT_MODE = "upload"`-lan file karnəne **2. File selection / Google Drive mount**-lan.
+4. Cida tamotəgənan ZIP kəlanzən download təyin.
 
-## Timestamp mode-a
+## Futu ruwobe, focus mode kuru kalma kəlabe
 
-- `none`: time information bawo.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (buroye) ruwo kəske; `verbatim` futu gulzanadəgai.
+- `USE_FAST_ENGINE`: `True`-lan `haas_asr.fast.accelerate(model)` fəleyin (`False` buroye).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: dero kolne section 2-lan 0.5–60 s upload diro, au zawal MyDrive-be ruwone.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` ruwone (`=reading` karno).
+
+## Futu loktube
+
+- `none`: gargam loktube ba.
+- `subtitle`: SRT loktu nashabe-lan.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 TDT bas faidatəyin; CTC ba.
 
-## File kəwur-a
+## File kuruwu
 
-`CHUNK_SECONDS` file kəwurro internal chunk hər one-a seconds ndú control kəla. Value kəwu boundary-a gəná kəla a context kada dəran, amma inference hər one də nəmji a GPU memory kada kəltə mumkin. Value gəná inference hər one də yəwú kəla, amma boundary kada kəla, sa recognition də kadəga dəriro dəyiş kəltə mumkin. Kulu default də fáida gade.
+`CHUNK_SECONDS` loktu nashabe tawatsəgin. Adadu buroye ngəla ngəwuro.
 
-## UI bəlama
+## UI təlam ngəwube
 
-ASR model də **Japan kalma kəla**. README-a Colab UI localization də **183 active ISO 639 Set 1 languages** kulu səba (deprecated `sh` bawo).
+Model ASR-də **təlam Japan-be bas**. Fasara README-a Colab UI-a **təlam 183 ISO 639 Set 1**-be samma zamzəna (`sh` ba).
 
-English (`en`) canonical translation source gade. Japan (`ja`) reviewed translation gade, repository root lan default `README.md` fəlejiro copy kəltə. Root Japanese README də translation source **bawo**. Locale gade 181 English lan machine-translated kəltə.
+Nasara (`en`) asəl fasarabe. Japan (`ja`) fasara kurata kuru `README.md`-ro gənata. Təlam 181 gadə Nasara-lan fasartəna.
 
-## Ləmar-a
+## Gargam
 
-- GPU bawo ro notebook də transcription fuwun stop kəla.
-- Processing time də input kəwur, setting-a, a Colab GPU-a kəla. First run lan NeMo-a model 1.23 GB-a so download kəltə.
-- Audio kəwur internal chunk-a lan process kəltə, ngam chunk boundary kadəga lan recognition dəyiş kəltə mumkin.
+- GPU ba’aga kitabu dajiyin.
+- Badiyaram buroye NeMo-a model (~1.29 GB)-a download sədin.
+- Audio kuruwudə nasha-nashalan cida təyin.
 
-## Canonical source-a generation-a
+## Asəl kuru təndin
 
 Canonical translatable source-a:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot gade. Japan də `locales/ja.json` lan reviewed translation ro dəran, README snapshot də root `README.md` ro copy kəltə.
+`locales/en.json` asəl; `locales/ja.json` fasara Japan-be kurata.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance də ordinary CI lan separado. Ordinary user-a CI-a translation credentials lazim bawo.
+Cida fasarabe CI-lan yaktəna.
 
 ## License
 
-Notebook scaffolding-a build/check scripts-a MIT licensed. Third Intelligence model adə nde redistribute kəltə bawo, **Apache-2.0** kəlan. Third-party dependency-a license nəmbe dəran.
+Repository adə MIT License cidiya mbeji. Model Third Intelligence bə na adən faida yitagənyi kuru **Apache-2.0** cidiya mbeji. Kayan gade sandiye license nza mbeji.

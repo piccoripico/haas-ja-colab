@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** ބޭނުންކޮށް ޖަޕާނީ އަޑާއި ވީޑިއޯ ފައިލްތައް ލިޔުމަށް ބަދަލުކުރާ Google Colab ނޯޓްބުކެކެވެ.
+Third Intelligence **Haas-ja-v1.5** ބޭނުންކޮށްގެން ޖަޕާނު އޯޑިއޯ އަދި ވީޑިއޯ ލިޔުމަށް ބަދަލުކުރާ Google Colab ނޯޓްބުކް.
 
-[![Colab ގައި ހުޅުވާ](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_dv.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_dv.ipynb)
 
-## ޚާއްސިއްޔަތުތައް
+## ފީޗާތައް
 
-- **ހިލޭ:** Google Colab ގެ ހިލޭ GPU runtime ގައި ދުއްވައެވެ.
-- **ޖަޕާނީ ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) ބޭނުންކުރެވެއެވެ؛ މިއީ ޖަޕާނީ އަޑު ދެނެގަންނަން ހަމައެކަނި 0.6B parameter ހުންނަ މޮޑެލެކެވެ.
-- **އަވަސް:** ޓްރާންސްކްރިޕްޝަން އަވަހަށް ޕްރޮސެސް ކުރެވޭނެއެވެ.
-- **ނިޝާންތައް:** މޮޑެލުން ލަފާކުރެވޭ ޖަޕާނީ punctuation ނެރެއެވެ.
-- **ވަގުތު ނިޝާންތަކާއި ސަބްޓައިޓަލް:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ދިގު ފައިލް ޕްރޮސެސިންގ:** ދިގު އަޑު އަދި ވީޑިއޯ ފައިލްތައްވެސް ޕްރޮސެސް ކުރެވޭނެއެވެ.
-- **Google Drive ސަޕޯޓް:** ފައިލްތައް ސީދާ upload ކުރަން ނުވަތަ Google Drive އިން ކިޔަން ހެދޭނެއެވެ؛ ނަތީޖާގެ ZIP އިޚްތިޔާރީކޮށް Drive ގައި ސޭވް ކުރެވޭނެއެވެ.
-- **ތަފާތު ނަތީޖާތައް:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, އަދި ZIP.
+- **ހިލޭ:** Google Colab ގެ ހިލޭ GPU ރަންޓައިމްގައި މަސައްކަތްކުރެއެވެ.
+- **ޖަޕާނު ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B ޕެރެމީޓަރު) ބޭނުންކުރެއެވެ.
+- **އައުޓްޕުޓް ސްޓައިލްތައް:** `intended` (ޑިފޯލްޓް) އަދި `verbatim` ދެމެދު ބަދަލުކުރެވެއެވެ.
+- **ފޯކަސް މޯޑް:** އެއް ވާހަކަދައްކާ މީހަކަށް އަމާޒުކުރުމަށް 0.5–60 ސިކުންތުގެ ރެފަރެންސް ކްލިޕެއް ދެވިދާނެއެވެ.
+- **ކަސްޓަމް ވޮކެބިއުލަރީ:** ނަންތަކާއި ޓެކްނިކަލް ބަސްތައް ވަރުގަދަކުރެއެވެ.
+- **އޮޕްޝަނަލް އަވަސް އިންޖީން:** `USE_FAST_ENGINE` ޑިފޯލްޓްކޮށް `False`؛ Colab T4 ގައި ފުރަތަމަ ކޮމްޕައިލޭޝަން ~2 މިނެޓު.
+- **ޓައިމްސްޓޭމްޕް އަދި ސަބްޓައިޓަލް:** `subtitle` އިން SRT އުފައްދައެވެ؛ `none` އިން ވަގުތު ނިއްވާލައެވެ.
+- **ދިގު ފައިލްތައް:** ދިގު އޯޑިއޯ އަދި ވީޑިއޯ ފައިލްތައް ޕްރޮސެސްކުރެއެވެ.
+- **Google Drive ސަޕޯޓް:** ސީދާ އަޕްލޯޑްކުރޭ ނުވަތަ Google Drive އިން ކިޔާ؛ ZIP ފައިލް Drive ގައި ރައްކާކުރެވިދާނެއެވެ.
+- **ގިނަ އައުޓްޕުޓްތައް:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
 
 ## ބޭނުންކުރާނެ ގޮތް
 
-1. **1. Settings** ގައި `INPUT_MODE` ހޮވައި، ބޭނުންވާނަމަ އެހެން settings ބަދަލުކުރާށެވެ.
-2. **Runtime → Run all** ހޮވާށެވެ.
-3. `INPUT_MODE = "upload"` ނަމަ، **2. File selection / Google Drive mount** ގައި ފައިލްތައް ހޮވާށެވެ.
-4. ޕްރޮސެސް ނިމުމުން ނަތީޖާގެ ZIP އޮޓޮމެޓިކްކޮށް download ވާނެއެވެ.
+1. **1. Settings** ގައި `INPUT_MODE` ޚިޔާރުކުރާށެވެ.
+2. **Runtime → Run all** ޚިޔާރުކުރާށެވެ.
+3. `INPUT_MODE = "upload"` ގައި **2. File selection / Google Drive mount** އިން ފައިލްތައް ޚިޔާރުކުރާށެވެ.
+4. ނިމުމުން ZIP އޮޓޮމެޓިކުން ޑައުންލޯޑްވާނެއެވެ.
 
-## Timestamp mode ތައް
+## އައުޓްޕުޓް ސްޓައިލް، ފޯކަސް މޯޑް އަދި ކަސްޓަމް ވޮކެބިއުލަރީ
 
-- `none`: ވަގުތާ ބެހޭ މަޢުލޫމާތެއް ނެތް.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ޑިފޯލްޓް) ސާފު ލިޔުން؛ `verbatim` ބުނި ގޮތަށް.
+- `USE_FAST_ENGINE`: `True` ވުމުން `haas_asr.fast.accelerate(model)` ހުޅުވައެވެ (`False` ޑިފޯލްޓް).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: ސެކްޝަން 2 ގައި 0.5–60 ސިކުންތު އަޕްލޯޑްކުރަން ހުސްކޮށް ބަހައްޓާ ނުވަތަ MyDrive ޕާތް ލިޔޭ.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` ލިޔޭ (`=reading` އިޚްތިޔާރީ).
 
-## Decoder
+## ޓައިމްސްޓޭމްޕް މޯޑްތައް
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: ވަގުތުގެ މައުލޫމާތެއް ނެތް.
+- `subtitle`: ބައިތަކުގެ ގާތްގަނޑަކަށް ވަގުތާއެކު SRT.
+
+## ޑީކޯޑަރު
+
+Haas-ja-v1.5 ބޭނުންކުރަނީ TDT އެކަނި؛ CTC ނެތް.
 
 ## ދިގު ފައިލްތައް
 
-`CHUNK_SECONDS` އިން ދިގު ފައިލްތަކަށް ބޭނުންކުރާ internal chunk ގެ މުއްދަތު ކޮންޓްރޯލް ކުރެއެވެ. ބޮޑު value ތަކުން boundary މަދުކޮށް context ގިނަކޮށް ބަހައްޓާނެ ނަމަވެސް، ކޮންމެ inference އެއް ބުރަވެ GPU memory ގިނައިން ބޭނުންކުރެވިދާނެއެވެ. ކުޑަ value ތަކުން ކޮންމެ inference އެއް ފަސޭހަވާ ނަމަވެސް boundary ގިނަވެ، އެ ތަންތަނުގެ ކައިރީގައި recognition އަށް އަސަރުކުރެވިދާނެއެވެ. ގިނަ ހާލަތެއްގައި default ރަނގަޅެވެ.
+`CHUNK_SECONDS` އިން ބައިތަކުގެ ދިގުމިން ކޮންޓްރޯލްކުރެއެވެ. ގިނަ ހާލަތްތަކުގައި ޑިފޯލްޓް ރަނގަޅެވެ.
 
-## ތަރުޖަމާކުރެވިފައިވާ UI
+## ގިނަ ބަސްތަކުގެ UI
 
-ASR މޮޑެލް އެކަނި **ޖަޕާނީ ބަހަށް** ކަމުދެއެވެ. README އަދި Colab UI ގެ localization އިން **183 active ISO 639 Set 1 languages** ހުރިހާ ބަހަކަށް ހިމެނެއެވެ (deprecated `sh` ނުހިމަނާ).
+ASR މޮޑެލްއަކީ **ޖަޕާނު ބަސް އެކަނި** ދެނެގަންނަ މޮޑެލްއެކެވެ. README އަދި Colab UI ގައި **183 އެކްޓިވް ISO 639 Set 1 ބަސް** (`sh` ނުލައި) ހިމެނެއެވެ.
 
-English (`en`) އަކީ canonical translation source އެވެ. ޖަޕާނީ (`ja`) އަކީ review ކުރެވިފައިވާ ތަރުޖަމާއެއް، އަދި repository root އަށް default `README.md` ދެއްކުމެއްގެ ގޮތުގައި copy ކުރެއެވެ. Root ގެ Japanese README އަކީ translation source އެއް **ނޫނެވެ**. އެހެން 181 locale އިން English އިން machine translation ކުރެވެއެވެ.
+އިނގިރޭސި (`en`) އަކީ މައި ތަރުޖަމާ މަސްދަރެވެ. ޖަޕާނު (`ja`) އަކީ ރިވިއުކުރެވިފައިވާ ތަރުޖަމާއެވެ، އަދި `README.md` ގެ ގޮތުގައި ބޭނުންކުރެވެއެވެ. އަނެއް 181 ބަސް ތަރުޖަމާކޮށްފައިވަނީ އިނގިރޭސިންނެވެ.
 
 ## ނޯޓްތައް
 
-- GPU ނުލިބެންޏާ ނޯޓްބުކުން transcription ފަށާކަށް ކުރިން ހުއްޓާލައެވެ.
-- ޕްރޮސެސިންގ ވަގުތު އިންޕުޓްގެ ދިގުމާއި settings އަދި Colab އިން ދޭ GPU އަށް ބަލާފައި އެބައޮތެވެ. ފުރަތަމަ run ގައި NeMo އާއި ހަމައެކަނި 1.23 GB ގެ މޮޑެލްވެސް download ކުރެއެވެ.
-- ދިގު އަޑު internal chunk ތަކުގައި ޕްރޮސެސް ކުރާތީ chunk boundary ގެ ކައިރީގައި recognition އަށް އަސަރުކުރެވިދާނެއެވެ.
+- GPU ނެތްނަމަ ނޯޓްބުކް ހުއްޓޭނެއެވެ.
+- ފުރަތަމަ ފަހަރު NeMo އާއި ~1.29 GB މޮޑެލް ޑައުންލޯޑްވާނެއެވެ.
+- ދިގު އޯޑިއޯ ބައިތަކަށް ބަހާލައިގެން ޕްރޮސެސްކުރެއެވެ.
 
-## Canonical source އާއި generation
+## މައި މަސްދަރާއި އުފެއްދުން
 
 ތަރުޖަމާ ކުރެވޭ canonical source ތައް:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` އަކީ synchronized canonical snapshot އެވެ. ޖަޕާނީ ބަސް `locales/ja.json` ގައި review ކުރެވިފައިވާ ތަރުޖަމާއެއްގެ ގޮތުގައި ބަހައްޓައެވެ، އަދި އޭގެ README snapshot އެ root `README.md` އަށް copy ކުރެއެވެ.
+`locales/en.json` އަކީ މައި ސްނެޕްޝޮޓެވެ. ޖަޕާނު ބަލަހައްޓަނީ `locales/ja.json` ގައެވެ.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-ތަރުޖަމާ maintenance އަކީ އާންމު CI އިން ވަކިކޮށް ބަހައްޓާ ކަމެކެވެ. އާންމު ބޭނުންކުރާ މީހުންނާއި CI އަށް translation credential އެއް ނުބޭނުމެވެ.
+ތަރުޖަމާ ބެލެހެއްޓުން އާންމު CI އާ ވަކިކޮށްފައިވެއެވެ.
 
 ## ލައިސަންސް
 
-Notebook scaffolding އާއި build/check scripts އަކީ MIT license އެވެ. Third Intelligence މޮޑެލް މިތަނުން އަލުން distribute ނުކުރެއެވެ އަދި **Apache-2.0** ގެ ދަށުން ހިނގައެވެ. Third-party dependency ތައް އެއެއްޗެހީގެ license ބަހައްޓައެވެ.
+މި ރިޕޮޒިޓަރީ ވަނީ MIT ލައިސަންސްގެ ދަށުގައެވެ. Third Intelligence މޮޑެލް މިތަނުގައި އަލުން ބަހައެއް ނުލެއެވެ، އަދި އެ މޮޑެލް ވަނީ **Apache-2.0** ގެ ދަށުގައެވެ. އެހެން ޑިޕެންޑެންސީތަކުގައި އެތަކެތީގެ އަމިއްލަ ލައިސަންސް ދެމިއޮވެއެވެ.

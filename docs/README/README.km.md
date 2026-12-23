@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-សៀវភៅកត់ត្រា Google Colab សម្រាប់បម្លែងសំឡេង និងវីដេអូជប៉ុនទៅជាអត្ថបទ ដោយប្រើ Third Intelligence **Haas-ja-v1.0**។
+សៀវភៅកំណត់ត្រា Google Colab សម្រាប់បម្លែងសំឡេង និងវីដេអូភាសាជប៉ុនទៅជាអត្ថបទ ដោយប្រើ **Haas-ja-v1.5** របស់ Third Intelligence។
 
-[![បើកក្នុង Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_km.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_km.ipynb)
 
 ## លក្ខណៈពិសេស
 
-- **ឥតគិតថ្លៃ:** ដំណើរការលើ runtime GPU ឥតគិតថ្លៃរបស់ Google Colab។
-- **ASR ភាសាជប៉ុន:** ប្រើ [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) ដែលជាម៉ូដែលប្រហែល 0.6B ប៉ារ៉ាម៉ែត្រ សម្រាប់ស្គាល់សុន្ទរកថាភាសាជប៉ុន។
-- **លឿន:** អាចដំណើរការការបម្លែងសំឡេងទៅអត្ថបទបានលឿន។
-- **សញ្ញាវណ្ណយុត្ត:** ម៉ូដែលបញ្ចេញសញ្ញាវណ្ណយុត្តជប៉ុនដែលបានប៉ាន់ស្មាន។
-- **ត្រាពេលវេលា និងចំណងជើងរង:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ដំណើរការឯកសារវែង:** អាចដំណើរការឯកសារសំឡេង និងវីដេអូវែងបានផងដែរ។
-- **គាំទ្រ Google Drive:** ផ្ទុកឯកសារឡើងដោយផ្ទាល់ ឬអានពី Google Drive; ZIP លទ្ធផលអាចរក្សាទុកទៅ Drive ជាជម្រើស។
+- **ឥតគិតថ្លៃ:** ដំណើរការលើ GPU runtime ឥតគិតថ្លៃរបស់ Google Colab។
+- **ASR ភាសាជប៉ុន:** ប្រើ [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B ប៉ារ៉ាម៉ែត្រ) ដែលមានភាពធន់នឹងសំឡេងរំខាន និងវណ្ណយុត្តិប្រសើរជាងមុន។
+- **រចនាប័ទ្មលទ្ធផល:** ប្ដូររវាង `intended` (លំនាំដើម) និង `verbatim`។
+- **មុខងារផ្ដោតលើអ្នកនិយាយ:** បញ្ចូលឃ្លីបគំរូ 0.5–60 វិនាទី របស់អ្នកនិយាយម្នាក់ ដើម្បីផ្ដោតលើគាត់ពេលមានសំឡេងជាន់គ្នា។
+- **វចនានុក្រមផ្ទាល់ខ្លួន:** បង្កើនការស្គាល់ឈ្មោះ និងពាក្យបច្ចេកទេស ដោយបន្ថែមរបៀបអាន។
+- **ម៉ាស៊ីនលឿន (ជាជម្រើស):** `USE_FAST_ENGINE` ជាលំនាំដើមគឺ `False`; បើកសម្រាប់ឯកសារវែង ឬច្រើន (~2 នាទីសម្រាប់ការចងក្រងលើកដំបូងលើ Colab T4)។
+- **ត្រាពេលវេលា និងអក្សររត់:** `subtitle` បង្កើត SRT ដោយប្រើព្រំដែនប៉ាន់ស្មាននៃផ្នែកសំឡេង; `none` បិទពេលវេលា។
+- **ដំណើរការឯកសារវែង:** គាំទ្រឯកសារសំឡេង និងវីដេអូវែងផងដែរ។
+- **ការគាំទ្រ Google Drive:** បង្ហោះផ្ទាល់ ឬអានពី Google Drive; ZIP លទ្ធផលអាចរក្សាទុកក្នុង Drive។
 - **លទ្ធផលច្រើនប្រភេទ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest និង ZIP។
 
-## របៀបប្រើ
+## របៀបប្រើប្រាស់
 
-1. ជ្រើស `INPUT_MODE` ក្នុង **1. Settings** ហើយកែសម្រួលការកំណត់ផ្សេងទៀតបើចាំបាច់។
-2. ជ្រើស **Runtime → Run all**។
-3. ជាមួយ `INPUT_MODE = "upload"` ជ្រើសឯកសារនៅ **2. File selection / mount Google Drive**។
-4. ZIP លទ្ធផលត្រូវបានទាញយកដោយស្វ័យប្រវត្តិបន្ទាប់ពីដំណើរការ។
+1. ជ្រើសរើស `INPUT_MODE` ក្នុង **1. Settings** និងកែសម្រួលការកំណត់ផ្សេងទៀតបើចាំបាច់។
+2. ជ្រើសរើស **Runtime → Run all**។
+3. ជាមួយ `INPUT_MODE = "upload"` ជ្រើសរើសឯកសារក្នុង **2. File selection / Google Drive mount**។
+4. ឯកសារ ZIP លទ្ធផលនឹងទាញយកដោយស្វ័យប្រវត្តិក្រោយចប់។
+
+## រចនាប័ទ្មលទ្ធផល មុខងារផ្ដោត និងវចនានុក្រមផ្ទាល់ខ្លួន
+
+- `OUTPUT_STYLE`: `intended` (លំនាំដើម) បង្កើតអត្ថបទស្អាតគ្មានពាក្យបំពេញ; `verbatim` បម្លែងតាមពាក្យសម្ដីទាំងស្រុង។
+- `USE_FAST_ENGINE`: បើក `haas_asr.fast.accelerate(model)` នៅពេលកំណត់ `True` (`False` ជាលំនាំដើម)។
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: ទុកទទេដើម្បីបង្ហោះ 0.5–60 វិនាទីក្នុងផ្នែកទី 2 ឬបញ្ជាក់ទីតាំងក្រោម MyDrive (ឬទីតាំងពេញលេញ)។
+- `CUSTOM_VOCABULARY`: បញ្ចូល `Term=reading1,reading2; Term2=reading` (របៀបអានជាធម្មតាជាកាណា; `=reading` ជាជម្រើស)។
 
 ## របៀបត្រាពេលវេលា
 
 - `none`: គ្មានព័ត៌មានពេលវេលា។
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `subtitle`: SRT ជាមួយពេលវេលាចាប់ផ្ដើម/បញ្ចប់ប៉ាន់ស្មាននៃផ្នែកសំឡេង (មិនមែនតាមពាក្យទេ)។
 
-## Decoder
+## ឌីកូដឌ័រ
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 ប្រើតែ TDT ប៉ុណ្ណោះ; CTC មិនមានទេ។
 
 ## ឯកសារវែង
 
-`CHUNK_SECONDS` គ្រប់គ្រងរយៈពេល chunk ខាងក្នុងសម្រាប់ឯកសារវែង។ តម្លៃធំជាងកាត់បន្ថយព្រំដែន និងរក្សា context ច្រើនជាង ប៉ុន្តែធ្វើឱ្យ inference នីមួយៗធ្ងន់ជាង និងអាចប្រើអង្គចងចាំ GPU ច្រើនជាង។ តម្លៃតូចជាងធ្វើឱ្យ inference នីមួយៗស្រាលជាង ប៉ុន្តែបង្កើតព្រំដែនច្រើនជាង ដែលអាចប៉ះពាល់ដល់ការស្គាល់នៅជុំវិញចំណុចទាំងនោះ។ ជាទូទៅណែនាំឱ្យប្រើតម្លៃលំនាំដើម។
+`CHUNK_SECONDS` គ្រប់គ្រងរយៈពេលនៃផ្នែកខាងក្នុងសម្រាប់ឯកសារវែង។ តម្លៃលំនាំដើមត្រូវបានណែនាំក្នុងករណីភាគច្រើន។
 
-## UI បានបកប្រែ
+## ចំណុចប្រទាក់ពហុភាសា
 
-ម៉ូដែល ASR ខ្លួនវា **សម្រាប់ភាសាជប៉ុនប៉ុណ្ណោះ**។ ការបកប្រែ README និង Colab UI គ្របដណ្តប់ **ភាសាសកម្ម ISO 639 Set 1 ទាំង 183** (មិនរាប់បញ្ចូល `sh` ដែលលែងប្រើ)។
+ម៉ូដែល ASR ផ្ទាល់គឺ **សម្រាប់តែភាសាជប៉ុនប៉ុណ្ណោះ**។ ការបកប្រែ README និងចំណុចប្រទាក់ Colab គ្របដណ្ដប់ **183 ភាសាសកម្មនៃ ISO 639 Set 1** (មិនរាប់បញ្ចូល `sh`)។
 
-ភាសាអង់គ្លេស (`en`) គឺជាប្រភពបកប្រែ canonical។ ភាសាជប៉ុន (`ja`) គឺជាការបកប្រែដែលបានពិនិត្យ និងត្រូវបានចម្លងទៅ root របស់ repository ជាការបង្ហាញ `README.md` លំនាំដើម។ README ភាសាជប៉ុននៅ root **មិនត្រូវបានប្រើជាប្រភពបកប្រែទេ**។ locale 181 ផ្សេងទៀតត្រូវបានបកប្រែដោយម៉ាស៊ីនពីភាសាអង់គ្លេស។
+ភាសាអង់គ្លេស (`en`) គឺជាប្រភពបកប្រែគោល។ ភាសាជប៉ុន (`ja`) ជាការបកប្រែដែលបានពិនិត្យ និងចម្លងជា `README.md`។ 181 ភាសាផ្សេងទៀតត្រូវបានបកប្រែពីភាសាអង់គ្លេស។
 
-## ចំណាំ
+## កំណត់ចំណាំ
 
-- Notebook ឈប់មុនចាប់ផ្តើម transcription ប្រសិនបើ GPU មិនមាន។
-- ពេលវេលាដំណើរការអាស្រ័យលើប្រវែង input ការកំណត់ និង GPU ដែល Colab ផ្តល់។ ការរត់លើកដំបូងក៏ទាញយក NeMo និងម៉ូដែលប្រហែល 1.23 GB ផងដែរ។
-- អូឌីយ៉ូវែងត្រូវបានដំណើរការជា chunks ខាងក្នុង ដូច្នេះការស្គាល់អាចត្រូវប៉ះពាល់នៅជុំវិញព្រំដែន chunk។
+- សៀវភៅកំណត់ត្រានឹងឈប់បើមិនមាន GPU។
+- ការដំណើរការលើកដំបូងទាញយក NeMo និងម៉ូដែល (~1.29 GB)។
+- សំឡេងវែងត្រូវបានដំណើរការជាផ្នែកៗ ដែលអាចប៉ះពាល់ដល់ការស្គាល់នៅព្រំដែន។
 
-## ប្រភព canonical និង generation
+## ប្រភពគោល និងការបង្កើត
 
 ប្រភព canonical ដែលអាចបកប្រែ:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` គឺជា synchronized canonical snapshot។ ភាសាជប៉ុនត្រូវបានថែរក្សាជា reviewed translation នៅ `locales/ja.json` ហើយ snapshot README របស់វាត្រូវបានចម្លងទៅ root `README.md`។
+`locales/en.json` គឺជាច្បាប់គោលដែលបានធ្វើសមកាលកម្ម។ ភាសាជប៉ុនត្រូវបានរក្សាទុកក្នុង `locales/ja.json`។
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-ការថែរក្សាការបកប្រែបំបែកពី CI ធម្មតា។ អ្នកប្រើធម្មតា និង CI មិនត្រូវការ translation credentials ទេ។
+ការថែទាំការបកប្រែត្រូវបានបំបែកចេញពី CI ធម្មតា។
 
-## អាជ្ញាបណ្ណ
+## អាជ្ញាប័ណ្ណ
 
-Notebook scaffolding និង build/check scripts មានអាជ្ញាបណ្ណ MIT។ ម៉ូដែល Third Intelligence មិនត្រូវបានចែកចាយឡើងវិញនៅទីនេះទេ ហើយស្ថិតក្រោម **Apache-2.0**។ Third-party dependencies រក្សាអាជ្ញាបណ្ណរបស់ខ្លួន។
+ឃ្លាំងកូដនេះស្ថិតក្រោមអាជ្ញាប័ណ្ណ MIT។ ម៉ូដែល Third Intelligence មិនត្រូវបានចែកចាយឡើងវិញនៅទីនេះទេ ហើយស្ថិតក្រោម **Apache-2.0**។ ផ្នែកពឹងផ្អែកភាគីទីបីរក្សាអាជ្ញាប័ណ្ណផ្ទាល់ខ្លួនរបស់វា។

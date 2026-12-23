@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook-ŋa Japanimiut nipaa video-lu allaguanŋortinniarlugu Third Intelligence **Haas-ja-v1.0** atorlugu.
+Google Colab aglaqvik aglaqłuni Japan-miutun audio suli video Third Intelligence **Haas-ja-v1.5**-mik.
 
-[![Colab-mi aŋmaq](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ik.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ik.ipynb)
 
-## Suliarisinnaġai
+## Atuġnaqtut
 
-- **Akiqanngitchuq:** Google Colab free GPU runtime-mi suliuruq.
-- **Japanimiut ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) aturuq, 0.6B parameter model-mik Japanimiut uqausiat allaguanŋortinniarlugit.
-- **Sukattuq:** Transcription sukkasuumik suliarisinnaġaa.
-- **Punctuation:** Model-ŋa Japanimiut allagvianni nalunaaqutait nalautchillugu saqqummersittagai.
-- **Timestamps subtitles-lu:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Aŋisuut files:** Sivisuut audio video-lu files suliarisinnaġai.
-- **Google Drive:** Files toqqaannartumik upload-giñ imaluunniit Google Drive-miittut atuġin; output ZIP piumaguvich Drive-mut tutquqsinnaġaat.
-- **Output assigiinngitsut:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP-lu.
+- **Akiitchuq:** Suliqtuq Google Colab akiitchuq GPU runtime-mi.
+- **Japan ASR:** Atuqtuq [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Output styles:** Allakaaqtillugu `intended` (sivulliq) suli `verbatim`.
+- **Focus mode:** Ililugu 0.5–60 s reference audio atausiq uqaqtumik.
+- **Custom vocabulary:** Sangiłisillugit atiq suli technical uqautchit.
+- **Tuaviqtuq engine (qiniġnaqtuq):** `USE_FAST_ENGINE` sivulliq `False`; Colab T4-mi sivulliq compilation ~2 minit.
+- **Timestamps suli subtitles:** `subtitle` sanaluni SRT; `none` qamillugu timing.
+- **Takisut files:** Suliqtuq takisut audio suli video files.
+- **Google Drive ikayuuti:** Direct upload suli Google Drive; ZIP save-laaqtuq Drive-mi.
+- **Outputs:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
 
-## Atuqtuġniq
+## Atuġniq
 
-1. `INPUT_MODE` **1. Settings**-mi toqqaruk, pisariaqpat settings allat allanngortikkit.
-2. **Runtime → Run all** toqqaruk.
-3. `INPUT_MODE = "upload"`-uppat, files **2. File selection / Google Drive mount**-mi toqqakkit.
-4. Suliap naammassippat output ZIP nammineq download-giñiġaqtuq.
+1. Qiniġlugu `INPUT_MODE` **1. Settings**-mi.
+2. Qiniġlugu **Runtime → Run all**.
+3. `INPUT_MODE = "upload"`-mi, qiniġlugit files **2. File selection / Google Drive mount**-mi.
+4. Suliqniq iniqpaŋ, ZIP download-laaqtuq iŋmiñik.
+
+## Output style, focus mode, suli custom vocabulary
+
+- `OUTPUT_STYLE`: `intended` (sivulliq) / `verbatim`.
+- `USE_FAST_ENGINE`: `True` ikillugu `haas_asr.fast.accelerate(model)` (`False` sivulliq).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: imaitchuq section 2 upload-mun (0.5–60 s) suli MyDrive path.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` (`=reading` qanugiq).
 
 ## Timestamp modes
 
-- `none`: piffissamik paasissutissaqanngilaq.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `none`: timing piitchuq.
+- `subtitle`: chunk SRT.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 atuqtuq TDT kisianni; CTC piitchuq.
 
-## Aŋisuut files
+## Takisut files
 
-`CHUNK_SECONDS` aŋisuup file-ŋa internal chunk-ni qanuq sivisutigisumik suliarineqassanersoq aquppaa. Value aŋiniqsaq boundaries ikilisaġai context-ilu amerlanerusumik tutquġaa, kisiannili inference atausiq oqimaanneruvoq GPU memory-lu amerlanerusumik atorsinnaġaa. Value mikiniqsaq inference-mik oqilisaaqtuq, kisiannili boundaries amerlanerusut suliarivai, taakkualu eqqaanni recognition allanngorsinnaġaa. Default amerlanerni atussallugu piuŋneruvoq.
+`CHUNK_SECONDS` aulataqtuq chunk duration. Sivulliq value nakuuruq.
 
-## Uqausiq lokal-giñiq
+## Uqautchit UI
 
-ASR model **Japanimiut uqausiannut kisimi** suliaruq. README Colab UI-lu lokal-giñiq **183 active ISO 639 Set 1 languages** tamaasa atuġai (`sh` deprecated-iuŋmat ilanngunneqanngilaq).
+ASR model **Japan-miutun kisianni**. README suli Colab UI **183 active ISO 639 Set 1** uqautchit (`sh` piiqtaq).
 
-English (`en`) canonical translation source-iuvoq. Japanese (`ja`) reviewed translation-iuvoq, repository root-mut default `README.md`-tut copy-giñiġaqtuq. Root Japanese README **translation source-ŋunngitchuq**. 181 locales allat English-miit machine-translated-iuput.
+Naluaġmiutun (`en`) canonical source. Japan (`ja`) reviewed translation (`README.md`). Asiŋit 181 uqautchit translated Naluaġmiutun-miñ.
 
-## Nalunaiqsuutit
+## Uqautchigutit
 
-- GPU pissarsiarinngippagu notebook transcription sioqqullugu unitsiġaqtuq.
-- Processing time input-ip sivisussusianik, settings-nik, Google Colab-milu GPU-mik tunineqarnermik aallaaveqarpoq. Siullermik run-giñiġami NeMo 1.23 GB model-lu download-giñiġaqtut.
-- Sivisuq audio internal chunks-ni suliarineqaqtuq, taimaattumik chunk boundaries eqqaanni recognition allanngorsinnaġaa.
+- GPU piitchuqpaŋ aglaqvik nuqqaġlaaqtuq.
+- Sivulliq run download NeMo suli ~1.29 GB model.
+- Takiqtuq audio avigługu suliqtuq.
 
-## Canonical source generation-lu
+## Canonical source suli generation
 
 Canonical source-t nutserneqarsinnaasut:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot-iuvoq. Japanese reviewed translation `locales/ja.json`-mi tutquġaqtuq, README snapshot-lu root `README.md`-mut copy-giñiġaqtuq.
+`locales/en.json` canonical; `locales/ja.json` reviewed Japanese.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ordinary CI-miit ayrı suliassaavoq. Ordinary users CI-lu translation credentials pisariaqartinngilaat.
+Translation maintenance avigtaq CI-miñ.
 
 ## License
 
-Notebook scaffolding build/check scripts-lu MIT licensed-iuput. Third Intelligence model maani redistribute-giñiġanngilaq, **Apache-2.0**-lu malillugu aqunneqarluni. Third-party dependencies namminneq licenses pigaat.
+Una repository MIT License-mi ittuq. Third Intelligence model maani aglaaŋŋittuq suli **Apache-2.0**-mi ittuq. Allat dependencies namminiq license-qartut.

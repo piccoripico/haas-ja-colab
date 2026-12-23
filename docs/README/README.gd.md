@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Leabhar-nota Google Colab airson fuaim is bhidio Iapanach ath-sgrìobhadh le Third Intelligence **Haas-ja-v1.0**.
+Leabhar-nòtaichean Google Colab airson fuaim is bhidio Seapanais a thar-sgrìobhadh le **Haas-ja-v1.5** bho Third Intelligence.
 
-[![Fosgail ann an Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_gd.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_gd.ipynb)
 
 ## Feartan
 
-- **An-asgaidh:** Ruithidh e air runtime GPU an-asgaidh aig Google Colab.
-- **ASR Iapanach:** Cleachdaidh e [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), modail le mu 0.6B paramadair airson aithneachadh cainnt Iapanach.
-- **Luath:** Faodar an tar-sgrìobhadh a phròiseasadh gu luath.
-- **Puingeachadh:** Bheir am modail a-mach puingeachadh Iapanach tuairmseach.
-- **Comharran-ama agus fo-thiotalan:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Pròiseasadh fhaidhlichean fada:** Faodar faidhlichean fuaime is bhidio fada a phròiseasadh cuideachd.
-- **Taic Google Drive:** Luchdaich faidhlichean suas gu dìreach no leugh iad à Google Drive; faodar an ZIP toraidh a shàbhaladh gu Drive ma thogras tu.
-- **Iomadh toradh:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest agus ZIP.
+- **An-asgaidh:** Ruithidh e air GPU an-asgaidh Google Colab.
+- **ASR Seapanais:** Cleachdaidh e [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B paramadairean) le dìon nas fheàrr an aghaidh fuaim agus puingeachadh.
+- **Stoidhlichean toraidh:** Atharraich eadar `intended` (bun-roghainn) agus `verbatim`.
+- **Modh fòcais:** Cuir criomag iomraidh 0.5–60 s de dh'aon neach-labhairt ris airson fòcas a chur air.
+- **Briathrachas gnàthaichte:** Neartaich ainmean is teirmean teicnigeach le leughaidhean roghainneil.
+- **Einnsean luath roghainneil:** Tha `USE_FAST_ENGINE` na `False` a ghnàth; cuir an comas airson obair fhada no baidsean (~2 mhionaid don chiad chur ri chèile air Colab T4).
+- **Stampaichean-ama is fo-thiotalan:** Cruthaichidh `subtitle` SRT le crìochan garbh earrannan; cuiridh `none` ùine dheth.
+- **Faidhlichean fada:** Giullachdaidh e faidhlichean fada fuaime is bhidio cuideachd.
+- **Taic Google Drive:** Luchdaich suas gu dìreach no leugh bho Google Drive; faodar an ZIP a shàbhaladh air Drive.
+- **Ioma-thoraidhean:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest agus ZIP.
 
 ## Cleachdadh
 
-1. Tagh `INPUT_MODE` ann an **1. Settings** agus atharraich na roghainnean eile ma tha feum air.
+1. Tagh `INPUT_MODE` ann an **1. Settings** agus atharraich roghainnean eile ma tha feum air.
 2. Tagh **Runtime → Run all**.
-3. Le `INPUT_MODE = "upload"`, tagh faidhlichean ann an **2. File selection / mount Google Drive**.
-4. Thèid an ZIP toraidh a luchdachadh sìos gu fèin-obrachail às dèidh a’ phròiseasaidh.
+3. Le `INPUT_MODE = "upload"`, tagh faidhlichean ann an **2. File selection / Google Drive mount**.
+4. Thèid an ZIP toraidh a luchdachadh a-nuas gu fèin-obrachail.
 
-## Modhan chomharran-ama
+## Stoidhle toraidh, modh fòcais agus briathrachas gnàthaichte
 
-- `none`: gun fhiosrachadh-ama.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: Bheir `intended` (bun-roghainn) teacsa glan; tar-sgrìobhaidh `verbatim` a h-uile càil facal air an fhacal.
+- `USE_FAST_ENGINE`: cuiridh e `haas_asr.fast.accelerate(model)` an comas nuair a tha e `True` (`False` a ghnàth).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: fàg bàn airson 0.5–60 s a luchdachadh suas ann an earrann 2 no cuir slighe fo MyDrive (no slighe iomlan) a-steach.
+- `CUSTOM_VOCABULARY`: cuir a-steach `Term=reading1,reading2; Term2=reading` (leughaidhean mar as trice ann an kana; faodar `=reading` fhàgail às).
 
-## Dì-chòdair
+## Modhan stampa-ama
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: gun fhiosrachadh ùine.
+- `subtitle`: SRT le amannan tòiseachaidh/crìochnachaidh garbh earrannan.
+
+## Dì-chòdaichear
+
+Cha chleachd Haas-ja-v1.5 ach TDT; chan eil CTC ri fhaighinn.
 
 ## Faidhlichean fada
 
-Bidh `CHUNK_SECONDS` a’ cumail smachd air fad nan chunk a-staigh airson faidhlichean fada. Lùghdaichidh luachan nas motha crìochan agus cumaidh iad barrachd co-theacsa, ach nì iad gach inference nas truime agus dh’fhaodadh iad barrachd cuimhne GPU a chleachdadh. Nì luachan nas lugha gach inference nas aotroime ach cruthaichidh iad barrachd chrìochan, agus dh’fhaodadh sin buaidh a thoirt air aithneachadh timcheall nan puingean sin. Thathar a’ moladh an luach bunaiteach sa mhòr-chuid de chùisean.
+Stiùiridh `CHUNK_SECONDS` fad nan earrannan a-staigh airson faidhlichean fada. Thathar a' moladh a' bhun-roghainn sa mhòr-chuid.
 
 ## Eadar-aghaidh ionadail
 
-Tha am modail ASR fhèin **airson Seapanais a-mhàin**. Tha ionadail README agus UI Colab a’ còmhdach nan **183 cànan gnìomhach ISO 639 Set 1** uile (`sh` seann-fhasanta air a dùnadh a-mach).
+Tha am modail ASR fhèin **airson Seapanais a-mhàin**. Còmhdaichidh ionadailachadh README agus Colab UI gach **183 cànan gnìomhach ISO 639 Set 1** (`sh` air fhàgail a-mach).
 
-Is e Beurla (`en`) an tùs eadar-theangachaidh canonical. Tha Seapanais (`ja`) na h-eadar-theangachadh ath-sgrùdaichte agus thèid a copachadh gu freumh an repository mar an taisbeanadh `README.md` bunaiteach. **Cha tèid** an README Seapanach sa fhreumh a chleachdadh mar thùs eadar-theangachaidh. Tha na 181 locale eile air an eadar-theangachadh gu fèin-obrachail bhon Bheurla.
+Is e Beurla (`en`) am prìomh thùs eadar-theangachaidh. Tha Seapanais (`ja`) na h-eadar-theangachadh ath-sgrùdaichte agus air a chopaigeadh mar `README.md`. Tha na 181 cànanan eile air an eadar-theangachadh bhon Bheurla.
 
-## Notaichean
+## Nòtaichean
 
-- Stadaidh an leabhar-nota mus tòisich an tar-sgrìobhadh mura h-eil GPU ri fhaighinn.
-- Tha ùine a’ phròiseasaidh an urra ri fad an ion-chuir, na roghainnean agus an GPU a shònraicheas Colab. Air a’ chiad ruith thèid NeMo agus am modail mu 1.23 GB a luchdachadh sìos cuideachd.
-- Thèid fuaim fhada a phròiseasadh ann an chunks a-staigh, agus mar sin dh’fhaodadh buaidh a bhith air aithneachadh timcheall chrìochan nan chunks.
+- Stadaidh an leabhar-nòtaichean mura bheil GPU ann.
+- Luchdaichidh a' chiad ruith NeMo agus am modail (~1.29 GB) a-nuas.
+- Thèid fuaim fhada a ghiullachd ann an earrannan a-staigh.
 
-## Tùs canonical agus gineadh
+## Prìomh thùs agus gineadh
 
 Tùsan canonical a ghabhas eadar-theangachadh:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-Is e `locales/en.json` an snapshot canonical sioncronaichte. Tha Seapanais air a cumail mar eadar-theangachadh ath-sgrùdaichte ann an `locales/ja.json`, agus thèid an snapshot README aice a chopaigeadh gu `README.md` sa fhreumh.
+Is e `locales/en.json` an lethbhreac canònach. Tha Seapanais air a cumail ann an `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Tha cumail suas eadar-theangachaidh air leth bho CI àbhaisteach. Chan fheum luchd-cleachdaidh àbhaisteach no CI teisteanasan eadar-theangachaidh.
+Tha cumail suas eadar-theangachaidhean air leth bho CI àbhaisteach.
 
 ## Ceadachas
 
-Tha structar an leabhair-nota agus na scripts build/check fo chead MIT. Chan eil am modail Third Intelligence air ath-sgaoileadh an seo agus tha e fo **Apache-2.0**. Cumaidh eisimeileachdan treas-phàrtaidh na ceadan aca fhèin.
+Tha an stòr-dàta seo fo cheadachas MIT. Cha tèid modail Third Intelligence ath-sgaoileadh an seo agus tha e fo **Apache-2.0**. Bidh na ceadachasan aca fhèin aig eisimeileachdan treas-phàrtaidh.

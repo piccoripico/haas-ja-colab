@@ -1,51 +1,60 @@
 # Haas Japanese Colab
 
-Google Colab-notebook voor het transcriberen van Japanse audio en video met Third Intelligence **Haas-ja-v1.0**.
+Google Colab-notebook voor het transcriberen van Japanse audio en video met **Haas-ja-v1.5** van Third Intelligence.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_nl.ipynb)
 
 ## Functies
 
-- **Gratis:** Werkt in de gratis GPU-runtime van Google Colab.
-- **Japanse ASR:** Gebruikt [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), een model met ongeveer 0.6B parameters voor Japanse spraakherkenning.
-- **Snel:** Transcriptie kan snel worden verwerkt.
-- **Interpunctie:** Het model geeft geschatte Japanse interpunctie weer.
-- **Tijdstempels en ondertitels:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Verwerking van lange bestanden:** Ook lange audio- en videobestanden kunnen worden verwerkt.
-- **Google Drive-ondersteuning:** Upload bestanden rechtstreeks of lees ze vanuit Google Drive; de uitvoer-ZIP kan optioneel in Drive worden opgeslagen.
+- **Gratis:** Draait op de gratis GPU-runtime van Google Colab.
+- **Japanse ASR:** Gebruikt [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) met verbeterde ruisbestendigheid en interpunctie.
+- **Uitvoerstijlen:** Schakel tussen `intended` (standaard) en `verbatim`.
+- **Focusmodus:** Geef een referentieclip van 0.5–60 s van één spreker op om op die persoon te focussen wanneer stemmen overlappen.
+- **Aangepaste woordenlijst:** Versterk namen en vaktermen met optionele leeswijzen.
+- **Optionele snelle engine:** `USE_FAST_ENGINE` is standaard `False`; schakel in voor lange of batchruns (~2 minuten eerste compilatie op Colab T4).
+- **Tijdstempels en ondertitels:** `subtitle` genereert SRT met geschatte segmentgrenzen; `none` schakelt tijdstempels uit.
+- **Verwerking van lange bestanden:** Ondersteunt ook lange audio- en videobestanden.
+- **Google Drive-ondersteuning:** Upload rechtstreeks of lees uit Google Drive; het uitvoer-ZIP kan op Drive worden opgeslagen.
 - **Meerdere uitvoerformaten:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest en ZIP.
 
 ## Gebruik
 
-1. Kies `INPUT_MODE` onder **1. Settings** en pas andere instellingen zo nodig aan.
+1. Kies `INPUT_MODE` in **1. Settings** en pas indien nodig andere instellingen aan.
 2. Selecteer **Runtime → Run all**.
-3. Kies bij `INPUT_MODE = "upload"` bestanden onder **2. File selection / Google Drive mount**.
-4. De uitvoer-ZIP wordt automatisch gedownload nadat de verwerking is voltooid.
+3. Met `INPUT_MODE = "upload"`, kies bestanden in **2. File selection / Google Drive mount**.
+4. Het uitvoer-ZIP wordt na verwerking automatisch gedownload.
+
+## Uitvoerstijl, focusmodus en aangepaste woordenlijst
+
+- `OUTPUT_STYLE`: `intended` (standaard) levert schone tekst zonder stopwoorden; `verbatim` transcribeert letterlijk.
+- `USE_FAST_ENGINE`: schakelt `haas_asr.fast.accelerate(model)` in bij `True` (`False` standaard).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: laat leeg om in sectie 2 een clip van 0.5–60 s te uploaden, of geef een pad onder MyDrive (of absoluut pad) op.
+- `CUSTOM_VOCABULARY`: voer `Term=reading1,reading2; Term2=reading` in (leeswijzen meestal in kana; `=reading` is optioneel).
 
 ## Tijdstempelmodi
 
-- `none`: geen timinginformatie.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `none`: geen tijdinformatie.
+- `subtitle`: SRT met geschatte begin-/eindtijden van segmenten (geen uitlijning op woordniveau).
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 gebruikt uitsluitend TDT; CTC is niet beschikbaar.
 
 ## Lange bestanden
 
-`CHUNK_SECONDS` bepaalt de interne chunkduur voor lange bestanden. Grotere waarden verminderen grenzen en behouden meer context, maar maken elke inferentie zwaarder en kunnen het GPU-geheugengebruik verhogen. Kleinere waarden maken elke inferentie lichter maar creëren meer grenzen, wat de herkenning rond die punten kan beïnvloeden. In de meeste gevallen wordt de standaardwaarde aanbevolen.
+`CHUNK_SECONDS` bepaalt de duur van interne segmenten voor lange bestanden. In de meeste gevallen wordt de standaardwaarde aanbevolen.
 
-## Gelokaliseerde interface
+## Gelokaliseerde gebruikersinterface
 
-Het ASR-model zelf is **alleen Japans**. De lokalisatie van README en Colab-UI omvat alle **183 actieve ISO 639 Set 1-talen** (het verouderde `sh` is uitgesloten).
+Het ASR-model zelf is **alleen voor Japans**. De lokalisatie van README en Colab-UI bestrijkt alle **183 actieve talen van ISO 639 Set 1** (exclusief het verouderde `sh`).
 
-Engels (`en`) is de canonieke vertaalbron. Japans (`ja`) is een beoordeelde vertaling en wordt naar de repository-root gekopieerd als de standaardpresentatie `README.md`. De Japanse root-README wordt **niet** als vertaalbron gebruikt. De overige 181 locales worden machinaal vanuit het Engels vertaald.
+Engels (`en`) is de canonieke vertaalbron. Japans (`ja`) is een nagekeken vertaling en wordt gekopieerd als `README.md`. De overige 181 talen zijn vanuit het Engels vertaald.
 
 ## Opmerkingen
 
-- Het notebook stopt vóór transcriptie als er geen GPU beschikbaar is.
-- De verwerkingstijd hangt af van de invoerlengte, instellingen en de door Colab toegewezen GPU. Bij de eerste run worden ook NeMo en het model van ongeveer 1.23 GB gedownload.
-- Lange audio wordt in interne chunks verwerkt, waardoor de herkenning rond chunkgrenzen kan worden beïnvloed.
+- Het notebook stopt als er geen GPU beschikbaar is.
+- De eerste uitvoering downloadt NeMo en het model (~1.29 GB).
+- Lange audio wordt in interne segmenten verwerkt, wat de herkenning bij grenzen kan beïnvloeden.
 
 ## Canonieke bron en generatie
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` is de gesynchroniseerde canonieke snapshot. Japans wordt onderhouden als beoordeelde vertaling in `locales/ja.json`, en de README-snapshot wordt naar de root gekopieerd als `README.md`.
+`locales/en.json` is de gesynchroniseerde canonieke kopie. Japans wordt bijgehouden in `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Vertaalonderhoud staat los van gewone CI. Gewone gebruikers en CI hebben geen vertaalreferenties nodig.
+Vertaalonderhoud is gescheiden van reguliere CI.
 
 ## Licentie
 
-De notebookstructuur en build-/controlescripts hebben een MIT-licentie. Het Third Intelligence-model wordt hier niet herverdeeld en valt onder **Apache-2.0**. Afhankelijkheden van derden behouden hun eigen licenties.
+Deze repository valt onder de MIT-licentie. Het Third Intelligence-model wordt hier niet herdistribueerd en valt onder **Apache-2.0**. Afhankelijkheden van derden behouden hun eigen licenties.

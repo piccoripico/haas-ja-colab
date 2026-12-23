@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** سان جاپاني آڊيو ۽ وڊيو کي متن ۾ بدلائڻ لاءِ Google Colab notebook.
+Third Intelligence جي **Haas-ja-v1.5** سان جاپاني آڊيو ۽ ويڊيو کي لکت ۾ تبديل ڪرڻ لاءِ Google Colab نوٽ بڪ.
 
-[![Colab ۾ کوليو](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_sd.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_sd.ipynb)
 
 ## خاصيتون
 
-- **مفت:** Google Colab جي مفت GPU runtime تي هلندو آهي.
-- **جاپاني ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) استعمال ڪري ٿو، جيڪو جاپاني speech recognition لاءِ لڳ ڀڳ 0.6B-parameter model آهي.
-- **تيز:** Transcription تيزيءَ سان process ڪري سگهجي ٿي.
-- **اوقاف:** Model اندازي ڪيل جاپاني punctuation output ڪري ٿو.
-- **Timestamp ۽ subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ڊگهي file processing:** ڊگهي audio ۽ video file پڻ process ڪري سگهجن ٿيون.
-- **Google Drive support:** File سڌي upload ڪريو يا Google Drive مان پڙهو؛ output ZIP اختياري طور Drive تي save ڪري سگهجي ٿو.
-- **گهڻا output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ۽ ZIP.
+- **مفت:** Google Colab جي مفت GPU رن ٽائيم تي هلي ٿو.
+- **جاپاني ASR:** بهتر شور جي مزاحمت ۽ رموزِ اوقاف سان گڏ [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B پيراميٽر) استعمال ڪري ٿو.
+- **آئوٽ پٽ انداز:** `intended` (ڊيفالٽ) ۽ `verbatim` جي وچ ۾ چونڊيو.
+- **فوڪس موڊ:** آوازن جي ملڻ وقت هڪ ڳالهائيندڙ تي ڌيان ڏيڻ لاءِ 0.5–60 سيڪنڊ جو حوالو ڪلپ ڏيو.
+- **ڪسٽم لغت:** اختياري پڙهڻيءَ سان نالن ۽ ٽيڪنيڪل اصطلاحن جي سڃاڻپ وڌايو.
+- **اختياري تيز انجن:** `USE_FAST_ENGINE` ڊيفالٽ طور `False` آهي؛ ڊگهن يا گڏيل ڪمن لاءِ فعال ڪريو (Colab T4 تي پهرين ڪمپائليشن ~2 منٽ).
+- **ٽائيم اسٽيمپ ۽ سب ٽائٽل:** `subtitle` حصن جي اندازي حدن سان SRT ٺاهي ٿو؛ `none` وقت بند ڪري ٿو.
+- **ڊگهن فائلن جي پروسيسنگ:** ڊگها آڊيو ۽ ويڊيو فائل به پروسيس ڪري سگهي ٿو.
+- **Google Drive سپورٽ:** سڌو اپلوڊ ڪريو يا Google Drive مان پڙهو؛ آئوٽ پٽ ZIP کي Drive ۾ محفوظ ڪري سگهجي ٿو.
+- **گھڻا آئوٽ پٽ:** TXT، Markdown، JSON، CSV، XLSX، SRT، manifest ۽ ZIP.
 
-## استعمال
+## استعمال جو طريقو
 
-1. **1. Settings** ۾ `INPUT_MODE` چونڊيو ۽ ضرورت هجي ته ٻيون setting ترتيب ڏيو.
+1. **1. Settings** ۾ `INPUT_MODE` چونڊيو ۽ ضرورت مطابق ٻيون سيٽنگون تبديل ڪريو.
 2. **Runtime → Run all** چونڊيو.
-3. جيڪڏهن `INPUT_MODE = "upload"` هجي ته **2. File selection / Google Drive mount** ۾ file چونڊيو.
-4. Processing مڪمل ٿيڻ کان پوءِ output ZIP پاڻمرادو download ٿيندو.
+3. `INPUT_MODE = "upload"` سان **2. File selection / Google Drive mount** ۾ فائل چونڊيو.
+4. پروسيس مڪمل ٿيڻ کان پوءِ ZIP پاڻمرادو ڊائونلوڊ ٿيندو.
 
-## Timestamp mode
+## آئوٽ پٽ انداز، فوڪس موڊ ۽ ڪسٽم لغت
 
-- `none`: ڪا timing information نه.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ڊيفالٽ) صاف متن ڏئي ٿو؛ `verbatim` لفظ به لفظ لکي ٿو.
+- `USE_FAST_ENGINE`: `True` هجڻ تي `haas_asr.fast.accelerate(model)` فعال ڪري ٿو (ڊيفالٽ `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: سيڪشن 2 ۾ 0.5–60 سيڪنڊ ڪلپ اپلوڊ ڪرڻ لاءِ خالي ڇڏيو يا MyDrive رستو (يا مڪمل رستو) ڏيو.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` داخل ڪريو (پڙهڻي عام طور ڪانا ۾؛ `=reading` اختياري آهي).
 
-## Decoder
+## ٽائيم اسٽيمپ موڊ
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: وقت جي ڪا معلومات ناهي.
+- `subtitle`: حصن جي اندازي شروعات/اختتام وقتن سان SRT (لفظ جي سطح تي نه).
 
-## ڊگهيون file
+## ڊيڪوڊر
 
-`CHUNK_SECONDS` ڊگهي file لاءِ استعمال ٿيندڙ internal chunk جي مدت کي ڪنٽرول ڪري ٿو. وڏيون value boundary گهٽ ڪن ٿيون ۽ وڌيڪ context محفوظ رکن ٿيون، پر هر inference وڌيڪ ڳرو ٿيندو ۽ GPU memory وڌي سگهي ٿي. ننڍيون value هر inference کي هلڪو ڪن ٿيون، پر وڌيڪ boundary ٺاهين ٿيون، جيڪي انهن هنڌن جي ڀرسان recognition تي اثر وجهي سگهن ٿيون. اڪثر حالتن ۾ default سفارش ڪيل آهي.
+Haas-ja-v1.5 رڳو TDT استعمال ڪري ٿو؛ CTC دستياب ناهي.
 
-## مقامي UI
+## ڊگها فائل
 
-ASR model پاڻ **Japanese-only** آهي. README ۽ Colab UI localization سڀني **183 active ISO 639 Set 1 languages** کي cover ڪري ٿي (deprecated `sh` شامل نه آهي).
+`CHUNK_SECONDS` ڊگهن فائلن لاءِ اندروني حصي جو مدو ڪنٽرول ڪري ٿو. گهڻن حالتن ۾ ڊيفالٽ قدر تجويز ڪيل آهي.
 
-English (`en`) canonical translation source آهي. Japanese (`ja`) reviewed translation آهي ۽ default `README.md` presentation طور repository root ڏانهن copy ٿئي ٿي. Root Japanese README کي translation source طور **استعمال نه ڪيو ويندو آهي**. باقي 181 locale English مان machine-translated آهن.
+## مقامي بڻايل UI
+
+ASR ماڊل پاڻ **رڳو جاپاني ٻوليءَ لاءِ** آهي. README ۽ Colab UI جو ترجمو **ISO 639 Set 1 جي سڀني 183 فعال ٻولين** (`sh` کان سواءِ) کي ڍڪي ٿو.
+
+انگريزي (`en`) بنيادي ترجمي جو ذريعو آهي. جاپاني (`ja`) نظرثاني ٿيل ترجمو آهي ۽ بنيادي `README.md` طور ڪاپي ٿئي ٿو. باقي 181 ٻوليون انگريزيءَ مان ترجمو ڪيل آهن.
 
 ## نوٽس
 
-- جيڪڏهن GPU موجود نه هجي ته notebook transcription کان اڳ بند ٿي ويندو.
-- Processing time input جي ڊيگهه، setting، ۽ Colab طرفان ڏنل GPU تي دارومدار رکي ٿو. پهرين run ۾ NeMo ۽ لڳ ڀڳ 1.23 GB model به download ٿيندو.
-- ڊگهو audio internal chunk ۾ process ٿيندو، تنهنڪري chunk boundary جي ڀرسان recognition متاثر ٿي سگهي ٿي.
+- جيڪڏهن GPU دستياب نه هجي ته نوٽ بڪ بيهي ويندو.
+- پهرين ڀيري هلائڻ تي NeMo ۽ ماڊل (~1.29 GB) ڊائونلوڊ ٿيندو.
+- ڊگهو آڊيو اندروني حصن ۾ پروسيس ٿيندو آهي، جيڪو حدن تي سڃاڻپ تي اثر وجهي سگهي ٿو.
 
-## Canonical source ۽ generation
+## بنيادي ذريعو ۽ تياري
 
-Canonical translatable source:
+ترجمي لائق بنيادي ذريعا:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot آهي. Japanese کي `locales/ja.json` ۾ reviewed translation طور برقرار رکيو وڃي ٿو، ۽ ان جو README snapshot root `README.md` ڏانهن copy ڪيو وڃي ٿو.
+`locales/en.json` هم وقت ساز بنيادي نقل آهي. جاپاني `locales/ja.json` ۾ رکيل آهي.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance عام CI کان الڳ آهي. عام user ۽ CI کي translation credential جي ضرورت ناهي.
+ترجمن جي سار سنڀال عام CI کان الڳ آهي.
 
-## License
+## لائسنس
 
-Notebook scaffolding ۽ build/check script MIT licensed آهن. Third Intelligence model هتي redistribute نٿو ڪيو وڃي ۽ **Apache-2.0** جي تابع آهي. Third-party dependency پنهنجا license برقرار رکن ٿا.
+هي ريپوزٽري MIT لائسنس هيٺ آهي. Third Intelligence ماڊل هتي ٻيهر ورهايو نه ٿو وڃي ۽ **Apache-2.0** هيٺ آهي. ٽئين ڌر جون انحصاريون پنهنجا لائسنس برقرار رکن ٿيون.

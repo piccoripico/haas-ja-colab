@@ -62,7 +62,7 @@ class LocalizationFinalizerContract(unittest.TestCase):
         spec.loader.exec_module(module)
         self.assertEqual(
             module.FINAL_ARCHIVE_NAME,
-            "haas-ja-colab-v1.0.0-set1-183-en-canonical-final.zip",
+            "haas-ja-colab-v1.5.0-set1-183-en-canonical-final.zip",
         )
 
 

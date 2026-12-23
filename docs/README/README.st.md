@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook bakeng sa ho fetolela audio le video ea Sejapane hore e be mongolo ka Third Intelligence **Haas-ja-v1.0**.
+Buka ea Google Colab ea ho ngola molumo le video ea Sejapane ka **Haas-ja-v1.5** ea Third Intelligence.
 
-[![Bula ho Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_st.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_st.ipynb)
 
 ## Likarolo
 
-- **Mahala:** E sebetsa ho GPU runtime ea mahala ea Google Colab.
-- **Japanese ASR:** E sebelisa [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model e nang le parameters tse ka bang 0.6B bakeng sa ho lemoha puo ea Sejapane.
-- **Ka potlako:** Transcription e ka sebetsoa ka potlako.
-- **Matšoao a puo:** Model e hlahisa Japanese punctuation eo e e hakantseng.
-- **Timestamps le subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Ho sebetsa files tse telele:** Audio le video files tse telele le tsona li ka sebetsoa.
-- **Tšehetso ea Google Drive:** Upload files ka kotloloho kapa u li bale ho Google Drive; output ZIP e ka bolokoa ho Drive haeba ho lakatseha.
-- **Outputs tse ngata:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, le ZIP.
+- **Mahala:** E sebetsa tikolohong ea GPU ea mahala ea Google Colab.
+- **ASR ea Sejapane:** E sebelisa [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) e nang le bokhoni bo ntlafalitsoeng ba ho mamella lerata le matšoao a puo.
+- **Mekhoa ea sephetho:** Khetha pakeng tsa `intended` (ea kamehla) le `verbatim`.
+- **Mokhoa oa ho tsepamisa maikutlo:** Fana ka molumo oa mohlala (0.5–60 s) oa sebui se le seng ho tsepama ho sona ha mantsoe a kopana.
+- **Mantsoe a ikhethileng:** Matlafatsa mabitso le mantsoe a theknoloji ka mekhoa ea ho bala.
+- **Enjene e potlakileng ea boikhethelo:** `USE_FAST_ENGINE` ke `False` ka kamehla; e bule bakeng sa lifaele tse telele kapa tse ngata (~metsotso e 2 compilation ea pele ho Colab T4).
+- **Matšoao a nako le li-subtitle:** `subtitle` e etsa SRT ka meeli e hakanyetsoang; `none` e tima nako.
+- **Lifaele tse telele:** E tšehetsa le lifaele tse telele tsa molumo le video.
+- **Tšehetso ea Google Drive:** Kenya ka kotloloho kapa u bale ho Google Drive; ZIP e ka bolokoa ho Drive.
+- **Liphetho tse ngata:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest le ZIP.
 
-## Mokhoa oa ho sebelisa
+## Mokhoa oa ho e sebelisa
 
-1. Khetha `INPUT_MODE` ho **1. Settings** 'me u fetole settings tse ling haeba ho hlokahala.
+1. Khetha `INPUT_MODE` ho **1. Settings** 'me u fetole litlhophiso tse ling ha ho hlokahala.
 2. Khetha **Runtime → Run all**.
-3. Ha `INPUT_MODE = "upload"`, khetha files ho **2. File selection / Google Drive mount**.
-4. Output ZIP e download ka bo eona ka mor'a hore processing e qete.
+3. Ka `INPUT_MODE = "upload"`, khetha lifaele ho **2. File selection / Google Drive mount**.
+4. ZIP e tla khoasolloa ka bo eona ha mosebetsi o fela.
 
-## Timestamp modes
+## Mokhoa oa sephetho, focus mode le mantsoe a ikhethileng
 
-- `none`: ha ho timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ea kamehla) mongolo o hloekileng; `verbatim` lentsoe ka lentsoe.
+- `USE_FAST_ENGINE`: ha e le `True`, e bula `haas_asr.fast.accelerate(model)` (`False` ka kamehla).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: tlohela ho se na letho ho kenya 0.5–60 s karolong ea 2 kapa u fane ka tsela ho MyDrive (kapa tsela e felletseng).
+- `CUSTOM_VOCABULARY`: kenya `Term=reading1,reading2; Term2=reading` (ho bala hangata ke ka kana; `=reading` ke boikhethelo).
+
+## Mekhoa ea matšoao a nako
+
+- `none`: ha ho tlhahisoleseling ea nako.
+- `subtitle`: SRT e nang le nako e hakanyetsoang ea ho qala/ho fela ea likarolo (eseng lentsoe ka lentsoe).
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 e sebelisa TDT feela; CTC ha e fumanehe.
 
-## Files tse telele
+## Lifaele tse telele
 
-`CHUNK_SECONDS` e laola internal chunk duration e sebelisoang bakeng sa files tse telele. Values tse kholo li fokotsa boundaries 'me li boloka context e ngata, empa inference ka 'ngoe e ba boima 'me e ka sebelisa GPU memory e ngata. Values tse nyenyane li etsa hore inference ka 'ngoe e be bobebe empa li hlahisa boundaries tse ngata, tse ka amang recognition haufi le libaka tseo. Default e khothaletsoa maemong a mangata.
+`CHUNK_SECONDS` e laola bolelele ba likarolo tsa kahare bakeng sa lifaele tse telele. Boleng ba kamehla bo khothalletsoa maemong a mangata.
 
-## UI e fetoletsoeng
+## UI ea lipuo tse ngata
 
-ASR model ka boeona ke **Japanese-only**. Localization ea README le Colab UI e akaretsa **183 active ISO 639 Set 1 languages** kaofela (deprecated `sh` e tlositsoe).
+Mohlala oa ASR ka booona ke oa **Sejapane feela**. Phetolelo ea README le Colab UI e akaretsa **lipuo tsohle tse 183 tse sebetsang tsa ISO 639 Set 1** (ntle le `sh`).
 
-English (`en`) ke canonical translation source. Japanese (`ja`) ke reviewed translation 'me e kopitsoa repository root e le default `README.md` presentation. Root Japanese README **ha e sebelisoe** e le translation source. Locales tse ling tse 181 ke machine-translated ho tsoa English.
+Senyesemane (`en`) ke mohloli oa mantlha oa phetolelo. Sejapane (`ja`) ke phetolelo e hlahlobiloeng 'me e kopitsoa e le `README.md`. Lipuo tse ling tse 181 li fetoletsoe ho tsoa Senyesemaneng.
 
 ## Lintlha
 
-- Notebook e ema pele ho transcription haeba GPU e sa fumanehe.
-- Processing time e itšetlehile ka bolelele ba input, settings, le GPU e abetsoeng ke Colab. Run ea pele e boetse e download NeMo le model ea hoo e ka bang 1.23 GB.
-- Long audio e sebetsoa ka internal chunks, kahoo recognition e ka ameha haufi le chunk boundaries.
+- Buka e tla ema haeba ho se na GPU.
+- Ts'ebetso ea pele e khoasolla NeMo le mohlala (~1.29 GB).
+- Molumo o molelele o sebetsoa ka likarolo kahare.
 
-## Canonical source le generation
+## Mohloli oa mantlha le ho hlahisa
 
 Mehloli ya motheo e ka fetolelwang:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ke synchronized canonical snapshot. Japanese e bolokoa e le reviewed translation ho `locales/ja.json`, 'me README snapshot ea eona e kopitsoa ho root `README.md`.
+`locales/en.json` ke kopi ea mantlha. Sejapane se bolokoa ho `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance e arohane le ordinary CI. Ordinary users le CI ha ba hloke translation credentials.
+Tlhokomelo ea liphetolelo e arohane le CI e tloaelehileng.
 
-## License
+## Laesense
 
-Notebook scaffolding le build/check scripts li na le MIT license. Third Intelligence model ha e abeloe hape mona 'me e laoloa ke **Apache-2.0**. Third-party dependencies li boloka licenses tsa tsona.
+Polokelo ena e tlas'a Laesense ea MIT. Mohlala oa Third Intelligence ha o abeloe hape mona 'me o tlas'a **Apache-2.0**. Lisebelisoa tse ling li boloka lilaesense tsa tsona.

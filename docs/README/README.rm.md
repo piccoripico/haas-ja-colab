@@ -1,51 +1,60 @@
 # Haas Japanese Colab
 
-Notebook Google Colab per transcriver audio e video giapunais cun Third Intelligence **Haas-ja-v1.0**.
+Cudesch da notas Google Colab per transcriver audio e video giapunais cun **Haas-ja-v1.5** da Third Intelligence.
 
-[![Avrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_rm.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_rm.ipynb)
 
-## Caracteristicas
+## Funcziuns
 
-- **Gratuit:** Cursa sin il runtime GPU gratuit da Google Colab.
-- **ASR giapunais:** Dovra [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), in model cun circa 0.6B parameters per la renconuschientscha da lingua giapunaisa.
-- **Svelt:** La transcripziun po vegnir elavurada svelt.
-- **Punctuaziun:** Il model producescha punctuaziun giapunaisa stimada.
-- **Marcaziuns da temp e suttitels:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Elavuraziun da datotecas lungas:** Er datotecas audio e video lungas pon vegnir elavuradas.
-- **Sustegn Google Drive:** Chargiai datotecas directamain u legiai ellas da Google Drive; il ZIP d’output po vegnir memorisà opziunalmain en Drive.
-- **Plirs outputs:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest e ZIP.
+- **Gratuit:** Funcziunescha sin la GPU gratuita da Google Colab.
+- **ASR giapunais:** Utilisescha [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) cun meglra resistenza encunter canera e punctuaziun.
+- **Stils da sortida:** Midar tranter `intended` (standard) e `verbatim`.
+- **Modus focus:** Inditgar in extract da referenza (0.5–60 s) d'in pledader per sa concentrar sin el cur che vuschs sa survetschan.
+- **Vocabulari persunalisà:** Rinforzar nums e terms tecnics cun lecturas opziunalas.
+- **Motor spert opziunal:** `USE_FAST_ENGINE` è `False` sco standard; activar per execuziuns lungas u batch (~2 minutas emprima compilaziun sin Colab T4).
+- **Marcas da temp e suttitels:** `subtitle` generescha SRT cun cunfins approximativs da segments; `none` deactivescha il temp.
+- **Datotecas lungas:** Elavurescha era datotecas lungas dad audio e video.
+- **Sustegn Google Drive:** Chargiar si directamain u leger ord Google Drive; il ZIP da sortida po vegnir memorisà sin Drive.
+- **Pliras sortidas:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest e ZIP.
 
 ## Utilisaziun
 
-1. Tscherna `INPUT_MODE` en **1. Parameters** ed adatta auters parameters sche necessari.
-2. Tscherna **Runtime → Run all**.
-3. Cun `INPUT_MODE = "upload"`, tscherna datotecas en **2. Selecziun da datotecas / montar Google Drive**.
-4. Il ZIP d’output vegn telechargià automaticamain suenter che l’elavuraziun è terminada.
+1. Tscherner `INPUT_MODE` en **1. Settings** ed adattar auters parameters sche necessari.
+2. Tscherner **Runtime → Run all**.
+3. Cun `INPUT_MODE = "upload"`, tscherner datotecas en **2. File selection / Google Drive mount**.
+4. Il ZIP da sortida vegn telechargià automaticamain suenter l'elavuraziun.
 
-## Modus da marcaziuns da temp
+## Stil da sortida, modus focus e vocabulari persunalisà
 
-- `none`: naginas infurmaziuns da temp.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (standard) furnescha text schuber senza pleds d'emplenida; `verbatim` transcriva pled per pled.
+- `USE_FAST_ENGINE`: activescha `haas_asr.fast.accelerate(model)` sche `True` (`False` standard).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: laschar vid per chargiar si 0.5–60 s en la secziun 2 u inditgar in percurs en MyDrive (u absolut).
+- `CUSTOM_VOCABULARY`: endatar `Term=reading1,reading2; Term2=reading` (lecturas per ordinari en kana; `=reading` è opziunal).
+
+## Modus da marcas da temp
+
+- `none`: nagina infurmaziun da temp.
+- `subtitle`: SRT cun temps approximativs da cumenzament/fin dals segments (betg al nivel da pled).
 
 ## Decodader
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 utilisescha mo TDT; CTC n'è betg disponibel.
 
 ## Datotecas lungas
 
-`CHUNK_SECONDS` controllescha la durada dals tocs interns duvrads per datotecas lungas. Valurs pli grondas reduceschan cunfins e mantegnan dapli context, ma mintga inferenza è pli greva e po duvrar dapli memoria GPU. Valurs pli pitschnas fan mintga inferenza pli leva, ma creeschan dapli cunfins che pon influenzar la renconuschientscha enturn quels puncts. La valur standard vegn recumandada en la gronda part dals cas.
+`CHUNK_SECONDS` controllescha la durada dals segments interns per datotecas lungas. La valur standard è recumandada en la gronda part dals cas.
 
 ## Interfatscha localisada
 
-Il model ASR sez è **mo giapunais**. La localisaziun dal README e da l’interfatscha Colab cuvra tut las **183 linguas activas ISO 639 Set 1** (`sh` obsolet exclus).
+Il model ASR sez è **mo per giapunais**. La localisaziun da README e Colab UI cumpiglia tut las **183 linguas activas dad ISO 639 Set 1** (`sh` exclus).
 
-Englais (`en`) è la funtauna canonica da translaziun. Giapunais (`ja`) è ina translaziun revisada e vegn copià a la ragisch dal repositori sco preschentaziun standard `README.md`. Il README giapunais da la ragisch **na vegn betg** duvrà sco funtauna da translaziun. Ils auters 181 locales vegnan translatads automaticamain da l’englais.
+Englais (`en`) è la funtauna canonica da translaziun. Giapunais (`ja`) è ina translaziun revidida e vegn copiada sco `README.md`. Las autras 181 linguas èn translatadas ord l'englais.
 
 ## Remartgas
 
-- Il notebook sa ferma avant la transcripziun sche nagina GPU è disponibla.
-- Il temp d’elavuraziun dependa da la lunghezza da l’input, dals parameters e da la GPU attribuida da Colab. L’emprima execuziun telechargia era NeMo ed il model da circa 1.23 GB.
-- Audio lung vegn elavurà en tocs interns, uschia che la renconuschientscha po vegnir influenzada enturn ils cunfins dals tocs.
+- Il cudesch da notas sa ferma sche nagina GPU n'è disponibla.
+- L'emprima execuziun telechargia NeMo ed il model (~1.29 GB).
+- Audio lung vegn elavurà en segments interns, quai che po influenzar la renconuschientscha als cunfins.
 
 ## Funtauna canonica e generaziun
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` è il snapshot canonic sincronisà. Giapunais vegn mantegnì sco translaziun revisada en `locales/ja.json`, ed il snapshot README vegn copià a `README.md` a la ragisch.
+`locales/en.json` è la copia canonica sincronisada. Giapunais vegn mantegnì en `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-La mantegnida da translaziuns è separada dal CI ordinari. Utilisaders ordinaris e CI na dovran naginas credenzialas da translaziun.
+Il mantegniment da translaziuns è separà dal CI ordinari.
 
 ## Licenza
 
-La structura dal notebook e scripts build/check èn sut licenza MIT. Il model Third Intelligence na vegn betg redistribuì qua ed è reglà da **Apache-2.0**. Dependenzas da terzas partidas mantegnan lur atgnas licenzas.
+Quest deposit è sut la licenza MIT. Il model da Third Intelligence na vegn betg redistribuì qua ed è sut **Apache-2.0**. Dependenzas da terzs mantegnan lur atgnas licenzas.

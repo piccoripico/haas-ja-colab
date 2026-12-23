@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** ахархәарала аиапон аудиои видеои ртранскрипциазы Google Colab notebook.
+Third Intelligence **Haas-ja-v1.5** ахархәарала иапон бызшәала иҟоу абжьытәи авидеотәи фаилқәа рыҩразы Google Colab атетрад.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ab.ipynb)
 
-## Алшарақәа
+## Аҷыдарақәа
 
-- **Хәыда-ԥсадатәи:** Google Colab хәыда-ԥсадатәи GPU runtime аҟны аус ауеит.
-- **Иапон ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) ахархәара ауеит, уи аиапон абжьы аилкааразы 0.6B параметр змоу модельуп.
-- **Иццакуеит:** Атранскрипциа ирласны иҟаҵазар ауеит.
-- **Ариашара:** Амодель аиапон ариашаратә дыргақәа аԥнагоит.
-- **Аамҭа дыргақәеи асубтитрқәеи:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Афайл дуқәа аус рыдулара:** Аудиои видеои афайл дуқәагьы аус рыдулара ауеит.
-- **Google Drive адгыларա:** Афайлқәа ишиашоу иҭажәгал, мамзаргьы Google Drive аҟынтә шәрыԥхьала; алҵшәатә ZIP Drive аҟны иҵәахзар ауеит.
-- **Алҵшәақәа жәпакы:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
+- **Хәыда-ԥсада:** Google Colab ахәыда-ԥсадатәи GPU runtime аҿы аус ауеит.
+- **Иапон ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) ахархәара ауеит, 0.63B апараметрқәа змоу амодел.
+- **Аҭыжьратә стильқәа:** `intended` (шаблонла) насгьы `verbatim` рыбжьара аиҭакра.
+- **Афокус арежим:** 0.5–60 с ҿырԥштә бжьы ахархәарала иалкаау ацәажәаҩ иажәақәа рымацара рыҩра.
+- **Ахархәаҩ ижәар:** Ахатә хьӡқәеи атерминқәеи рыздырра арӷәӷәара.
+- **Ирласу аинференс амотор (алхрала):** `USE_FAST_ENGINE` шаблонла `False`; аус дуқәа рзы аҿакра алшоит (Colab T4 аҿы раԥхьатәи акомпилациа ~2 минуҭ).
+- **Аамҭа дыргақәеи асубтитрқәеи:** `subtitle` SRT аԥнаҵоит афрагментқәа рҳәаақәа рыла; `none` аамҭа дыргақәа аҿынахуеит.
+- **Афаил дуқәа:** Абжьытәи авидеотәи фаил дуқәа аус рыдулара алшоит.
+- **Google Drive адгылара:** Афаилқәа рыҭагалара ма Google Drive аҟынтә рыԥхьара; ZIP Drive ахь аиқәырхара алшоит.
+- **Аформатқәа:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
 
-## Ахархәара
+## Ахархәашьа
 
-1. **1. Settings** аҟны `INPUT_MODE` алышәх, pisariaqartхаргьы дара settings шәаԥсах.
-2. **Runtime → Run all** алышәх.
-3. `INPUT_MODE = "upload"` акәзар, **2. File selection / Google Drive mount** аҟны афайлқәа алышәх.
-4. Аус адулара анынҵәалак, алҵшәатә ZIP автоматла download ҟалоит.
+1. **1. Settings** аҿы `INPUT_MODE` алх.
+2. **Runtime → Run all** алх.
+3. `INPUT_MODE = "upload"` акәзар, **2. File selection / Google Drive mount** аҿы афаилқәа алх.
+4. Аус анхыркәшахалак, ZIP архив автоматла иҭагалахоит.
 
-## Timestamp режимқәа
+## Аҭыжьратә стиль, афокус арежим, ахархәаҩ ижәар
 
-- `none`: аԥхынатә адыррақәа ыҟаӡам.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (шаблонла) ицқьоу атекст; `verbatim` ишҳәоу еиԥш.
+- `USE_FAST_ENGINE`: `True` аан `haas_asr.fast.accelerate(model)` аҿанакуеит (шаблонла `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: иҭацәны иаанрыжь 2-тәи ахәҭаҿы 0.5–60 с абжьы аҭагаларазы, ма MyDrive амҩа арба.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` форматла иҭагал (`=reading` алыхратәуп).
 
-## Decoder
+## Аамҭа дыргақәа ррежим
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: аамҭа дыргақәа амам.
+- `subtitle`: афрагментқәа рҳәаақәа рыла SRT.
 
-## Афайл дуқәа
+## Адекодер
 
-`CHUNK_SECONDS` афайл дуқәа рзы internal chunk-иамҭа шьақәнаргылоит. Ахә дуқәа boundary-қәа еиҵартәуеит, context еиҳагьы ихьчоит, аха inference бжаӡа еиҳагьы ицәгьоуп, GPU memory ахархәарагьы иазҳауеит. Ахә маҷқәа inference иарманшәалоит, аха boundary-қәа еиҳаны иаԥыргоит, уи урҭ аҭыҧқәа рҿы recognition ианырыр алшо. Ирацәаны default ахә лҵшәаны еиӷьуп.
+Haas-ja-v1.5 TDT мацара ахархәара ауеит; CTC аҟам.
 
-## Алокализациа зызу UI
+## Афаил дуқәа
 
-ASR амодель ахаҭа **аиапон бызшәазы мацара** ауп. READMEи Colab UIи рлокализациа **ISO 639 Set 1 актив 183 бызшәак** зегьы аҵанакуеит (`sh` аныжьуп).
+`CHUNK_SECONDS` афаил дуқәа ршара аамҭа шьақәнаргылоит. Еиҳарак ашаблон ҵакы бжьагалоуп.
 
-Англыз (`en`) — canonical translation source. Аиапон (`ja`) — reviewed translation, default `README.md` рәԥшра аҳасабала repository root ахь икопиахоит. Root аҿы аиапон README **translation source аҳасабала ахархәара аҭам**. Егьырҭ 181 locale англыз аҟынтә machine-translate ҟалоит.
+## Абызшәа рацәа UI
+
+ASR амодел **иапон бызшәа мацаразы** ауп. README насгьы Colab UI **183 active ISO 639 Set 1** бызшәақәа рыла иҟоуп (`sh` аламкәа).
+
+Англыз бызшәа (`en`) каноникатә хыҵхырҭоуп. Иапон бызшәа (`ja`) гәаҭоу еиҭагауп, `README.md` ахь иагоуп. Егьырҭ 181 бызшәа англыз аҟынтә еиҭагоуп.
 
 ## Азгәаҭақәа
 
-- GPU ыҟазарым, notebook атранскрипциа иалагаанӡа иаанхоит.
-- Аус адулара иамҭа input аҭбаара, settings, Colab иҟанаҵаз GPU ирыдҳәалоуп. Аԥхьатәи run NeMoи 1.23 GB амодельигьы download ҟанагоит.
-- Аудио ду internal chunk-қәа рыла аус адулара амоуп, уи азы chunk boundary-қәа рааигәара recognition ианырыр алшо.
+- GPU аҟамзар атетрад аангылоит.
+- Раԥхьатәи алагамҭазы NeMo насгьы ~1.29 GB амодел ҭагалахоит.
+- Абжьы ду хәҭа-хәҭала ишаны аус адулахоит.
 
-## Canonical sourceи generationи
+## Каноникатә хыҵхырҭеи аԥҵареи
 
 Canonical а翻訳 зылшо sources:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot ауп. Аиапон `locales/ja.json` аҟны reviewed translation аҳасабала иҵәахуп, уи README snapshot root `README.md` ахь икопиахоит.
+`locales/en.json` каноникатә ҭыхымҭоуп. `locales/ja.json` гәаҭоу иапон еиҭагауп.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ordinary CI аҟынтә хазыуп. Ordinary usersи CIи translation credentials рҭахым.
+Аиҭагара аиқәыршәара CI аҟынтә иалкаауп.
 
-## License
+## Алицензиа
 
-Notebook scaffoldingи build/check scriptsи MIT license рымоуп. Third Intelligence амодель араҟа ирыладырҵәом, **Apache-2.0** аҵаҟа ауп. Third-party dependencies дара рлицензиақәа рыхьчоит.
+Ари арепозитори MIT лицензиа аҵаҟа иҟоуп. Third Intelligence амодель ара еиҭашам, **Apache-2.0** аҵаҟа иҟоуп. Егьырҭ ахьыԥшрақәа рхатәы лицензиақәа рымоуп.

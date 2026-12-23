@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Notebook Google Colab ສຳລັບຖອດສຽງແລະວິດີໂອພາສາຍີ່ປຸ່ນດ້ວຍ Third Intelligence **Haas-ja-v1.0**.
+ປຶ້ມບັນທຶກ Google Colab ສຳລັບຖອດສຽງ ແລະ ວິດີໂອພາສາຍີ່ປຸ່ນດ້ວຍ **Haas-ja-v1.5** ຂອງ Third Intelligence.
 
-[![ເປີດໃນ Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_lo.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_lo.ipynb)
 
 ## ຄຸນສົມບັດ
 
-- **ຟຣີ:** ເຮັດວຽກເທິງ GPU runtime ຟຣີຂອງ Google Colab.
-- **ASR ພາສາຍີ່ປຸ່ນ:** ໃຊ້ [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model ປະມານ 0.6B parameters ສຳລັບຮັບຮູ້ສຽງພາສາຍີ່ປຸ່ນ.
-- **ໄວ:** ສາມາດ process transcription ໄດ້ຢ່າງໄວ.
-- **ເຄື່ອງໝາຍວັກຕອນ:** Model ສົ່ງອອກເຄື່ອງໝາຍວັກຕອນພາສາຍີ່ປຸ່ນທີ່ຄາດຄະເນ.
-- **Timestamps ແລະ subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ປະມວນຜົນໄຟລ໌ຍາວ:** ສາມາດ process audio ແລະ video ໄຟລ໌ຍາວໄດ້.
-- **ຮອງຮັບ Google Drive:** Upload ໄຟລ໌ໂດຍກົງ ຫຼືອ່ານຈາກ Google Drive; output ZIP ສາມາດ save ໄປ Drive ໄດ້ຕາມຕ້ອງການ.
-- **Output ຫຼາຍຮູບແບບ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ແລະ ZIP.
+- **ຟຣີ:** ໃຊ້ງານໄດ້ເທິງ GPU runtime ຟຣີຂອງ Google Colab.
+- **ASR ພາສາຍີ່ປຸ່ນ:** ໃຊ້ [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B ພາຣາມິເຕີ) ທີ່ທົນທານຕໍ່ສຽງລົບກວນ ແລະ ໃສ່ເຄື່ອງໝາຍວັກຕອນໄດ້ດີຂຶ້ນ.
+- **ຮູບແບບຜົນລັບ:** ສະຫຼັບລະຫວ່າງ `intended` (ຄ່າເລີ່ມຕົ້ນ) ແລະ `verbatim`.
+- **ໂໝດໂຟກັສ:** ໃຫ້ຄລິບອ້າງອີງ 0.5–60 ວິນາທີຂອງຜູ້ເວົ້າຄົນດຽວ ເພື່ອໂຟກັສໃສ່ຜູ້ນັ້ນເມື່ອສຽງຊ້ອນກັນ.
+- **ຄຳສັບກຳນົດເອງ:** ເພີ່ມການຮູ້ຈຳຊື່ ແລະ ຄຳສັບເຕັກນິກພ້ອມຄຳອ່ານ.
+- **ເອັນຈິນໄວ (ທາງເລືອກ):** `USE_FAST_ENGINE` ເປັນ `False` ຕາມຄ່າເລີ່ມຕົ້ນ; ເປີດໃຊ້ສຳລັບໄຟລ໌ຍາວ ຫຼື ຫຼາຍໄຟລ໌ (~2 ນາທີຄອມໄພລ໌ຄັ້ງທຳອິດເທິງ Colab T4).
+- **ເວລາ ແລະ ຄຳບັນຍາຍ:** `subtitle` ສ້າງ SRT ດ້ວຍຂອບເຂດເວລາໂດຍປະມານ; `none` ປິດເວລາ.
+- **ໄຟລ໌ຍາວ:** ຮອງຮັບໄຟລ໌ສຽງ ແລະ ວິດີໂອຍາວ.
+- **ຮອງຮັບ Google Drive:** ອັບໂຫຼດໂດຍກົງ ຫຼື ອ່ານຈາກ Google Drive; ສາມາດບັນທຶກ ZIP ລົງ Drive ໄດ້.
+- **ຜົນລັບຫຼາຍຮູບແບບ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ແລະ ZIP.
 
-## ວິທີໃຊ້
+## ວິທີໃຊ້ງານ
 
-1. ເລືອກ `INPUT_MODE` ໃນ **1. Settings** ແລະປັບ settings ອື່ນຖ້າຈຳເປັນ.
+1. ເລືອກ `INPUT_MODE` ໃນ **1. Settings** ແລະ ປັບຕັ້ງຄ່າອື່ນໆຖ້າຈຳເປັນ.
 2. ເລືອກ **Runtime → Run all**.
-3. ເມື່ອ `INPUT_MODE = "upload"`, ເລືອກໄຟລ໌ໃນ **2. File selection / Google Drive mount**.
-4. Output ZIP ຈະ download ອັດຕະໂນມັດຫຼັງ process ສຳເລັດ.
+3. ດ້ວຍ `INPUT_MODE = "upload"`, ເລືອກໄຟລ໌ໃນ **2. File selection / Google Drive mount**.
+4. ໄຟລ໌ ZIP ຈະດາວໂຫຼດອັດຕະໂນມັດຫຼັງປະມວນຜົນແລ້ວ.
 
-## Timestamp modes
+## ຮູບແບບຜົນລັບ, ໂໝດໂຟກັສ ແລະ ຄຳສັບກຳນົດເອງ
+
+- `OUTPUT_STYLE`: `intended` (ຄ່າເລີ່ມຕົ້ນ) ໃຫ້ຂໍ້ຄວາມສະອາດບໍ່ມີຄຳສອດແຊກ; `verbatim` ຖອດສຽງຕາມຄຳເວົ້າທຸກຄຳ.
+- `USE_FAST_ENGINE`: ເປີດໃຊ້ `haas_asr.fast.accelerate(model)` ເມື່ອເປັນ `True` (`False` ຄ່າເລີ່ມຕົ້ນ).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: ປະວ່າງໄວ້ເພື່ອອັບໂຫຼດ 0.5–60 ວິນາທີໃນສ່ວນທີ 2 ຫຼື ລະບຸເສັ້ນທາງໃນ MyDrive (ຫຼື ເສັ້ນທາງເຕັມ).
+- `CUSTOM_VOCABULARY`: ໃສ່ `Term=reading1,reading2; Term2=reading` (ຄຳອ່ານມັກເປັນຄານະ; `=reading` ເປັນທາງເລືອກ).
+
+## ໂໝດເວລາ
 
 - `none`: ບໍ່ມີຂໍ້ມູນເວລາ.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `subtitle`: SRT ພ້ອມເວລາເລີ່ມ/ສິ້ນສຸດໂດຍປະມານຂອງແຕ່ລະຊ່ວງ (ບໍ່ແມ່ນລະດັບຄຳ).
 
-## Decoder
+## ຕົວຖອດລະຫັດ
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 ໃຊ້ສະເພາະ TDT; ບໍ່ມີ CTC.
 
 ## ໄຟລ໌ຍາວ
 
-`CHUNK_SECONDS` ຄວບຄຸມໄລຍະ internal chunk ສຳລັບໄຟລ໌ຍາວ. ຄ່າໃຫຍ່ຂຶ້ນຫຼຸດ boundaries ແລະຮັກສາ context ໄດ້ຫຼາຍ, ແຕ່ແຕ່ລະ inference ໜັກຂຶ້ນ ແລະອາດໃຊ້ GPU memory ຫຼາຍ. ຄ່ານ້ອຍລົງເຮັດ inference ເບົາລົງ ແຕ່ສ້າງ boundaries ຫຼາຍ, ຊຶ່ງອາດກະທົບ recognition ບໍລິເວນນັ້ນ. ແນະນຳ default value ໃນກໍລະນີສ່ວນໃຫຍ່.
+`CHUNK_SECONDS` ຄວບຄຸມຄວາມຍາວຂອງຊ່ວງພາຍໃນສຳລັບໄຟລ໌ຍາວ. ແນະນຳໃຫ້ໃຊ້ຄ່າເລີ່ມຕົ້ນໃນກໍລະນີສ່ວນໃຫຍ່.
 
-## UI ທີ່ແປເປັນພາສາທ້ອງຖິ່ນ
+## UI ຫຼາຍພາສາ
 
-ASR model ຕົວມັນເອງແມ່ນ **ພາສາຍີ່ປຸ່ນເທົ່ານັ້ນ**. README ແລະ Colab UI localization ຄອບຄຸມທັງ **183 active ISO 639 Set 1 languages** (`sh` deprecated ຖືກຕັດອອກ).
+ໂມເດວ ASR ເອງຮອງຮັບ **ສະເພາະພາສາຍີ່ປຸ່ນເທົ່ານັ້ນ**. ການແປ README ແລະ Colab UI ຄອບຄຸມ **183 ພາສາທີ່ໃຊ້ງານຂອງ ISO 639 Set 1** (ບໍ່ລວມ `sh`).
 
-English (`en`) ແມ່ນ canonical translation source. Japanese (`ja`) ແມ່ນ reviewed translation ແລະຖືກ copy ໄປ repository root ເປັນ default `README.md` presentation. Root Japanese README **ບໍ່ໃຊ້ເປັນ translation source**. ອີກ 181 locales ແມ່ນ machine-translated ຈາກ English.
+ພາສາອັງກິດ (`en`) ເປັນແຫຼ່ງຕົ້ນສະບັບ. ພາສາຍີ່ປຸ່ນ (`ja`) ເປັນການແປທີ່ກວດສອບແລ້ວ ແລະ ຖືກຄັດລອກເປັນ `README.md`. ອີກ 181 ພາສາແມ່ນແປມາຈາກພາສາອັງກິດ.
 
 ## ໝາຍເຫດ
 
-- Notebook ຢຸດກ່ອນ transcription ຖ້າ GPU ບໍ່ມີ.
-- Processing time ຂຶ້ນກັບ input length, settings, ແລະ GPU ທີ່ Colab ຈັດໃຫ້. ຮອບທຳອິດຍັງ download NeMo ແລະ model ປະມານ 1.23 GB.
-- Audio ຍາວ process ເປັນ internal chunks, ດັ່ງນັ້ນ recognition ອາດຖືກກະທົບໃກ້ chunk boundaries.
+- ປຶ້ມບັນທຶກຈະຢຸດຖ້າບໍ່ມີ GPU.
+- ການແລ່ນຄັ້ງທຳອິດຈະດາວໂຫຼດ NeMo ແລະ ໂມເດວ (~1.29 GB).
+- ສຽງຍາວຖືກປະມວນຜົນເປັນຊ່ວງພາຍໃນ.
 
-## Canonical source ແລະ generation
+## ແຫຼ່ງຕົ້ນສະບັບ ແລະ ການສ້າງ
 
 Canonical sources ທີ່ແປໄດ້:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ແມ່ນ synchronized canonical snapshot. Japanese ຖືກຮັກສາເປັນ reviewed translation ໃນ `locales/ja.json`, ແລະ README snapshot ຂອງມັນຖືກ copy ໄປ root `README.md`.
+`locales/en.json` ເປັນສະບັບຕົ້ນສະບັບທີ່ຊິ້ງແລ້ວ. ພາສາຍີ່ປຸ່ນເກັບໄວ້ໃນ `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ແຍກຈາກ CI ປົກກະຕິ. Users ປົກກະຕິ ແລະ CI ບໍ່ຕ້ອງມີ translation credentials.
+ການດູແລການແປແຍກອອກຈາກ CI ປົກກະຕິ.
 
-## License
+## ໃບອະນຸຍາດ
 
-Notebook scaffolding ແລະ build/check scripts ແມ່ນ MIT licensed. Third Intelligence model ບໍ່ redistribute ຢູ່ນີ້ ແລະຢູ່ພາຍໃຕ້ **Apache-2.0**. Third-party dependencies ຮັກສາ licenses ຂອງຕົນ.
+ຄັງຂໍ້ມູນນີ້ຢູ່ພາຍໃຕ້ໃບອະນຸຍາດ MIT. ໂມເດວ Third Intelligence ບໍ່ໄດ້ຖືກແຈກຢາຍຊ້ຳຢູ່ທີ່ນີ້ ແລະ ຢູ່ພາຍໃຕ້ **Apache-2.0**. ສ່ວນປະກອບພາຍນອກອື່ນໆຍັງຄົງໃຊ້ໃບອະນຸຍາດຂອງຕົນເອງ.

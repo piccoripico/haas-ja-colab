@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** ഉപയോഗിച്ച് ജാപ്പനീസ് ഓഡിയോയും വീഡിയോയും ട്രാൻസ്‌ക്രൈബ് ചെയ്യാനുള്ള Google Colab നോട്ട്‌ബുക്ക്.
+Third Intelligence-ന്റെ **Haas-ja-v1.5** ഉപയോഗിച്ച് ജാപ്പനീസ് ഓഡിയോയും വീഡിയോയും ട്രാൻസ്ക്രൈബ് ചെയ്യാനുള്ള Google Colab നോട്ട്ബുക്ക്.
 
-[![Colab-ൽ തുറക്കുക](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ml.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ml.ipynb)
 
 ## സവിശേഷതകൾ
 
-- **സൗജന്യം:** Google Colab-ന്റെ സൗജന്യ GPU runtime-ൽ പ്രവർത്തിക്കുന്നു.
-- **ജാപ്പനീസ് ASR:** ജാപ്പനീസ് ശബ്ദം തിരിച്ചറിയാൻ ഏകദേശം 0.6B പാരാമീറ്ററുകളുള്ള [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) മോഡൽ ഉപയോഗിക്കുന്നു.
-- **വേഗം:** ട്രാൻസ്‌ക്രിപ്ഷൻ വേഗത്തിൽ പ്രോസസ് ചെയ്യാം.
-- **വിരാമചിഹ്നങ്ങൾ:** മോഡൽ കണക്കാക്കിയ ജാപ്പനീസ് വിരാമചിഹ്നങ്ങൾ ഔട്ട്പുട്ട് ചെയ്യുന്നു.
-- **ടൈംസ്റ്റാമ്പുകളും സബ്‌ടൈറ്റിലുകളും:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ദീർഘ ഫയൽ പ്രോസസ്സിംഗ്:** ദീർഘമായ ഓഡിയോ, വീഡിയോ ഫയലുകളും പ്രോസസ് ചെയ്യാം.
-- **Google Drive പിന്തുണ:** ഫയലുകൾ നേരിട്ട് അപ്‌ലോഡ് ചെയ്യുകയോ Google Drive-ൽ നിന്ന് വായിക്കുകയോ ചെയ്യാം; ഔട്ട്പുട്ട് ZIP ഐച്ഛികമായി Drive-ൽ സേവ് ചെയ്യാം.
-- **ഒന്നിലധികം ഔട്ട്പുട്ടുകൾ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
+- **സൗജന്യം:** Google Colab-ന്റെ സൗജന്യ GPU റൺടൈമിൽ പ്രവർത്തിക്കുന്നു.
+- **ജാപ്പനീസ് ASR:** മെച്ചപ്പെടുത്തിയ ശബ്ദപ്രതിരോധവും വിരാമചിഹ്നങ്ങളുമുള്ള [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B പാരാമീറ്ററുകൾ) ഉപയോഗിക്കുന്നു.
+- **ഔട്ട്‌പുട്ട് ശൈലികൾ:** `intended` (ഡിഫോൾട്ട്), `verbatim` എന്നിവയ്ക്കിടയിൽ മാറുക.
+- **ഫോക്കസ് മോഡ്:** ശബ്ദങ്ങൾ കൂടിക്കലരുമ്പോൾ ഒരു പ്രഭാഷകനിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കാൻ 0.5–60 സെക്കൻഡ് റഫറൻസ് ക്ലിപ്പ് നൽകുക.
+- **കസ്റ്റം പദാവലി:** പേരുകളും സാങ്കേതിക പദങ്ങളും ഓപ്ഷണൽ ഉച്ചാരണങ്ങളോടെ ശക്തിപ്പെടുത്തുക.
+- **ഓപ്ഷണൽ വേഗതയേറിയ എഞ്ചിൻ:** `USE_FAST_ENGINE` ഡിഫോൾട്ടായി `False` ആണ്; നീളമുള്ളതോ കൂട്ടായതോ ആയ റണ്ണുകൾക്കായി ഓണാക്കുക (Colab T4-ൽ ആദ്യ കമ്പൈലേഷൻ ~2 മിനിറ്റ്).
+- **ടൈംസ്റ്റാമ്പുകളും സബ്ടൈറ്റിലുകളും:** `subtitle` ഏകദേശ വിഭാഗ അതിർത്തികളോടെ SRT സൃഷ്ടിക്കുന്നു; `none` സമയം ഒഴിവാക്കുന്നു.
+- **നീളമുള്ള ഫയലുകൾ:** നീളമുള്ള ഓഡിയോ, വീഡിയോ ഫയലുകളും പ്രോസസ്സ് ചെയ്യാം.
+- **Google Drive പിന്തുണ:** നേരിട്ട് അപ്‌ലോഡ് ചെയ്യുകയോ Google Drive-ൽ നിന്ന് വായിക്കുകയോ ചെയ്യുക; ഔട്ട്‌പുട്ട് ZIP Drive-ൽ സംരക്ഷിക്കാം.
+- **വിവിധ ഔട്ട്‌പുട്ടുകൾ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
 
-## ഉപയോഗം
+## ഉപയോഗരീതി
 
-1. **1. ക്രമീകരണങ്ങൾ** എന്നതിൽ `INPUT_MODE` തിരഞ്ഞെടുക്കുകയും ആവശ്യമെങ്കിൽ മറ്റ് ക്രമീകരണങ്ങൾ മാറ്റുകയും ചെയ്യുക.
+1. **1. Settings**-ൽ `INPUT_MODE` തിരഞ്ഞെടുത്ത് ആവശ്യമെങ്കിൽ മറ്റ് ക്രമീകരണങ്ങൾ മാറ്റുക.
 2. **Runtime → Run all** തിരഞ്ഞെടുക്കുക.
-3. `INPUT_MODE = "upload"` ആണെങ്കിൽ **2. ഫയൽ തിരഞ്ഞെടുക്കൽ / Google Drive മൗണ്ട്** എന്നതിൽ ഫയലുകൾ തിരഞ്ഞെടുക്കുക.
-4. പ്രോസസ്സിംഗ് പൂർത്തിയായ ശേഷം ഔട്ട്പുട്ട് ZIP സ്വയം ഡൗൺലോഡ് ചെയ്യും.
+3. `INPUT_MODE = "upload"` ആണെങ്കിൽ **2. File selection / Google Drive mount**-ൽ ഫയലുകൾ തിരഞ്ഞെടുക്കുക.
+4. പ്രോസസ്സിംഗ് പൂർത്തിയായാൽ ഔട്ട്‌പുട്ട് ZIP സ്വയമേവ ഡൗൺലോഡ് ആകും.
+
+## ഔട്ട്‌പുട്ട് ശൈലി, ഫോക്കസ് മോഡ്, കസ്റ്റം പദാവലി
+
+- `OUTPUT_STYLE`: `intended` (ഡിഫോൾട്ട്) വൃത്തിയുള്ള ടെക്സ്റ്റ് നൽകുന്നു; `verbatim` പറഞ്ഞതുപോലെതന്നെ രേഖപ്പെടുത്തുന്നു.
+- `USE_FAST_ENGINE`: `True` ആകുമ്പോൾ `haas_asr.fast.accelerate(model)` സജീവമാക്കുന്നു (`False` ഡിഫോൾട്ട്).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: വിഭാഗം 2-ൽ 0.5–60 സെക്കൻഡ് ക്ലിപ്പ് അപ്‌ലോഡ് ചെയ്യാൻ ഒഴിച്ചിടുക, അല്ലെങ്കിൽ MyDrive പാത്ത് (അല്ലെങ്കിൽ പൂർണ്ണ പാത്ത്) നൽകുക.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` നൽകുക (ഉച്ചാരണം സാധാരണയായി കാനയിൽ; `=reading` ഓപ്ഷണലാണ്).
 
 ## ടൈംസ്റ്റാമ്പ് മോഡുകൾ
 
-- `none`: സമയവിവരം ഒന്നുമില്ല.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `none`: സമയ വിവരമില്ല.
+- `subtitle`: വിഭാഗങ്ങളുടെ ഏകദേശ ആരംഭ/അവസാന സമയങ്ങളോടെ SRT (വാക്ക് തലത്തിലല്ല).
 
-## ഡികോഡർ
+## ഡീകോഡർ
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 TDT മാത്രമേ ഉപയോഗിക്കൂ; CTC ലഭ്യമല്ല.
 
-## ദീർഘ ഫയലുകൾ
+## നീളമുള്ള ഫയലുകൾ
 
-`CHUNK_SECONDS` ദീർഘ ഫയലുകൾക്കുള്ള ആന്തരിക chunk ദൈർഘ്യം നിയന്ത്രിക്കുന്നു. വലിയ മൂല്യങ്ങൾ chunk അതിരുകൾ കുറച്ച് കൂടുതൽ context നിലനിർത്തും, പക്ഷേ ഓരോ inference-ഉം ഭാരമേറിയതാകുകയും കൂടുതൽ GPU memory ഉപയോഗിക്കാനും ഇടയാക്കും. ചെറിയ മൂല്യങ്ങൾ inference ലഘൂകരിക്കും, പക്ഷേ കൂടുതൽ അതിരുകൾ സൃഷ്ടിക്കുന്നതിനാൽ അവിടങ്ങളിലെ തിരിച്ചറിയലിനെ ബാധിക്കാം. സാധാരണ default മൂല്യം ശുപാർശ ചെയ്യുന്നു.
+`CHUNK_SECONDS` നീളമുള്ള ഫയലുകളുടെ ആന്തരിക വിഭാഗ ദൈർഘ്യം നിയന്ത്രിക്കുന്നു. മിക്കപ്പോഴും ഡിഫോൾട്ട് മൂല്യം ശുപാർശ ചെയ്യുന്നു.
 
-## ലോക്കലൈസ്ഡ് UI
+## പ്രാദേശികവൽക്കരിച്ച UI
 
-ASR മോഡൽ തന്നെ **ജാപ്പനീസ് മാത്രം** പിന്തുണക്കുന്നു. README, Colab UI ലോക്കലൈസേഷൻ **183 സജീവ ISO 639 Set 1 ഭാഷകൾ** എല്ലാം ഉൾക്കൊള്ളുന്നു (deprecated `sh` ഒഴിവാക്കി).
+ASR മോഡൽ **ജാപ്പനീസ് ഭാഷയ്ക്ക് മാത്രമുള്ളതാണ്**. README, Colab UI പ്രാദേശികവൽക്കരണം **183 സജീവ ISO 639 Set 1 ഭാഷകളും** (`sh` ഒഴികെ) ഉൾക്കൊള്ളുന്നു.
 
-ഇംഗ്ലീഷ് (`en`) ആണ് canonical translation source. ജാപ്പനീസ് (`ja`) പരിശോധിച്ച വിവർത്തനമാണ്; repository root-ൽ default `README.md` ആയി കോപ്പി ചെയ്യുന്നു. Root ജാപ്പനീസ് README **വിവർത്തന സ്രോതസായി ഉപയോഗിക്കില്ല**. ശേഷിക്കുന്ന 181 locales ഇംഗ്ലീഷിൽ നിന്ന് machine translation ചെയ്യുന്നു.
+ഇംഗ്ലീഷ് (`en`) ആണ് മുഖ്യ വിവർത്തന ഉറവിടം. ജാപ്പനീസ് (`ja`) അവലോകനം ചെയ്ത വിവർത്തനമാണ്, ഇത് പ്രധാന `README.md` ആയി പകർത്തുന്നു. മറ്റ് 181 ഭാഷകളും ഇംഗ്ലീഷിൽ നിന്ന് വിവർത്തനം ചെയ്തവയാണ്.
 
 ## കുറിപ്പുകൾ
 
-- GPU ലഭ്യമല്ലെങ്കിൽ ട്രാൻസ്‌ക്രിപ്ഷൻ തുടങ്ങുന്നതിന് മുമ്പ് നോട്ട്‌ബുക്ക് നിർത്തും.
-- പ്രോസസ്സിംഗ് സമയം input ദൈർഘ്യം, ക്രമീകരണങ്ങൾ, Colab നൽകുന്ന GPU എന്നിവയെ ആശ്രയിക്കുന്നു. ആദ്യ run-ൽ NeMoയും ഏകദേശം 1.23 GB മോഡലും ഡൗൺലോഡ് ചെയ്യും.
-- ദീർഘ ഓഡിയോ ആന്തരിക chunks ആയി പ്രോസസ് ചെയ്യുന്നതിനാൽ chunk അതിരുകൾക്കടുത്ത് തിരിച്ചറിയൽ ബാധിക്കാം.
+- GPU ലഭ്യമല്ലെങ്കിൽ നോട്ട്ബുക്ക് നിൽക്കും.
+- ആദ്യ റണ്ണിൽ NeMo-യും മോഡലും (~1.29 GB) ഡൗൺലോഡ് ആകുന്നു.
+- നീളമുള്ള ഓഡിയോ ആന്തരിക ഭാഗങ്ങളായി പ്രോസസ്സ് ചെയ്യുന്നതിനാൽ അതിർത്തികളിൽ തിരിച്ചറിയലിനെ ബാധിക്കാം.
 
-## Canonical source-ും generation-ും
+## മുഖ്യ ഉറവിടവും നിർമ്മാണവും
 
 വിവർത്തനം ചെയ്യാവുന്ന canonical sources:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot ആണ്. ജാപ്പനീസ് `locales/ja.json`-ൽ reviewed translation ആയി പരിപാലിക്കുന്നു; അതിന്റെ README snapshot root `README.md`-ലേക്ക് കോപ്പി ചെയ്യുന്നു.
+`locales/en.json` സമന്വയിപ്പിച്ച മുഖ്യ പകർപ്പാണ്. ജാപ്പനീസ് `locales/ja.json`-ൽ പരിപാലിക്കുന്നു.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance സാധാരണ CI-യിൽ നിന്ന് വേർതിരിച്ചിരിക്കുന്നു. സാധാരണ ഉപയോക്താക്കൾക്കും CI-ക്കും translation credentials ആവശ്യമില്ല.
+വിവർത്തന പരിപാലനം സാധാരണ CI-ൽ നിന്ന് വേർതിരിച്ചിരിക്കുന്നു.
 
 ## ലൈസൻസ്
 
-Notebook scaffolding-ും build/check scripts-ും MIT ലൈസൻസിലാണ്. Third Intelligence മോഡൽ ഇവിടെ redistribute ചെയ്യുന്നില്ല; അത് **Apache-2.0** പ്രകാരമാണ്. Third-party dependencies അവരുടെ സ്വന്തം ലൈസൻസുകൾ നിലനിർത്തുന്നു.
+ഈ റിപ്പോസിറ്ററി MIT ലൈസൻസിന് കീഴിലാണ്. Third Intelligence മോഡൽ ഇവിടെ പുനർവിതരണം ചെയ്യുന്നില്ല, അതിന് **Apache-2.0** ബാധകമാണ്. തേർഡ്-പാർട്ടി ആശ്രിതത്വങ്ങൾക്ക് അവയുടെ സ്വന്തം ലൈസൻസുകൾ നിലനിൽക്കും.

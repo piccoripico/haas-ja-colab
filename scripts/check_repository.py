@@ -16,6 +16,7 @@ NOTEBOOKS = ROOT / "notebooks"
 READMES = ROOT / "docs" / "README"
 SOURCE_README = ROOT / "source" / "README.en.md"
 ROOT_README = ROOT / "README.md"
+VERSION_FILE = ROOT / "VERSION"
 ROOT_PRESENTATION = "ja"
 
 errors: list[str] = []
@@ -25,6 +26,8 @@ EXPECTED_LOCALE_SCHEMA = {
     "status", "translation_source", "canonical_source_sha256",
     "placeholders", "readme_markdown"
 }
+VAR_PATTERN = re.compile(r"\{[a-zA-Z_][a-zA-Z0-9_]*\}")
+UNEXPANDED_TOKEN_PATTERN = re.compile(r"\{\{[a-zA-Z0-9_.]+\}\}")
 
 
 def load_json(path: Path) -> dict:
@@ -34,6 +37,10 @@ def load_json(path: Path) -> dict:
 def fail(message: str) -> None:
     errors.append(message)
 
+
+expected_version = VERSION_FILE.read_text(encoding="utf-8").strip() if VERSION_FILE.exists() else ""
+if expected_version != "v1.5.0":
+    fail(f"VERSION must be v1.5.0, got {expected_version!r}")
 
 expected_codes = set(LANGUAGES)
 if SET1_DATA.get("count") != 183 or len(expected_codes) != 183:
@@ -97,7 +104,13 @@ canonical_hash = hashlib.sha256(canonical_payload).hexdigest()
 if en.get("canonical_source_sha256") != canonical_hash:
     fail("en canonical source hash is stale")
 
-placeholder_keys = set(en.get("placeholders", {}))
+en_placeholders = en.get("placeholders", {})
+placeholder_keys = set(en_placeholders)
+expected_vars = {
+    k: set(VAR_PATTERN.findall(str(v)))
+    for k, v in en_placeholders.items()
+    if k != "intro_markdown"
+}
 status_counts: Counter[str] = Counter()
 for code in sorted(expected_codes & locale_codes):
     row = load_json(LOCALES / f"{code}.json")
@@ -105,8 +118,14 @@ for code in sorted(expected_codes & locale_codes):
 
     if row.get("language") != code:
         fail(f"{code}: language field mismatch")
-    if set(row.get("placeholders", {})) != placeholder_keys:
+    row_placeholders = row.get("placeholders", {})
+    if set(row_placeholders) != placeholder_keys:
         fail(f"{code}: placeholder key mismatch")
+    else:
+        for k, req_vars in expected_vars.items():
+            got_vars = set(VAR_PATTERN.findall(str(row_placeholders[k])))
+            if got_vars != req_vars:
+                fail(f"{code}: format variable mismatch in {k}: expected {sorted(req_vars)}, got {sorted(got_vars)}")
     if set(row) != EXPECTED_LOCALE_SCHEMA:
         fail(f"{code}: locale schema mismatch: {sorted(set(row) ^ EXPECTED_LOCALE_SCHEMA)}")
     if row.get("canonical_source_sha256") != canonical_hash:
@@ -140,9 +159,11 @@ else:
 meta = canonical_nb.get("metadata", {}).get("haas_ja_colab", {})
 if meta.get("canonical_language") != "en":
     fail("English canonical notebook metadata must declare canonical_language=en")
+if meta.get("version") != expected_version:
+    fail(f"English canonical notebook metadata version must be {expected_version}")
 if canonical_nb.get("cells"):
     intro = "".join(canonical_nb["cells"][0].get("source", []))
-    if intro.rstrip("\n") != str(en.get("placeholders", {}).get("intro_markdown", "")).rstrip("\n"):
+    if intro.rstrip("\n") != str(en_placeholders.get("intro_markdown", "")).rstrip("\n"):
         fail("en intro snapshot differs from canonical notebook")
 
 # Runtime invariants must hold for the canonical notebook.
@@ -152,18 +173,35 @@ canonical_code = "\n".join(
     if cell.get("cell_type") == "code"
 )
 for token in (
-    'MODEL_ID = "third-intelligence/Haas-ja-v1.0"',
+    'MODEL_ID = "third-intelligence/Haas-ja-v1.5"',
     'TRANSFORMERS_VERSION = "4.57.6"',
+    "e8764a8b01a3db66b1260eb43b424c3a3536828a",
     'os.environ["USE_TF"] = "0"',
-    'haas_asr.load_model(',
-    'haas_asr.transcribe(',
-    'split_at_quiet_points(',
+    'os.environ["USE_FLAX"] = "0"',
+    'os.environ["TRANSFORMERS_NO_TF"] = "1"',
+    'OUTPUT_STYLE = "intended"',
+    "USE_FAST_ENGINE = False",
+    "ENABLE_FOCUS_MODE = False",
+    'FOCUS_SPEAKER_PATH = ""',
+    'CUSTOM_VOCABULARY = ""',
+    "asr_model.set_mode(OUTPUT_STYLE)",
+    "haas_asr.load_model(",
+    "haas_asr.fast.accelerate(",
+    "haas_asr.embed_speaker(",
+    "haas_asr.Vocabulary(",
+    "haas_asr.transcribe(",
+    "split_at_quiet_points(",
     'TIMESTAMP_MODE = "subtitle"',
-    'SAVE_OUTPUTS_TO_GOOGLE_DRIVE = False',
-    'approximate_chunk_bounds',
+    "SAVE_OUTPUTS_TO_GOOGLE_DRIVE = False",
+    "approximate_chunk_bounds",
+    "importlib.invalidate_caches()",
 ):
     if token not in canonical_code:
         fail("canonical notebook missing runtime invariant: " + token)
+if "Haas-ja-v1.0" in canonical_code:
+    fail("canonical notebook must not retain legacy Haas-ja-v1.0 reference")
+if "acc614f68769dcbfae9dba96b48439c4a66295af" in canonical_code:
+    fail("canonical notebook must not retain legacy v1.0 Haas-ASR commit")
 if "torch.cuda.empty_cache()" in canonical_code:
     fail("canonical notebook must not call torch.cuda.empty_cache() between chunks")
 
@@ -189,6 +227,8 @@ for path in notebook_paths:
     if row.get("canonical_source_sha256") != canonical_hash:
         fail(f"{code}: generated notebook locale is stale")
     nb = load_json(path)
+    if UNEXPANDED_TOKEN_PATTERN.search(path.read_text(encoding="utf-8")):
+        fail(f"{code}: generated notebook contains unexpanded template token")
     for index, cell in enumerate(nb.get("cells", [])):
         if cell.get("cell_type") != "code":
             continue
@@ -219,11 +259,12 @@ for code in sorted(readme_codes):
     expected_link = f"notebooks/Haas_Japanese_Colab_{code}.ipynb"
     if expected_link not in text:
         fail(f"{code}: localized README does not link to its localized notebook")
+    if UNEXPANDED_TOKEN_PATTERN.search(text):
+        fail(f"{code}: localized README contains unexpanded template token")
 
 # Documentation remains Japanese, while its policy must describe English source.
 expected_doc_headings = {
     "ARCHITECTURE.md": "# アーキテクチャ",
-    "LOCALIZATION_SCOPE.md": "# ローカライズ対象範囲",
     "LOCALIZATION.md": "# ローカライズ保守",
     "LANGUAGES.md": "# ローカライズ対応状況",
 }
@@ -255,11 +296,13 @@ for path in active_contract_files:
     if path.name != "check_repository.py" and old_sync_token in text:
         fail(f"obsolete Japanese canonical sync reference in {path.relative_to(ROOT)}")
 
-translation_helper = (ROOT / "scripts" / "translate_full_locales.py").read_text(encoding="utf-8")
-if 'source="ja"' in translation_helper or '"sl": "ja"' in translation_helper:
-    fail("translation helper must translate from English canonical source")
-if "AZURE_" + "TRANSLATOR_KEY" in translation_helper or "Ocp-Apim-" + "Subscription-Key" in translation_helper:
-    fail("translation helper must not require cloud credentials")
+translation_helper_path = ROOT / "scripts" / "translate_full_locales.py"
+if translation_helper_path.exists():
+    translation_helper = translation_helper_path.read_text(encoding="utf-8")
+    if 'source="ja"' in translation_helper or '"sl": "ja"' in translation_helper:
+        fail("translation helper must translate from English canonical source")
+    if "AZURE_" + "TRANSLATOR_KEY" in translation_helper or "Ocp-Apim-" + "Subscription-Key" in translation_helper:
+        fail("translation helper must not require cloud credentials")
 
 # Privacy/secret scan.
 secret_patterns = [
@@ -270,8 +313,8 @@ secret_patterns = [
     re.compile(r"[A-Za-z]:" + r"\\Users\\" + r"[^\\\s]+", re.I),
     re.compile("/" + "Users" + r"/[^/\s]+/"),
     re.compile("/" + "home" + r"/[^/\s]+/"),
-    re.compile("/" + "mnt" + "/" + "data" + r"(?:/|\\b)"),
-    re.compile("/" + "Transcript_projects" + r"(?:/|\\b)"),
+    re.compile("/" + "mnt" + "/" + "data" + r"(?:/|\b)"),
+    re.compile("/" + "Transcript_projects" + r"(?:/|\b)"),
     re.compile(r"(?i)api[_-]?key\s*[:=]\s*['\"][^'\"]{8,}['\"]"),
 ]
 email_pattern = re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")

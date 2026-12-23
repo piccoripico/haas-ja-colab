@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Bonj Google Colab notebook neix yungh Third Intelligence **Haas-ja-v1.0** dawz audio caeuq video Vah Yitbun doxgaiq baenz saw.
+Sawgei Google Colab yungq **Haas-ja-v1.5** youq Third Intelligence ma bienq yinhsingh caeuq sizbinz vah Yizbwnj baenz saw.
 
-[![Hai youq Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_za.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_za.ipynb)
 
-## Gijndei
+## Gungnengz
 
-- **Mbouj yungh ngaenz:** Guh youq Google Colab free GPU runtime.
-- **Vah Yitbun ASR:** Yungh [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), dwg model miz daih'iek 0.6B-parameter guh songj yinh Vah Yitbun.
-- **Vaiq:** Transcription ndaej process vaiq.
-- **Punctuation:** Model fat ok punctuation Vah Yitbun itding.
-- **Timestamps caeuq subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Process file raez:** Audio caeuq video file raez cungj ndaej process.
-- **Google Drive support:** Upload file doxgaiq roxnaeuz doeg de youq Google Drive; output ZIP ndaej siengj nyi save youq Drive.
-- **Output lai cungj:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, caeuq ZIP.
+- **Mienxfei:** Youq Google Colab mienxfei GPU runtime laj yungh.
+- **Vah Yizbwnj ASR:** Yungq [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B canhsou).
+- **Suhcuz yanghswz:** Ndaw `intended` (mozrwnh) caeuq `verbatim` bienq.
+- **Focus mode:** Daih bouxcangq deuz 0.5–60 miau canhkao yinhsingh ma.
+- **Swjdiengj daeujguh:** Giangzvaq sibiez mingzcoh caeuq gij swj cinhsiz.
+- **Gvaq vaiq yinjcingz (swjconh):** `USE_FAST_ENGINE` mozrwnh `False`; youq Colab T4 daih it baez bienyiq ~2 fwnhzung.
+- **Seizgen biauqciq caeuq swzmuq:** `subtitle` cangq SRT; `none` gvanq seizgen.
+- **Vwnzgen raez:** Cwzci vwnzgen yinhsingh caeuq sizbinz raez.
+- **Google Drive cwzci:** Cizciez sanghcoenz roxnaeuz doeg youq Google Drive; ZIP ndaej baujliuz youq Drive.
+- **Lai cungj suhcuz:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest caeuq ZIP.
 
-## Cungj yungh
+## Yungqfaep
 
-1. Youq **1. Settings** gwnz gen `INPUT_MODE`, caeuq gaij setting danghnaeuz aeu.
-2. Gen **Runtime → Run all**.
-3. Dangh `INPUT_MODE = "upload"`, youq **2. File selection / Google Drive mount** gen file.
-4. Process sat le, output ZIP doenghdeih download.
+1. Youq **1. Settings** conh `INPUT_MODE`.
+2. Conh **Runtime → Run all**.
+3. Yungq `INPUT_MODE = "upload"` youq **2. File selection / Google Drive mount** conh vwnzgen.
+4. Cujli vanz liux ZIP swzdongh hiazcaij.
 
-## Timestamp mode
+## Suhcuz yanghswz, focus mode caeuq swjdiengj daeujguh
 
-- `none`: mbouj miz timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (mozrwnh) saw cinghgaij; `verbatim` yienzvanj gangj maz.
+- `USE_FAST_ENGINE`: dwg `True` seiz hai `haas_asr.fast.accelerate(model)` (`False` mozrwnh).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: laengz hung youq duenh 2 sanghcoenz 0.5–60 miau, roxnaeuz sij luhgingq MyDrive.
+- `CUSTOM_VOCABULARY`: sij `Term=reading1,reading2; Term2=reading` (`=reading` swjconh).
+
+## Seizgen biauqciq mozswz
+
+- `none`: mbouj miz seizgen sinqsiz.
+- `subtitle`: SRT daih duenh seizgen (mbouj dwg gak swj).
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 cix yungq TDT; mbouj miz CTC.
 
-## File raez
+## Vwnzgen raez
 
-`CHUNK_SECONDS` control geizgan internal chunk yungh guh file raez. Value hung guh boundary noix caeuq baenz context lai, hoengz inference goek ndeu dwg naek caeuq ndaej yungh GPU memory lai. Value iq guh inference yiengh ndei hoengz guh boundary lai, gij neix ndaej haih recognition youq henz. Ciengzseiz yungh default dwg ndei.
+`CHUNK_SECONDS` gunghciq duenh raez. Mozrwnh ciz hab lai baez.
 
-## UI Vah Deihfueng
+## Lai vah UI
 
-ASR model bonjfaenh dwg **Vah Yitbun dog**. README caeuq Colab UI localization baenz cungj **183 active ISO 639 Set 1 languages** (mbouj hab deprecated `sh`).
+ASR mozyingz **cix yungq vah Yizbwnj**. Fanhiz README caeuq Colab UI baumuh **183 vah ISO 639 Set 1** (`sh` mbouj bau).
 
-English (`en`) dwg canonical translation source. Vah Yitbun (`ja`) dwg reviewed translation, caeuq copy bae repository root guh default `README.md` presentation. Root Japanese README **mbouj dwg** translation source. Locale lingh 181 dwg machine-translated daj English.
+Vah Yinghgoz (`en`) dwg yienzvenz fanhiz. Vah Yizbwnj (`ja`) dwg fanhiz cwnjcaq ma baenz `README.md`. 181 vah wnq fanhiz youq vah Yinghgoz.
 
-## Geiq
+## Cuhyi
 
-- Dangh mbouj miz GPU, notebook dingz youq transcription caengz hwnj.
-- Processing time raeuz miz doxgaiq daengz input raez, setting, caeuq GPU Colab hai. Run daih'it cungj download NeMo caeuq model daih'iek 1.23 GB.
-- Audio raez process baenz internal chunk, baenzneix recognition ndaej doiq youq chunk boundary henz.
+- Mbouj miz GPU seiz sawgei dingz.
+- Daih it baez hiazcaij NeMo caeuq mozyingz (~1.29 GB).
+- Yinhsingh raez fwnh duenh cujli.
 
-## Canonical source caeuq generation
+## Yienzvenz caeuq swhcangq
 
-Canonical translatable source:
+Yienzvenz fanhiz:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` dwg synchronized canonical snapshot. Vah Yitbun baenz reviewed translation youq `locales/ja.json`, caeuq README snapshot de copy bae root `README.md`.
+`locales/en.json` dwg yienzvenz; `locales/ja.json` dwg fanhiz vah Yizbwnj.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance dwg gak rox ordinary CI. User ciengzseiz caeuq CI mbouj aeu translation credentials.
+Veizhu fanhiz fwnhli youq CI.
 
-## License
+## Xijgoj
 
-Notebook scaffolding caeuq build/check scripts dwg MIT licensed. Third Intelligence model mbouj redistribute youq neix caeuq aeu **Apache-2.0** guenj. Third-party dependency baenz ndei license bonjfaenh.
+Gohsae neix youq MIT Xijgoj laj. Mozyingz Third Intelligence mbouj youq neix caiq faenhfaz caeuq youq **Apache-2.0** laj. Gij yilaiz wnq baujliuz xijgoj de.

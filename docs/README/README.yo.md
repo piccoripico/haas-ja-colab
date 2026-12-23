@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook fún yíyí ohùn àti fídíò Japanese padà sí ìkọ̀wé pẹ̀lú Third Intelligence **Haas-ja-v1.0**.
+Ìwé àkọsílẹ̀ Google Colab láti kọ ohùn àti fídíò èdè Jàpáànù sílẹ̀ pẹ̀lú **Haas-ja-v1.5** ti Third Intelligence.
 
-[![Ṣí ní Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_yo.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_yo.ipynb)
 
-## Àwọn ànfààní
+## Àwọn Ẹ̀yà Rẹ̀
 
 - **Ọ̀fẹ́:** Ó ń ṣiṣẹ́ lórí GPU runtime ọ̀fẹ́ ti Google Colab.
-- **Japanese ASR:** Ó ń lo [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model tó ní bí 0.6B parameters fún Japanese speech recognition.
-- **Yára:** A lè ṣe transcription ní kíákíá.
-- **Àwọn àmì ìkọ̀wé:** Model náà ń ṣe àgbéjáde Japanese punctuation tí a fojú díwọ̀n.
-- **Timestamps àti subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Ṣíṣe àwọn file gígùn:** A tún lè ṣe audio àti video files gígùn.
-- **Àtìlẹ́yìn Google Drive:** Upload files taara tàbí ka wọn láti Google Drive; a lè fi output ZIP pamọ́ sí Drive bí a bá fẹ́.
-- **Ọ̀pọ̀ outputs:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, àti ZIP.
+- **ASR Èdè Jàpáànù:** Ó ń lo [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) pẹ̀lú agbára tó dára jù lọ láti koju ariwo àti àmì ìdánudúró.
+- **Àwọn àṣà ìjáde:** Yí padà láàárín `intended` (àkọ́kọ́) àti `verbatim`.
+- **Ipò ìfojúsùn:** Fi àwòkọ ohùn 0.5–60 s ti olùsọ̀rọ̀ kan sí i láti dojú kọ ọ́ nígbà tí ohùn bá papọ̀.
+- **Àkójọ ọ̀rọ̀ àdáni:** Mú àwọn orúkọ àti ọ̀rọ̀ ìmọ̀-ẹ̀rọ lágbára pẹ̀lú àwọn ọ̀nà kíkà àṣàyàn.
+- **Ẹ̀rọ kíákíá àṣàyàn:** `USE_FAST_ENGINE` jẹ́ `False` ní ìbẹ̀rẹ̀; tan án fún iṣẹ́ gígùn tàbí púpọ̀ (~ìṣẹ́jú 2 àkójọ àkọ́kọ́ lórí Colab T4).
+- **Àmì àkókò àti àkọlé ìsàlẹ̀:** `subtitle` ń ṣẹ̀dá SRT pẹ̀lú ààlà àkókò ìṣirò ti àwọn apá; `none` ń pa àkókò.
+- **Àwọn fáìlì gígùn:** Ó tún ń ṣiṣẹ́ lórí àwọn fáìlì ohùn àti fídíò gígùn.
+- **Àtìlẹ́yìn Google Drive:** Gbé sókè tààrà tàbí kà láti Google Drive; a lè fi ZIP pamọ́ sórí Drive.
+- **Ọ̀pọ̀lọpọ̀ ìjáde:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest àti ZIP.
 
-## Bí a ṣe ń lò ó
+## Bó ṣe ń ṣiṣẹ́
 
-1. Yan `INPUT_MODE` ní **1. Settings** kí o sì ṣàtúnṣe settings míì bí ó bá yẹ.
+1. Yan `INPUT_MODE` ní **1. Settings** kí o sì ṣàtúnṣe àwọn ètò mìíràn bí ó bá pọndandan.
 2. Yan **Runtime → Run all**.
-3. Nígbà tí `INPUT_MODE = "upload"`, yan files ní **2. File selection / Google Drive mount**.
-4. Output ZIP máa download fúnra rẹ̀ lẹ́yìn tí processing bá parí.
+3. Pẹ̀lú `INPUT_MODE = "upload"`, yan àwọn fáìlì ní **2. File selection / Google Drive mount**.
+4. ZIP ìjáde yóò wọlé fúnra rẹ̀ lẹ́yìn ìṣiṣẹ́.
 
-## Àwọn mode timestamp
+## Àṣà ìjáde, ipò ìfojúsùn àti àkójọ ọ̀rọ̀ àdáni
 
-- `none`: kò sí timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (àkọ́kọ́) ń fúnni ní ọ̀rọ̀ mímọ́; `verbatim` ń kọ ọ̀rọ̀ kọ̀ọ̀kan bí a ṣe sọ ọ́.
+- `USE_FAST_ENGINE`: nígbà tí ó bá jẹ́ `True`, ó ń tan `haas_asr.fast.accelerate(model)` (`False` ní ìbẹ̀rẹ̀).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: fi sílẹ̀ ní òfo láti gbé 0.5–60 s sókè ní apá 2 tàbí kọ ọ̀nà MyDrive (tàbí kíkún).
+- `CUSTOM_VOCABULARY`: tẹ `Term=reading1,reading2; Term2=reading` (kíkà máa ń wà ní kana; `=reading` jẹ́ àṣàyàn).
+
+## Àwọn ipò àmì àkókò
+
+- `none`: kò sí ìsọfúnni àkókò.
+- `subtitle`: SRT pẹ̀lú àkókò ìbẹ̀rẹ̀/ìparí ìṣirò ti àwọn apá (kì í ṣe lórí ọ̀rọ̀ kọ̀ọ̀kan).
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 ń lo TDT nìkan; CTC kò sí.
 
-## Àwọn file gígùn
+## Àwọn fáìlì gígùn
 
-`CHUNK_SECONDS` ń ṣàkóso internal chunk duration tí a lò fún files gígùn. Values tó tóbi dín boundaries kù, wọ́n sì pa context púpọ̀ mọ́, ṣùgbọ́n wọ́n mú inference kọ̀ọ̀kan wuwo, wọ́n sì lè pọ̀ sí GPU memory usage. Values kékeré mú inference kọ̀ọ̀kan rọrùn ṣùgbọ́n wọ́n ṣẹ̀dá boundaries púpọ̀, èyí tó lè ní ipa lórí recognition lẹ́gbẹ̀ẹ́ àwọn ibi wọ̀nyẹn. Default ni a dámọ̀ràn ní ọ̀pọ̀ ìgbà.
+`CHUNK_SECONDS` ń ṣàkóso gígùn àwọn apá inú fún àwọn fáìlì gígùn. A dámọ̀ràn iye àkọ́kọ́ ní ọ̀pọ̀ ìgbà.
 
-## UI tí a ṣe sí èdè agbègbè
+## UI oní-èdè púpọ̀
 
-ASR model fúnra rẹ̀ jẹ́ **Japanese-only**. Localization README àti Colab UI bo gbogbo **183 active ISO 639 Set 1 languages** (a yọ deprecated `sh` kúrò).
+Módẹ́ẹ̀lì ASR fúnra rẹ̀ jẹ́ **fún èdè Jàpáànù nìkan**. Ìtumọ̀ README àti Colab UI bo **gbogbo èdè 183 tó ń ṣiṣẹ́ ti ISO 639 Set 1** (yàtọ̀ sí `sh`).
 
-English (`en`) ni canonical translation source. Japanese (`ja`) jẹ́ reviewed translation, a sì ń copy rẹ̀ sí repository root gẹ́gẹ́ bí default `README.md` presentation. Root Japanese README **kì í ṣe** translation source. Àwọn locale 181 tó kù jẹ́ machine-translated láti English.
+Gẹ̀ẹ́sì (`en`) ni orísun ìtumọ̀ pàtàkì. Jàpáànù (`ja`) jẹ́ ìtumọ̀ tí a ṣàyẹ̀wò tí a sì ṣe àdàkọ rẹ̀ sí `README.md`. Àwọn èdè 181 mìíràn ni a túmọ̀ láti Gẹ̀ẹ́sì.
 
-## Àwọn àkíyèsí
+## Àkíyèsí
 
-- Notebook máa dúró kí transcription tó bẹ̀rẹ̀ bí GPU kò bá sí.
-- Processing time dale lórí gígùn input, settings, àti GPU tí Colab pín. Ní run àkọ́kọ́, NeMo àti model tó tó 1.23 GB tún máa download.
-- Long audio ni a ń ṣe ní internal chunks, nítorí náà recognition lè ní ipa lẹ́gbẹ̀ẹ́ chunk boundaries.
+- Ìwé àkọsílẹ̀ náà yóò dúró bí kò bá sí GPU.
+- Ìṣiṣẹ́ àkọ́kọ́ ń gba NeMo àti módẹ́ẹ̀lì (~1.29 GB) sílẹ̀.
+- Ohùn gígùn ni a ń ṣiṣẹ́ lé ní apá-apá ní inú, èyí tó lè nípa lórí ìdámọ̀ ní ààlà.
 
-## Canonical source àti generation
+## Orísun pàtàkì àti ìṣẹ̀dá
 
 Àwọn orísun àkọ́kọ́ tí a lè túmọ̀:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ni synchronized canonical snapshot. Japanese ni a ń tọju gẹ́gẹ́ bí reviewed translation ní `locales/ja.json`, a sì ń copy README snapshot rẹ̀ sí root `README.md`.
+`locales/en.json` ni àdàkọ pàtàkì. A ń tọ́jú èdè Jàpáànù sínú `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance yàtọ̀ sí ordinary CI. Ordinary users àti CI kò nílò translation credentials.
+Ìtọ́jú ìtumọ̀ yàtọ̀ sí CI déédéé.
 
 ## Ìwé-àṣẹ
 
-Notebook scaffolding àti build/check scripts jẹ́ MIT licensed. Third Intelligence model kò tún pin káàkiri níbí, **Apache-2.0** ló sì ń ṣàkóso rẹ̀. Third-party dependencies pa licenses tiwọn mọ́.
+Ìbùdó ìpamọ́ yìí wà lábẹ́ Ìwé-àṣẹ MIT. A kò tún pín módẹ́ẹ̀lì Third Intelligence níbí ó sì wà lábẹ́ **Apache-2.0**. Àwọn ohun ìgbẹ́kẹ̀lé mìíràn pa ìwé-àṣẹ tiwọn mọ́.

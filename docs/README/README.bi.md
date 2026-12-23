@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Wan Google Colab notebook blong transkribem Japanees audio mo video wetem Third Intelligence **Haas-ja-v1.0**.
+Google Colab notbuk blong raetemdaon audio mo video blong Japan wetem Third Intelligence **Haas-ja-v1.5**.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_bi.ipynb)
 
-## Ol fetsa
+## Ol samting we i save mekem
 
-- **Fri:** I ron long fri GPU runtime blong Google Colab.
-- **Japanees ASR:** I yusum [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), wan model blong raon 0.6B parameter blong luksave Japanees toktok.
-- **Fast:** Transkripsen i save prosese kwiktaem.
-- **Punctuation:** Model i givim estimated Japanees punctuation.
-- **Timestamp mo subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Prosese longfala fael:** Longfala audio mo video fael tu oli save prosese.
-- **Google Drive sapot:** Uploadem fael stret o ridim olgeta long Google Drive; yu save sevem output ZIP long Drive sapos yu wantem.
-- **Plante output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, mo ZIP.
+- **Fri:** I wok long fri GPU runtime blong Google Colab.
+- **Japan ASR:** I yusum [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Stael blong raetem:** Jenis bitwin `intended` (difolt) mo `verbatim`.
+- **Focus mode:** Putum 0.5–60 s audio sampl blong wan man blong fokas long hem nomo.
+- **Kastom diksonari:** Leftemap ol nem mo teknikal wod.
+- **Kwik enjin (opsenol):** `USE_FAST_ENGINE` i `False` long stat; fas kompaelesen long Colab T4 i tekem ~2 minit.
+- **Taem mak mo sabtaetol:** `subtitle` i mekem SRT wetem taem blong ol pis; `none` i no putum taem.
+- **Longfala fael:** I save wokem ol longfala audio mo video fael.
+- **Google Drive sapot:** Aplodem stret o ridim long Google Drive; ZIP i save sev long Drive.
+- **Plante kaen fael:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, mo ZIP.
 
 ## Hao blong yusum
 
-1. Jusum `INPUT_MODE` long **1. Settings** mo jenisim narafala setting sapos i nid.
-2. Jusum **Runtime → Run all**.
-3. Sapos `INPUT_MODE = "upload"`, jusum ol fael long **2. File selection / Google Drive mount**.
-4. Output ZIP bae i download otomatik afta processing i finis.
+1. Jusum `INPUT_MODE` long **1. Settings**.
+2. Klikim **Runtime → Run all**.
+3. Wetem `INPUT_MODE = "upload"`, jusum ol fael long **2. File selection / Google Drive mount**.
+4. ZIP fael i daonlod otomatik taem wok i finis.
 
-## Ol timestamp mode
+## Stael blong raetem, focus mode mo kastom diksonari
 
-- `none`: no gat timing infomesen.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (difolt) i klin teks; `verbatim` i stret olsem we man i talem.
+- `USE_FAST_ENGINE`: tanem `haas_asr.fast.accelerate(model)` taem i `True` (difolt `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: livim emti blong aplodem 0.5–60 s sampl long seksen 2, o putum rot long MyDrive.
+- `CUSTOM_VOCABULARY`: raetem `Term=reading1,reading2; Term2=reading` (`=reading` opsenol).
 
-## Decoder
+## Taem mak mod
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: no gat taem.
+- `subtitle`: SRT wetem taem blong ol pis audio.
+
+## Dekoda
+
+Haas-ja-v1.5 i yusum TDT nomo; CTC i no stap.
 
 ## Longfala fael
 
-`CHUNK_SECONDS` i kontrolem internal chunk duration blong longfala fael. Bigfala value i katemdaon ol boundary mo i holem moa context, be i mekem wanwan inference i hevi moa mo i save yusum moa GPU memory. Smol value i mekem inference i laet moa be i mekem moa boundary, we i save afektem recognition klosap long ol point ia. Long plante kes default hemi best.
+`CHUNK_SECONDS` i kontrolem longfala blong wanwan pis insaed. Difolt namba i gud moa long plante taem.
 
-## UI long lokol lanwis
+## UI long plante lanwis
 
-ASR model hem wan i **blong Japanees nomo**. README mo Colab UI localization i kavremap olgeta **183 active ISO 639 Set 1 lanwis** (oli no inkludum deprecated `sh`).
+ASR model hem i blong **Japan lanwis nomo**. README mo Colab UI i kavremap **183 aktiv ISO 639 Set 1 lanwis** (i no kaontem `sh`).
 
-Inglis (`en`) hemi canonical translation source. Japanees (`ja`) hemi wan reviewed translation mo oli kopi i go long root blong repository olsem default `README.md` presentation. Root Japanees README **oli no yusum olsem translation source**. Ol narafala 181 locale oli machine-translate olgeta long Inglis.
+Inglis (`en`) hemi nambawan sos blong translesen. Japan (`ja`) i jekem finis mo stap olsem `README.md`. Ol narafala 181 lanwis oli transletem aot long Inglis.
 
 ## Ol not
 
-- Notebook i stop bifo transcription sapos GPU i no stap.
-- Processing taem i dipen long input length, setting, mo GPU we Colab i givim. Fas run tu i downloadem NeMo mo model blong raon 1.23 GB.
-- Longfala audio oli prosese long internal chunk, mekem se recognition i save afek klosap long chunk boundary.
+- Notbuk i stop sipos i no gat GPU.
+- Fas taem i daonlodem NeMo mo model (~1.29 GB).
+- Longfala audio i katkatem insaed.
 
-## Canonical source mo generation
+## Sos mo bild
 
 Ol canonical source we oli save translate:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` hemi synchronized canonical snapshot. Japanees oli maintainem olsem reviewed translation long `locales/ja.json`, mo README snapshot blong hem oli kopi i go long root `README.md`.
+`locales/en.json` hemi difolt sos; `locales/ja.json` hemi Japan translesen.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance i seperet long ordinary CI. Ordinary user mo CI oli no nidim translation credential.
+Wok blong translesen i stap sepret long CI.
 
-## License
+## Laesens
 
-Notebook scaffolding mo build/check script oli MIT licensed. Third Intelligence model oli no redistribute long ples ia mo hemi stap aninit long **Apache-2.0**. Third-party dependency oli holem own license blong olgeta.
+Repositri ia i stap aninit long MIT License. Model blong Third Intelligence i no stap sevem bakegen long ples ia mo i stap aninit long **Apache-2.0**. Ol narafala tul oli gat ol prapa laesens blong olgeta.

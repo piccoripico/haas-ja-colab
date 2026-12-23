@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** اِستعمال کٔرِتھ جاپٲنی آڈیو تہٕ ویڈیو فایِلن ہُند متن بناونہٕ خٲطرٕ Google Colab نوٹ بُک۔
+Third Intelligence کِس **Haas-ja-v1.5** سٟتؠ جاپانی آڈیو تہٕ ویڈیو تحریرس منٛز تبدیٖل کرنہٕ خٲطرٕ Google Colab نوٹ بُک۔
 
-[![Colab منز کھولیو](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ks.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ks.ipynb)
 
-## خاصیتہٕ
+## خصوصیات
 
-- **مُفت:** Google Colab ہُند مُفت GPU runtime پٮ۪ٹھ چلان۔
-- **جاپٲنی ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) اِستعمال کران، یُس جاپٲنی تقریر شناخٕتہٕ خٲطرٕ لگ بھگ 0.6B-parameter ماڈل چھُ۔
-- **تیز:** transcription تیزی سان process کٔرِتھ ہٮ۪کَو۔
-- **رموزِ اوقاف:** ماڈل جاپٲنی punctuation ہُند اندازٕ کٔرِتھ output دِوان۔
-- **Timestamp تہٕ subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ژۆٹھہٕ فایِل process کرُن:** ژۆٹھہٕ آڈیو تہٕ ویڈیو فایِل تہِ process کٔرِتھ ہٮ۪کَو۔
-- **Google Drive مدد:** فایِل سیدٕ upload کٔرِو یا Google Drive پٮ۪ٹھہٕ پڑھِو؛ output ZIP اختیار سان Drive منز save کٔرِتھ ہٮ۪کَو۔
-- **واریاہ output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, تہٕ ZIP۔
+- **مُفت:** Google Colab کِس مُفت GPU رن ٹایمس پیٹھ کٲم کران چھُ۔
+- **جاپانی ASR:** بہتر شور برداشت تہٕ رموزِ اوقاف سٟتؠ [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B پیرامیٹر) اِستعمال کران چھُ۔
+- **آؤٹ پُٹ انداز:** `intended` (ڈیفالٹ) تہٕ `verbatim` درمیان تبدیٖل کٔرِو۔
+- **فوکس موڈ:** آوازہٕ مِلنہٕ وزِ اکس مقرر پیٹھ توجہ مرکوز کرنہٕ خٲطرٕ 0.5–60 سیکنڈ کلپ دِیِو۔
+- **کسٹم لغت:** ناون تہٕ تکنیکی اصطلاحن ہٕنٛز پَزناون مضبوط بناوِو۔
+- **اختیاری تیز انجن:** `USE_FAST_ENGINE` ڈیفالٹ پٲٹھؠ `False` چھُ؛ زیٖٹھن یا بیچ کامین خٲطرٕ فعال کٔرِو (Colab T4 پیٹھ گۄڈنُک کمپائلیشن ~2 منٹ)۔
+- **ٹائم اسٹیمپ تہٕ سب ٹائٹل:** `subtitle` حصن ہٕنٛدؠن اندازن حدودن سٟتؠ SRT بناوان چھُ؛ `none` وقت بند کران چھُ۔
+- **زیٖٹھہٕ فایلہٕ:** زیٖٹھہٕ آڈیو تہٕ ویڈیو فایلہٕ تہِ پروسس گٔژھِتھ ہیکن۔
+- **Google Drive مدد:** سِدھے اپ لوڈ کٔرِو یا Google Drive پؠٹھہٕ پٔرِو؛ آؤٹ پُٹ ZIP ہیکہِ Drive منٛز محفوظ گٔژھِتھ۔
+- **متعدد آؤٹ پُٹ:** TXT، Markdown، JSON، CSV، XLSX، SRT، manifest تہٕ ZIP۔
 
-## اِستعمال
+## اِستعمال کرنُک طریقہٕ
 
-1. **1. Settings** منز `INPUT_MODE` ژٲرِو تہٕ ضرورت آسہٕ تہٕ باقی setting بدلاوِو۔
+1. **1. Settings** منٛز `INPUT_MODE` ژٲرِو تہٕ ضرورت مطٲبق باقٕے ترتیبات بدلٲوِو۔
 2. **Runtime → Run all** ژٲرِو۔
-3. اگر `INPUT_MODE = "upload"` آسہٕ، **2. File selection / Google Drive mount** منز فایِل ژٲرِو۔
-4. processing ختم گژھنہٕ پتہٕ output ZIP خودکار طریقہٕ download گژھان۔
+3. `INPUT_MODE = "upload"` سٟتؠ **2. File selection / Google Drive mount** منٛز فایلہٕ ژٲرِو۔
+4. پروسس مکمل گژھنہٕ پتہٕ ZIP خودکار پٲٹھؠ ڈاؤن لوڈ گژھان چھُ۔
 
-## Timestamp mode
+## آؤٹ پُٹ انداز، فوکس موڈ تہٕ کسٹم لغت
 
-- `none`: کانٛہہ timing information نَہ۔
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ڈیفالٹ) صاف متن دِوان چھُ؛ `verbatim` لفظ بہ لفظ لکھان چھُ۔
+- `USE_FAST_ENGINE`: `True` آسنہٕ صورتس منٛز `haas_asr.fast.accelerate(model)` فعال کران چھُ (ڈیفالٹ `False`)۔
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: سیکشن 2 منٛز 0.5–60 سیکنڈ کلپ اپ لوڈ کرنہٕ خٲطرٕ خٲلی تھاوِو یا MyDrive پاتھ (یا مکمل پاتھ) دِیِو۔
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` درج کٔرِو (`=reading` اختیاری)۔
 
-## Decoder
+## ٹائم اسٹیمپ موڈ
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: وقتٕچ کانہہ معلومات نہٕ۔
+- `subtitle`: آڈیو حصن ہٕنٛدؠن اندازن شروعات/اختتام وقتن سٟتؠ SRT۔
 
-## ژۆٹھہٕ فایِل
+## ڈیکوڈر
 
-`CHUNK_SECONDS` ژۆٹھہٕ فایِلن خٲطرٕ اِستعمال گژھنہٕ وٲلۍ internal chunk ہُند duration control کران۔ بوٚڈ value boundary کم کران تہٕ واریاہ context محفوظ تھاوان، مگر ہر inference بھاری بناوان تہٕ GPU memory واریاہ اِستعمال گژھِتھ ہٮ۪کِ۔ لۄکٹ value ہر inference ہلکا بناوان مگر boundary واریاہ بناوان، یِمہٕ جایہٕ شناخٕتہٕ پٮ۪ٹھ اثر کٔرِتھ ہٮ۪کَن۔ عام طور default سفارش چھُ۔
+Haas-ja-v1.5 صرف TDT اِستعمال کران چھُ؛ CTC دستیاب چھُنہٕ۔
 
-## مقامی UI
+## زیٖٹھہٕ فایلہٕ
 
-ASR ماڈل پانہٕ **صرف جاپٲنی** چھُ۔ README تہٕ Colab UI localization تمام **183 active ISO 639 Set 1 languages** خٲطرٕ چھُ (deprecated `sh` خارج)۔
+`CHUNK_SECONDS` زیٖٹھن فایلن خٲطرٕ اندرونی حصن ہُنٛد دورانیہ کنٹرول کران چھُ۔ زیادہ تر معاملن منٛز ڈیفالٹ قدر موزوٗں چھُ۔
 
-English (`en`) canonical translation source چھُ۔ جاپٲنی (`ja`) reviewed translation چھُ تہٕ repository root منز default `README.md` presentation بنٲوِتھ copy کرنہٕ یِوان۔ Root ہُند Japanese README translation source **نَہ چھُ**۔ باقی 181 locale English پٮ۪ٹھہٕ machine-translated چھِ۔
+## مقامی بناونہٕ آمت UI
 
-## نوٹ
+ASR ماڈل **صرف جاپانی زبانہِ خٲطرٕ** چھُ۔ README تہٕ Colab UI ترجمہٕ **183 فعال ISO 639 Set 1 زبانن** (`sh` بغیر) پؠٹھ مشتمل چھُ۔
 
-- اگر GPU دستیاب نَہ آسہٕ تہٕ نوٹ بُک transcription شروع کرنہٕ برونٛہہ رُکان۔
-- processing وقت input ہُند ژھۄٹ/ژۆٹھ، setting تہٕ Colab دِتمتِس GPU پٮ۪ٹھ منحصر چھُ۔ گۄڈنکس run منز NeMo تہٕ لگ بھگ 1.23 GB ماڈل تہِ download گژھان۔
-- ژۆٹھ آڈیو internal chunk منز process گژھان، تمہٕ موجِب chunk boundary ہٕنٛدِس آس پاس recognition متاثر گژھِتھ ہٮ۪کِ۔
+انگریزی (`en`) بنیادی ترجمہٕ ماخذ چھُ۔ جاپانی (`ja`) جائزہ نِونہٕ آمت ترجمہٕ چھُ تہٕ `README.md` طور کاپی گژھان چھُ۔ باقٕے 181 زبانہٕ انگریزی پؠٹھہٕ ترجمہٕ کرنہٕ آیہِ چھِ۔
 
-## Canonical source تہٕ generation
+## نوٹس
+
+- GPU نہٕ آسنہٕ صورتس منٛز نوٹ بُک رُکان چھُ۔
+- گۄڈنِکہِ لٹہِ NeMo تہٕ ماڈل (~1.29 GB) ڈاؤن لوڈ گژھان چھُ۔
+- زیوٗٹھ آڈیو اندرونی حصن منٛز پروسس گژھان چھُ۔
+
+## بنیادی ماخذ تہٕ تیاری
 
 ترجمہٕ کٔرِتھ ہٮ۪کن وٲلۍ canonical source:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot چھُ۔ جاپٲنی `locales/ja.json` منز reviewed translation طور برقرار تھاونہٕ یِوان، تہٕ تَمہِ ہُند README snapshot root `README.md` منز copy کرنہٕ یِوان۔
+`locales/en.json` ہم آہنگ بنیادی کاپی چھُ۔ جاپانی `locales/ja.json` منٛز محفوظ چھُ۔
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance عام CI پٮ۪ٹھہٕ جُدا چھُ۔ عام user تہٕ CI یَن translation credential ہُند ضرورت نَہ چھُ۔
+ترجمہٕ دیکھ بھال عام CI پؠٹھہٕ الگ چھُ۔
 
-## License
+## لائسنس
 
-Notebook scaffolding تہٕ build/check scripts MIT licensed چھِ۔ Third Intelligence ماڈل ییٚتہِ دوبارٕ redistribute نَہ گژھان تہٕ **Apache-2.0** تحت چھُ۔ Third-party dependency پنٕنۍ پنٕنۍ license برقرار تھاوان۔
+یہِ ریپوزٹری چھِ MIT لائسنسس تحت۔ Third Intelligence ماڈل چھُ نہٕ ییتہِ دُبارٕ تقسیم کرنہٕ یِوان تہٕ یہِ چھُ **Apache-2.0** تحت۔ باقی انحصارن ہٕنٛدؠ پنٕنؠ لائسنس چھِ۔

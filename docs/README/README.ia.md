@@ -1,51 +1,60 @@
 # Haas Japanese Colab
 
-Notebook Google Colab pro transcriber audio e video japonese con Third Intelligence **Haas-ja-v1.0**.
+Quaderno Google Colab pro transcriber audio e video in japonese con **Haas-ja-v1.5** de Third Intelligence.
 
-[![Aperir in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ia.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ia.ipynb)
 
-## Characteristicas
+## Functionalitates
 
-- **Gratuite:** Functiona in le runtime GPU gratuite de Google Colab.
-- **ASR japonese:** Usa [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), un modello de circa 0.6B parametros pro recognition de parola japonese.
-- **Rapide:** Le transcription pote esser processate rapidemente.
-- **Punctuation:** Le modello produce punctuation japonese estimate.
-- **Marcas de tempore e subtitulos:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Processamento de files longe:** Files audio e video longe pote esser processate tamben.
-- **Supporto Google Drive:** Carga files directemente o lege los ex Google Drive; le ZIP de output pote optionalmente esser salvate in Drive.
-- **Output multiple:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, e ZIP.
+- **Gratuite:** Functiona in le GPU gratuite de Google Colab.
+- **ASR japonese:** Utilisa [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parametros) con meliorate resistentia al ruito e punctuation.
+- **Stilos de exito:** Alterna inter `intended` (predefinite) e `verbatim`.
+- **Modo focus:** Forni un extracto de referentia de 0.5–60 s de un parlator pro concentrar le transcription quando voces se superpone.
+- **Vocabulario personalisate:** Reinfortia nomines e terminos technic con lecturas optional.
+- **Motor rapide optional:** `USE_FAST_ENGINE` es `False` per definition; activa pro executiones longe o lotes (~2 minutas pro le prime compilation sur Colab T4).
+- **Marcas de tempore e subtitulos:** `subtitle` genera SRT con limites approximative de segmentos; `none` disactiva le tempore.
+- **Processamento de files longe:** Supporta tamben files longe de audio e video.
+- **Supporto Google Drive:** Incarga directemente o lege ex Google Drive; le ZIP de exito pote esser salvate in Drive.
+- **Plure exitos:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest e ZIP.
 
 ## Uso
 
-1. Selige `INPUT_MODE` in **1. Configurationes** e ajusta altere configurationes si necessari.
+1. Selige `INPUT_MODE` in **1. Settings** e ajusta altere parametros si necessari.
 2. Selige **Runtime → Run all**.
-3. Con `INPUT_MODE = "upload"`, selige files in **2. Selection de files / montage de Google Drive**.
-4. Le ZIP de output es discargate automaticamente post le fin del processamento.
+3. Con `INPUT_MODE = "upload"`, selige files in **2. File selection / Google Drive mount**.
+4. Le ZIP de exito es discargate automaticamente al fin.
 
-## Modos de marcas de tempore
+## Stilo de exito, modo focus e vocabulario personalisate
 
-- `none`: nulle information temporal.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (predefinite) produce texto nette sin parolas de remplissage; `verbatim` transcribe litteralmente.
+- `USE_FAST_ENGINE`: activa `haas_asr.fast.accelerate(model)` quando `True` (`False` per definition).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: lassa vacue pro incargar 0.5–60 s in section 2 o indica un cammino in MyDrive (o absolute).
+- `CUSTOM_VOCABULARY`: entra `Term=reading1,reading2; Term2=reading` (lecturas usualmente in kana; `=reading` es optional).
+
+## Modos de marca de tempore
+
+- `none`: nulle information de tempore.
+- `subtitle`: SRT con tempores approximative de initio/fin de segmento (non alineamento a nivello de parola).
 
 ## Decodificator
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 utilisa solmente TDT; CTC non es disponibile.
 
 ## Files longe
 
-`CHUNK_SECONDS` controla le duration del blocos interne usate pro files longe. Valores plus grande reduce le limites e conserva plus contexto, ma cata inference es plus pesante e pote usar plus memoria GPU. Valores plus parve rende cata inference plus legier ma crea plus limites, lo que pote influentiar le recognition circa ille punctos. Le valor predefinite es recommendate in le major parte del casos.
+`CHUNK_SECONDS` controla le duration del segmentos interne pro files longe. Le valor predefinite es recommendate in le majoritate del casos.
 
 ## Interfacie localisate
 
-Le modello ASR mesme es **solmente japonese**. Le localisation del README e del interfacie Colab coperi tote le **183 linguas active ISO 639 Set 1** (`sh` obsolete excludite).
+Le modello ASR ipse es **solmente pro le japonese**. Le localisation de README e Colab UI coperi tote le **183 linguas active de ISO 639 Set 1** (excludente `sh` obsolete).
 
-Anglese (`en`) es le fonte canonic de traduction. Japonese (`ja`) es un traduction revidite e es copiate al radice del repositorio como presentation `README.md` predefinite. Le README japonese al radice **non** es usate como fonte de traduction. Le altere 181 locales es traducite automaticamente ex anglese.
+Anglese (`en`) es le fonte canonic de traduction. Japonese (`ja`) es un traduction revidite e copiate como `README.md`. Le altere 181 linguas es traducite ab anglese.
 
 ## Notas
 
-- Le notebook se stoppa ante le transcription si nulle GPU es disponibile.
-- Le tempore de processamento depende del longitude del input, del configurationes, e del GPU assignate per Colab. Le prime execution discarga tamben NeMo e le modello de circa 1.23 GB.
-- Audio longe es processate in blocos interne, assi le recognition pote esser influentiate circa limites de blocos.
+- Le quaderno se arresta si nulle GPU es disponibile.
+- Le prime execution discarga NeMo e le modello (~1.29 GB).
+- Audio longe es processate in segmentos interne, lo que pote affectar le recognoscentia al limites.
 
 ## Fonte canonic e generation
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` es le snapshot canonic synchronisate. Japonese es mantenite como traduction revidite in `locales/ja.json`, e su snapshot README es copiate a `README.md` al radice.
+`locales/en.json` es le instantanea canonic synchronisate. Japonese es mantenite in `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Le mantenimento de traductiones es separate del CI ordinari. Usatores ordinari e CI non necessita credentiales de traduction.
+Le mantenentia de traductiones es separate del CI ordinari.
 
 ## Licentia
 
-Le structura del notebook e le scripts de build/check es sub licentia MIT. Le modello Third Intelligence non es redistribuite hic e es governate per **Apache-2.0**. Dependentias de tertie partes conserva lor proprie licentias.
+Iste repositorio es sub licentia MIT. Le modello de Third Intelligence non es redistribuite hic e es regite per **Apache-2.0**. Le dependentias de tertios conserva lor proprie licentias.

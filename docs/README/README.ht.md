@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Kaye Google Colab pou transkri odyo ak videyo japonè ak Third Intelligence **Haas-ja-v1.0**.
+Kaye Google Colab pou transkri odyo ak videyo an japonè ak **Haas-ja-v1.5** soti nan Third Intelligence.
 
-[![Louvri nan Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ht.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ht.ipynb)
 
 ## Karakteristik
 
-- **Gratis:** Li mache sou runtime GPU gratis Google Colab la.
-- **ASR japonè:** Li itilize [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), yon modèl anviwon 0.6B paramèt pou rekonesans lapawòl japonè.
-- **Rapid:** Transkripsyon an ka trete rapidman.
-- **Ponktiyasyon:** Modèl la bay ponktiyasyon japonè li estime.
-- **Tan ak soutit:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Tretman fichye long:** Fichye odyo ak videyo ki long ka trete tou.
-- **Sipò Google Drive:** Telechaje fichye dirèkteman oswa li yo nan Google Drive; ou ka chwazi pou sove ZIP rezilta a sou Drive.
-- **Plizyè rezilta:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ak ZIP.
+- **Gratis:** Li mache sou GPU gratis Google Colab la.
+- **ASR japonè:** Li itilize [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B paramèt) ak pi bon rezistans kont bri ak ponktyasyon.
+- **Stil sòti:** Chanje ant `intended` (pa defo) ak `verbatim`.
+- **Mòd konsantrasyon:** Bay yon ti odyo referans (0.5–60 s) yon sèl moun pou konsantre sou li lè plizyè vwa melanje.
+- **Vokabilè pèsonalize:** Ranfòse non ak tèm teknik ak lekti opsyonèl.
+- **Motè rapid opsyonèl:** `USE_FAST_ENGINE` se `False` pa defo; aktive pou gwo travay oswa pakèt (~2 minit pou premye konpilasyon sou Colab T4).
+- **Makè tan ak soutit:** `subtitle` jenere SRT ak limit apwoksimatif moso yo; `none` dezaktive tan.
+- **Tretman fichye long:** Li trete fichye odyo ak videyo long tou.
+- **Sipò Google Drive:** Voye dirèkteman oswa li depi Google Drive; ou ka sove ZIP la sou Drive.
+- **Plizyè sòti:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ak ZIP.
 
-## Itilizasyon
+## Kijan pou itilize
 
 1. Chwazi `INPUT_MODE` nan **1. Settings** epi ajiste lòt paramèt si sa nesesè.
 2. Chwazi **Runtime → Run all**.
-3. Avèk `INPUT_MODE = "upload"`, chwazi fichye nan **2. File selection / mount Google Drive**.
-4. ZIP rezilta a telechaje otomatikman apre tretman an.
+3. Ak `INPUT_MODE = "upload"`, chwazi fichye yo nan **2. File selection / Google Drive mount**.
+4. ZIP sòti a telechaje otomatikman lè tretman an fini.
 
-## Mòd tan
+## Stil sòti, mòd konsantrasyon ak vokabilè pèsonalize
 
-- `none`: pa gen enfòmasyon sou tan.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (pa defo) bay yon tèks pwòp san mo ranpli; `verbatim` transkri mo pou mo.
+- `USE_FAST_ENGINE`: aktive `haas_asr.fast.accelerate(model)` lè li `True` (`False` pa defo).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: kite vid pou voye yon klip 0.5–60 s nan seksyon 2 oswa bay yon chemen anba MyDrive (oswa konplè).
+- `CUSTOM_VOCABULARY`: tape `Term=reading1,reading2; Term2=reading` (lekti anjeneral an kana; `=reading` opsyonèl).
+
+## Mòd makè tan
+
+- `none`: pa gen enfòmasyon tan.
+- `subtitle`: SRT ak lè kòmansman/fen apwoksimatif moso yo (pa aliyaj pa mo).
 
 ## Dekodè
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 itilize TDT sèlman; CTC pa disponib.
 
 ## Fichye long
 
-`CHUNK_SECONDS` kontwole dire chunk entèn yo itilize pou fichye long. Pi gwo valè diminye limit yo epi konsève plis kontèks, men yo fè chak inference pi lou epi yo ka itilize plis memwa GPU. Pi piti valè fè chak inference pi lejè men kreye plis limit, sa ki ka afekte rekonesans bò kote pwen sa yo. Valè pa default la rekòmande nan pifò ka.
+`CHUNK_SECONDS` kontwole dire moso entèn yo pou fichye long. Valè pa defo a rekòmande nan pifò ka yo.
 
 ## Entèfas lokalize
 
-Modèl ASR la menm **se sèlman pou japonè**. Lokalizasyon README ak entèfas Colab la kouvri **tout 183 lang aktif ISO 639 Set 1** yo (`sh` ki demode a pa ladan).
+Modèl ASR la li menm se **pou japonè sèlman**. Lokalizasyon README ak entèfas Colab kouvri tout **183 lang aktif ISO 639 Set 1** yo (eksepte `sh`).
 
-Angle (`en`) se sous tradiksyon canonical la. Japonè (`ja`) se yon tradiksyon revize epi yo kopye li nan rasin repository a kòm prezantasyon `README.md` pa default. README japonè ki nan rasin lan **pa itilize kòm sous tradiksyon**. Lòt 181 locale yo tradui otomatikman soti nan angle.
+Anglè (`en`) se sous tradiksyon kanonik la. Japonè (`ja`) se yon tradiksyon revize epi li kopye kòm `README.md`. Lòt 181 lang yo tradui soti nan anglè.
 
 ## Nòt
 
-- Kaye a kanpe anvan transkripsyon si pa gen GPU disponib.
-- Tan tretman an depann de longè input la, paramèt yo ak GPU Colab bay la. Premye run lan telechaje NeMo ak modèl anviwon 1.23 GB la tou.
-- Yo trete odyo long an chunks entèn, konsa rekonesans ka afekte bò kote limit chunks yo.
+- Kaye a rete si pa gen GPU disponib.
+- Premye ekzekisyon an telechaje NeMo ak modèl la (~1.29 GB).
+- Odyo long trete an moso entèn, sa ki ka afekte rekonesans lan nan limit yo.
 
-## Sous canonical ak jenerasyon
+## Sous kanonik ak jenerasyon
 
 Sous canonical ki ka tradui:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` se snapshot canonical senkronize a. Yo kenbe japonè kòm tradiksyon revize nan `locales/ja.json`, epi yo kopye snapshot README li a nan `README.md` rasin lan.
+`locales/en.json` se kopi kanonik senkronize a. Japonè kenbe nan `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Antretyen tradiksyon separe ak CI nòmal. Itilizatè nòmal ak CI pa bezwen kalifikasyon tradiksyon.
+Antretyen tradiksyon yo separe ak CI nòmal.
 
 ## Lisans
 
-Estrikti notebook la ak scripts build/check yo anba lisans MIT. Modèl Third Intelligence la pa redistribye isit la epi li anba **Apache-2.0**. Depandans twazyèm pati yo kenbe pwòp lisans pa yo.
+Depo sa a anba lisans MIT. Modèl Third Intelligence la pa redistribiye isit la epi li anba **Apache-2.0**. Lòt depandans yo kenbe pwòp lisans pa yo.

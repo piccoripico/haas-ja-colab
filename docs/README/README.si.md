@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** භාවිතයෙන් ජපන් audio සහ video පිටපත් කිරීමට Google Colab notebook එකක්.
+Third Intelligence හි **Haas-ja-v1.5** භාවිතයෙන් ජපන් ශ්‍රව්‍ය සහ දෘශ්‍ය පිටපත් කිරීම සඳහා Google Colab සටහන් පොත.
 
-[![Colab හි විවෘත කරන්න](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_si.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_si.ipynb)
 
 ## විශේෂාංග
 
-- **නොමිලේ:** Google Colab හි නොමිලේ GPU runtime එක මත ධාවනය වේ.
-- **ජපන් ASR:** ජපන් කථනය හඳුනාගැනීමට පරාමිතීන් 0.6B පමණ ඇති [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) model එක භාවිතා කරයි.
-- **වේගවත්:** Transcription ඉක්මනින් process කළ හැක.
-- **විරාම ලකුණු:** Model එක අනුමාන කළ ජපන් punctuation output කරයි.
-- **Timestamps සහ subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **දිගු file processing:** දිගු audio සහ video files ද process කළ හැක.
-- **Google Drive සහාය:** Files සෘජුව upload කරන්න හෝ Google Drive වෙතින් කියවන්න; output ZIP එක කැමති නම් Drive හි save කළ හැක.
-- **Output කිහිපයක්:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, සහ ZIP.
+- **නොමිලේ:** Google Colab හි නොමිලේ GPU ධාවන පරිසරය මත ක්‍රියාත්මක වේ.
+- **ජපන් ASR:** වැඩිදියුණු කළ ඝෝෂා ප්‍රතිරෝධය සහ විරාම ලකුණු සහිත [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B පරාමිති) භාවිතා කරයි.
+- **ප්‍රතිදාන ශෛලීන්:** `intended` (පෙරනිමි) සහ `verbatim` අතර මාරු වන්න.
+- **ෆෝකස් මාදිලිය:** කටහඬවල් එකවර ඇසෙන විට එක් කථිකයෙකු වෙත අවධානය යොමු කිරීමට තත්පර 0.5–60 යොමු හඬ පටයක් ලබා දෙන්න.
+- **අභිරුචි වචන මාලාව:** විකල්ප උච්චාරණ සමඟ නම් සහ තාක්ෂණික පද ශක්තිමත් කරන්න.
+- **විකල්ප වේගවත් එන්ජිම:** `USE_FAST_ENGINE` පෙරනිමියෙන් `False` වේ; දිගු හෝ සමූහ ධාවන සඳහා සක්‍රීය කරන්න (Colab T4 මත පළමු සම්පාදනය ~මිනිත්තු 2).
+- **වේලා මුද්‍රා සහ උපසිරැසි:** `subtitle` ආසන්න කොටස් සීමාවන් සහිත SRT ජනනය කරයි; `none` වේලා අක්‍රීය කරයි.
+- **දිගු ගොනු සැකසීම:** දිගු ශ්‍රව්‍ය සහ දෘශ්‍ය ගොනුද සකසයි.
+- **Google Drive සහාය:** සෘජුවම උඩුගත කරන්න හෝ Google Drive වෙතින් කියවන්න; ප්‍රතිදාන ZIP Drive හි සුරැකිය හැකිය.
+- **බහු ප්‍රතිදාන:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest සහ ZIP.
 
-## භාවිතය
+## භාවිතා කරන ආකාරය
 
-1. **1. Settings** තුළ `INPUT_MODE` තෝරා අවශ්‍ය නම් වෙනත් settings සකස් කරන්න.
+1. **1. Settings** හි `INPUT_MODE` තෝරා අවශ්‍ය නම් අනෙකුත් සැකසුම් සකසන්න.
 2. **Runtime → Run all** තෝරන්න.
-3. `INPUT_MODE = "upload"` නම් **2. File selection / Google Drive mount** තුළ files තෝරන්න.
-4. Processing අවසන් වූ පසු output ZIP එක ස්වයංක්‍රීයව download වේ.
+3. `INPUT_MODE = "upload"` සමඟ **2. File selection / Google Drive mount** හි ගොනු තෝරන්න.
+4. සැකසීම අවසන් වූ පසු ZIP ස්වයංක්‍රීයව බාගත වේ.
 
-## Timestamp modes
+## ප්‍රතිදාන ශෛලිය, ෆෝකස් මාදිලිය සහ අභිරුචි වචන මාලාව
 
-- `none`: කාල තොරතුරු නැත.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (පෙරනිමි) පිරිසිදු පෙළ ලබා දෙයි; `verbatim` වචනානුසාරයෙන් පිටපත් කරයි.
+- `USE_FAST_ENGINE`: `True` විට `haas_asr.fast.accelerate(model)` සක්‍රීය කරයි (`False` පෙරනිමිය).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: කොටස 2 හි තත්පර 0.5–60 ක්ලිප් උඩුගත කිරීමට හිස්ව තබන්න හෝ MyDrive මාර්ගයක් (හෝ සම්පූර්ණ මාර්ගයක්) දෙන්න.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` ඇතුළත් කරන්න (උච්චාරණ සාමාන්‍යයෙන් කානා වලින්; `=reading` විකල්ප වේ).
 
-## Decoder
+## වේලා මුද්‍රා මාදිලි
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: වේලා තොරතුරු නැත.
+- `subtitle`: ශ්‍රව්‍ය කොටස්වල ආසන්න ආරම්භ/අවසන් වේලාවන් සහිත SRT (වචන මට්ටමින් නොවේ).
 
-## දිගු files
+## විකේතකය
 
-`CHUNK_SECONDS` දිගු files සඳහා භාවිතා වන internal chunk කාලය පාලනය කරයි. විශාල values boundaries අඩු කර වැඩි context තබන නමුත් එක් එක් inference එක බර වැඩි වී වැඩි GPU memory භාවිතා කළ හැක. කුඩා values inference එක පහසු කරයි නමුත් වැඩි boundaries ඇති කරයි; ඒවා අසල recognition බලපෑමට ලක් විය හැක. බොහෝ අවස්ථාවල default value එක නිර්දේශිතය.
+Haas-ja-v1.5 භාවිතා කරන්නේ TDT පමණි; CTC නොමැත.
+
+## දිගු ගොනු
+
+`CHUNK_SECONDS` දිගු ගොනු සඳහා අභ්‍යන්තර කොටස් කාලසීමාව පාලනය කරයි. බොහෝ අවස්ථාවල පෙරනිමි අගය නිර්දේශ කෙරේ.
 
 ## දේශීයකරණය කළ UI
 
-ASR model එක **ජපන් පමණි**. README සහ Colab UI localization සියලු **183 active ISO 639 Set 1 languages** ආවරණය කරයි (deprecated `sh` හැර).
+ASR මාදිලිය **ජපන් භාෂාව සඳහා පමණි**. README සහ Colab UI දේශීයකරණය **ISO 639 Set 1 හි සියලුම සක්‍රීය භාෂා 183** (`sh` හැර) ආවරණය කරයි.
 
-English (`en`) canonical translation source එකයි. Japanese (`ja`) reviewed translation එකක් වන අතර repository root හි default `README.md` presentation ලෙස copy වේ. Root Japanese README එක **translation source එකක් ලෙස භාවිත නොවේ**. ඉතිරි 181 locales English වෙතින් machine-translated වේ.
+ඉංග්‍රීසි (`en`) මූලික පරිවර්තන මූලාශ්‍රයයි. ජපන් (`ja`) සමාලෝචනය කළ පරිවර්තනය වන අතර ප්‍රධාන `README.md` ලෙස පිටපත් කෙරේ. අනෙකුත් භාෂා 181 ඉංග්‍රීසියෙන් පරිවර්තනය කර ඇත.
 
 ## සටහන්
 
-- GPU නොමැති නම් notebook එක transcription ට පෙර නවතී.
-- Processing time input length, settings සහ Colab මඟින් ලබා දෙන GPU අනුව වෙනස් වේ. පළමු run එකේ NeMo සහ 1.23 GB පමණ model එකද download වේ.
-- දිගු audio internal chunks ලෙස process වන නිසා chunk boundaries අසල recognition බලපෑමට ලක් විය හැක.
+- GPU නොමැති නම් සටහන් පොත නතර වේ.
+- පළමු ධාවනයේදී NeMo සහ මාදිලිය (~1.29 GB) බාගත වේ.
+- දිගු ශ්‍රව්‍ය අභ්‍යන්තර කොටස් වශයෙන් සකසනු ලැබේ, එය සීමාවන්හි හඳුනාගැනීමට බලපෑ හැකිය.
 
-## Canonical source සහ generation
+## මූලික මූලාශ්‍රය සහ ජනනය
 
 පරිවර්තනය කළ හැකි canonical sources:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot එකයි. Japanese `locales/ja.json` තුළ reviewed translation ලෙස පවත්වාගෙන යන අතර එහි README snapshot එක root `README.md` වෙත copy කරයි.
+`locales/en.json` සමමුහුර්ත කළ මූලික පිටපතයි. ජපන් `locales/ja.json` හි නඩත්තු කෙරේ.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance සාමාන්‍ය CI වෙතින් වෙනමයි. සාමාන්‍ය users සහ CI සඳහා translation credentials අවශ්‍ය නැත.
+පරිවර්තන නඩත්තුව සාමාන්‍ය CI වෙතින් වෙන් කර ඇත.
 
-## License
+## බලපත්‍රය
 
-Notebook scaffolding සහ build/check scripts MIT licensed වේ. Third Intelligence model එක මෙහි redistribute නොකරන අතර **Apache-2.0** යටතේ පාලනය වේ. Third-party dependencies තමන්ගේ licenses පවත්වා ගනී.
+මෙම ගබඩාව MIT බලපත්‍රය යටතේ පවතී. Third Intelligence මාදිලිය මෙහි නැවත බෙදා හරිනු නොලබන අතර **Apache-2.0** මගින් පාලනය වේ. තෙවන පාර්ශ්වීය පරායත්තතා තමන්ගේම බලපත්‍ර රඳවා ගනී.

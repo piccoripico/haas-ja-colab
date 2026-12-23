@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Na Google Colab notebook me vakadewataka na Japanese audio kei na video ki na text ena Third Intelligence **Haas-ja-v1.0**.
+iVola Google Colab me volai kina na rorogo kei na vidio vaka-Japani ena Third Intelligence **Haas-ja-v1.5**.
 
-[![Dolava ena Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_fj.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_fj.ipynb)
 
 ## Veika e rawa ni cakava
 
-- **Sega ni saumi:** E cicivaki ena GPU runtime sega ni saumi ni Google Colab.
-- **Japanese ASR:** E vakayagataka na [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), e dua na model rauta ni 0.6B-parameter me kilai kina na vosa vaka-Japani.
-- **Totolo:** E rawa ni process vakatotolo na transcription.
-- **Punctuation:** Na Model e vakarautaka na Japanese punctuation e nanuma ni dodonu.
-- **Timestamp kei subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Long-file processing:** E rawa talega ni process na audio kei na video file balavu.
-- **Google Drive support:** Upload vakadodonu na file se wilika mai Google Drive; e rawa ni save na output ZIP ki Drive ke vinakati.
-- **Output e vuqa:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, kei ZIP.
+- **Sega ni saumi:** E cakacaka ena GPU runtime sega ni saumi ni Google Colab.
+- **ASR vaka-Japani:** E vakayagataka na [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Ivakarau ni volavola:** Veisautaka ena maliwa ni `intended` (taumada) kei na `verbatim`.
+- **Focus mode:** Vakauta e dua na rorogo lekaleka (0.5–60 s) ni dua na dauvosa me vakanamata ga vua.
+- **iVolavosa digitaki:** Vakaukauwataka na yaca kei na vosa vakacakacaka.
+- **Misini totolo (digitaki):** `USE_FAST_ENGINE` e `False` taumada; ena Colab T4 na imatai ni compilation e ~2 na miniti.
+- **Gauna kei na subtitle:** `subtitle` e bulia na SRT; `none` e bokoca na gauna.
+- **Faile balavu:** E rawa ni cakacakataka na faile rorogo kei na vidio balavu.
+- **Veitokoni ni Google Drive:** Vakauta vakadodonu se wilika mai Google Drive; na ZIP e rawa ni maroroi ena Drive.
+- **Vuqa na faile:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, kei na ZIP.
 
-## Vakayagataki
+## Kena vakayagataki
 
-1. Digitaka na `INPUT_MODE` ena **1. Settings** ka veisautaka na setting tale eso ke gadrevi.
+1. Digitaka na `INPUT_MODE` ena **1. Settings**.
 2. Digitaka na **Runtime → Run all**.
-3. Kevaka `INPUT_MODE = "upload"`, digitaka na file ena **2. File selection / Google Drive mount**.
-4. Ni sa oti na processing, ena download vakataki koya na output ZIP.
+3. Ena `INPUT_MODE = "upload"`, digitaka na faile ena **2. File selection / Google Drive mount**.
+4. Ena vakavodoki mai vakai koya na ZIP ni oti.
 
-## Timestamp modes
+## Ivakarau ni volavola, focus mode kei na ivolavosa digitaki
 
-- `none`: sega ni dua na timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (taumada) e savasava na volavola; `verbatim` me vaka ga e cavuti.
+- `USE_FAST_ENGINE`: ni `True` e waqaca na `haas_asr.fast.accelerate(model)` (`False` taumada).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: biuta me lala me vakauti 0.5–60 s ena wase 2, se vola na sala ena MyDrive.
+- `CUSTOM_VOCABULARY`: vola `Term=reading1,reading2; Term2=reading` (`=reading` digidigi).
+
+## Ivakarau ni gauna
+
+- `none`: sega na itukutuku ni gauna.
+- `subtitle`: SRT ena gauna vakatautauvata ni veitikina.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 e vakayagataka ga na TDT; e sega ni tiko na CTC.
 
-## File balavu
+## Faile balavu
 
-Na `CHUNK_SECONDS` e lewa na dede ni internal chunk e vakayagataki ena file balavu. Na value levu e vakalailaitaka na boundary ka maroroya e levu na context, ia e bibi cake na inference yadua ka rawa ni vakalevutaka na GPU memory. Na value lailai e vakarawarawataka na inference yadua ia e bulia e levu na boundary, ka rawa ni vakaleqa na recognition volekata na vanua oqori. Ena vuqa na gauna, e vakaturi me vakayagataki na default.
+`CHUNK_SECONDS` e lewa na balavu ni tikina e loma. Na ivakarau taumada e vakaturi ena levu na gauna.
 
-## UI vakavakadewa
+## UI ena veivosa
 
-Na ASR model vakataki koya e **Japanese-only**. Na README kei na Colab UI localization e kovuta kece na **183 active ISO 639 Set 1 languages** (e sega ni okati kina na deprecated `sh`).
+Na model ASR e baleta ga na **vosa vaka-Japani**. Na vakadewa ni README kei na Colab UI e okata kece na **183 na vosa bulabula ni ISO 639 Set 1** (biuta tani na `sh`).
 
-Na English (`en`) na canonical translation source. Na Japanese (`ja`) e reviewed translation ka copy ki na repository root me default `README.md` presentation. Na root Japanese README e **sega ni vakayagataki** me translation source. Na 181 locale tale eso era machine-translated mai English.
+Vosa vaka-Valagi (`en`) na ivurevure taumada ni vakadewa. Vosa vaka-Japani (`ja`) e vakadewa sa dikevi ka biu me `README.md`. Na 181 tale na vosa era vakadewataki mai na vosa vaka-Valagi.
 
-## iVakamacala
+## iVakasala
 
-- Ena cegu na notebook ni bera na transcription ke sega ni tiko na GPU.
-- Na processing time e vakatau ena balavu ni input, setting, kei na GPU e solia na Colab. Ena imatai ni run, e download talega na NeMo kei na model rauta ni 1.23 GB.
-- Na audio balavu e process ena internal chunks, o koya gona e rawa ni vakaleqai na recognition ena yasana ni chunk boundaries.
+- Ena cegu na ivola ke sega na GPU.
+- Na imatai ni gauna e vakavodoka na NeMo kei na model (~1.29 GB).
+- Na rorogo balavu e wasei e loma.
 
-## Canonical source kei generation
+## iVurevure taumada kei na buli
 
 iVurevure canonical e rawa ni vakadewataki:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-Na `locales/en.json` na synchronized canonical snapshot. Na Japanese e maroroi me reviewed translation ena `locales/ja.json`, ka na kena README snapshot e copy ki na root `README.md`.
+`locales/en.json` na ivurevure taumada; `locales/ja.json` na vakadewa vaka-Japani sa dikevi.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Na translation maintenance e duidui mai na ordinary CI. Era sega ni gadreva na ordinary users kei CI na translation credentials.
+Na qaravi ni vakadewa e tawasei mai na CI.
 
-## License
+## Laiseni
 
-Na notebook scaffolding kei na build/check scripts era MIT licensed. Na Third Intelligence model e sega ni redistributed eke ka muria na **Apache-2.0**. Na third-party dependencies era maroroya na nodra licenses.
+Na valenivola oqo e vakarorogo ki na laiseni MIT. Na ivakaraitaki ni Third Intelligence e sega ni wasei tale eke ka vakarorogo ki na **Apache-2.0**. Era maroroya na nodra dui laiseni na veika tale eso.

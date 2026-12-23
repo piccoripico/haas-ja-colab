@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** తో జపనీస్ ఆడియో మరియు వీడియో ఫైళ్లను ట్రాన్స్‌క్రైబ్ చేయడానికి Google Colab నోట్‌బుక్.
+Third Intelligence యొక్క **Haas-ja-v1.5** తో జపనీస్ ఆడియో మరియు వీడియోను ట్రాన్స్‌క్రైబ్ చేయడానికి Google Colab నోట్‌బుక్.
 
-[![Colabలో తెరవండి](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_te.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_te.ipynb)
 
-## లక్షణాలు
+## ప్రత్యేకతలు
 
-- **ఉచితం:** Google Colab ఉచిత GPU runtimeలో నడుస్తుంది.
-- **జపనీస్ ASR:** జపనీస్ speech recognition కోసం సుమారు 0.6B parameters ఉన్న [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) మోడల్‌ను ఉపయోగిస్తుంది.
-- **వేగంగా:** ట్రాన్స్‌క్రిప్షన్‌ను త్వరగా ప్రాసెస్ చేయవచ్చు.
-- **విరామ చిహ్నాలు:** మోడల్ అంచనా వేసిన జపనీస్ punctuationను అవుట్‌పుట్ చేస్తుంది.
-- **Timestamps మరియు subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **పొడవైన ఫైళ్ల ప్రాసెసింగ్:** పొడవైన ఆడియో మరియు వీడియో ఫైళ్లను కూడా ప్రాసెస్ చేయవచ్చు.
-- **Google Drive support:** ఫైళ్లను నేరుగా upload చేయండి లేదా Google Drive నుండి చదవండి; output ZIPని ఐచ్చికంగా Driveలో save చేయవచ్చు.
-- **అనేక outputs:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, మరియు ZIP.
+- **ఉచితం:** Google Colab యొక్క ఉచిత GPU రన్‌టైమ్‌లో పనిచేస్తుంది.
+- **జపనీస్ ASR:** మెరుగైన శబ్ద నిరోధకత మరియు విరామచిహ్నాలతో [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B పారామీటర్లు) ఉపయోగిస్తుంది.
+- **అవుట్‌పుట్ శైలులు:** `intended` (డిఫాల్ట్) మరియు `verbatim` మధ్య మారండి.
+- **ఫోకస్ మోడ్:** గొంతులు కలసినప్పుడు ఒకే వక్తపై దృష్టి పెట్టడానికి 0.5–60 సెకన్ల రిఫరెన్స్ క్లిప్ ఇవ్వండి.
+- **కస్టమ్ పదజాలం:** ఐచ్ఛిక ఉచ్చారణలతో పేర్లు మరియు సాంకేతిక పదాలను బలోపేతం చేయండి.
+- **ఐచ్ఛిక వేగవంతమైన ఇంజిన్:** `USE_FAST_ENGINE` డిఫాల్ట్‌గా `False`; పొడవైన లేదా బ్యాచ్ పనుల కోసం ఆన్ చేయండి (Colab T4 లో మొదటి కంపైలేషన్ ~2 నిమిషాలు).
+- **టైమ్‌స్టాంప్‌లు మరియు సబ్‌టైటిల్స్:** `subtitle` సుమారు విభాగ సరిహద్దులతో SRT రూపొందిస్తుంది; `none` సమయాన్ని ఆపివేస్తుంది.
+- **పొడవైన ఫైల్ ప్రాసెసింగ్:** పొడవైన ఆడియో మరియు వీడియో ఫైల్‌లను కూడా ప్రాసెస్ చేయగలదు.
+- **Google Drive మద్దతు:** నేరుగా అప్‌లోడ్ చేయండి లేదా Google Drive నుండి చదవండి; అవుట్‌పుట్ ZIP ను Drive లో సేవ్ చేయవచ్చు.
+- **బహుళ అవుట్‌పుట్‌లు:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest మరియు ZIP.
 
-## వినియోగం
+## ఉపయోగించే విధానం
 
-1. **1. Settings** లో `INPUT_MODE` ఎంచుకుని, అవసరమైతే ఇతర settings మార్చండి.
+1. **1. Settings** లో `INPUT_MODE` ఎంచుకుని, అవసరమైతే ఇతర సెట్టింగ్‌లను సర్దుబాటు చేయండి.
 2. **Runtime → Run all** ఎంచుకోండి.
-3. `INPUT_MODE = "upload"` అయితే, **2. File selection / Google Drive mount** లో files ఎంచుకోండి.
-4. Processing పూర్తయ్యాక output ZIP స్వయంచాలకంగా download అవుతుంది.
+3. `INPUT_MODE = "upload"` తో **2. File selection / Google Drive mount** లో ఫైల్‌లను ఎంచుకోండి.
+4. ప్రాసెసింగ్ పూర్తయిన తర్వాత అవుట్‌పుట్ ZIP స్వయంచాలకంగా డౌన్‌లోడ్ అవుతుంది.
 
-## Timestamp modes
+## అవుట్‌పుట్ శైలి, ఫోకస్ మోడ్ మరియు కస్టమ్ పదజాలం
 
-- `none`: timing information ఉండదు.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (డిఫాల్ట్) శుభ్రమైన టెక్స్ట్ ఇస్తుంది; `verbatim` అక్షరాలా ట్రాన్స్‌క్రైబ్ చేస్తుంది.
+- `USE_FAST_ENGINE`: `True` ఉన్నప్పుడు `haas_asr.fast.accelerate(model)` ను ప్రారంభిస్తుంది (`False` డిఫాల్ట్).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: విభాగం 2 లో 0.5–60 సెకన్ల క్లిప్ అప్‌లోడ్ చేయడానికి ఖాళీగా ఉంచండి లేదా MyDrive మార్గం (లేదా పూర్తి మార్గం) ఇవ్వండి.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` నమోదు చేయండి (ఉచ్చారణలు సాధారణంగా కానాలో; `=reading` ఐచ్ఛికం).
 
-## Decoder
+## టైమ్‌స్టాంప్ మోడ్‌లు
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: సమయ సమాచారం లేదు.
+- `subtitle`: విభాగాల సుమారు ప్రారంభ/ముగింపు సమయాలతో SRT (పద స్థాయిలో కాదు).
 
-## పొడవైన ఫైళ్లు
+## డికోడర్
 
-`CHUNK_SECONDS` పొడవైన files కోసం ఉపయోగించే internal chunk durationను నియంత్రిస్తుంది. పెద్ద values boundariesను తగ్గించి ఎక్కువ contextను కాపాడతాయి, కానీ ప్రతి inferenceను భారంగా చేసి GPU memory usageను పెంచవచ్చు. చిన్న values ప్రతి inferenceను తేలిక చేస్తాయి, కానీ ఎక్కువ boundariesను సృష్టించి వాటి దగ్గర recognitionపై ప్రభావం చూపవచ్చు. చాలా సందర్భాల్లో default సిఫార్సు చేయబడుతుంది.
+Haas-ja-v1.5 కేవలం TDT ఉపయోగిస్తుంది; CTC అందుబాటులో లేదు.
 
-## స్థానీకరించిన UI
+## పొడవైన ఫైల్‌లు
 
-ASR model స్వయంగా **జపనీస్‌కే పరిమితం**. README మరియు Colab UI localization, deprecated `sh` మినహా, అన్ని **183 active ISO 639 Set 1 languages**ను కవర్ చేస్తుంది.
+`CHUNK_SECONDS` పొడవైన ఫైల్‌ల అంతర్గత విభాగ వ్యవధిని నియంత్రిస్తుంది. చాలా సందర్భాల్లో డిఫాల్ట్ విలువ సిఫార్సు చేయబడింది.
 
-English (`en`) canonical translation source. Japanese (`ja`) reviewed translation మరియు repository rootకు default `README.md` presentationగా copy చేయబడుతుంది. Root Japanese READMEని translation sourceగా **ఉపయోగించరు**. మిగతా 181 locales English నుంచి machine-translated అవుతాయి.
+## స్థానికీకరించిన UI
+
+ASR మోడల్ **జపనీస్ భాషకు మాత్రమే**. README మరియు Colab UI స్థానికీకరణ మొత్తం **183 క్రియాశీల ISO 639 Set 1 భాషలను** (`sh` మినహా) కవర్ చేస్తుంది.
+
+ఇంగ్లీష్ (`en`) ప్రామాణిక అనువాద మూలం. జపనీస్ (`ja`) సమీక్షించబడిన అనువాదం మరియు ప్రధాన `README.md` గా కాపీ చేయబడుతుంది. మిగిలిన 181 భాషలు ఇంగ్లీష్ నుండి అనువదించబడ్డాయి.
 
 ## గమనికలు
 
-- GPU అందుబాటులో లేకపోతే, transcriptionకు ముందు notebook ఆగిపోతుంది.
-- Processing time input length, settings, మరియు Colab కేటాయించిన GPUపై ఆధారపడి ఉంటుంది. మొదటి runలో NeMo మరియు సుమారు 1.23 GB model కూడా download అవుతాయి.
-- Long audio internal chunksలో process అవుతుంది, కాబట్టి chunk boundaries దగ్గర recognition ప్రభావితం కావచ్చు.
+- GPU అందుబాటులో లేకపోతే నోట్‌బుక్ ఆగిపోతుంది.
+- మొదటి రన్ NeMo మరియు మోడల్ (~1.29 GB) ను డౌన్‌లోడ్ చేస్తుంది.
+- పొడవైన ఆడియో అంతర్గత భాగాలుగా ప్రాసెస్ చేయబడుతుంది, ఇది సరిహద్దుల వద్ద గుర్తింపుపై ప్రభావం చూపవచ్చు.
 
-## Canonical source మరియు generation
+## ప్రామాణిక మూలం మరియు ఉత్పత్తి
 
 అనువదించగల ప్రామాణిక మూలాలు:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot. Japanese `locales/ja.json`లో reviewed translationగా నిర్వహించబడుతుంది, మరియు దాని README snapshot root `README.md`కు copy చేయబడుతుంది.
+`locales/en.json` సమకాలీకరించబడిన ప్రామాణిక కాపీ. జపనీస్ `locales/ja.json` లో నిర్వహించబడుతుంది.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance సాధారణ CI నుండి వేరు. సాధారణ users మరియు CIకి translation credentials అవసరం లేదు.
+అనువాద నిర్వహణ సాధారణ CI నుండి వేరుగా ఉంటుంది.
 
-## License
+## లైసెన్స్
 
-Notebook scaffolding మరియు build/check scripts MIT licensed. Third Intelligence model ఇక్కడ redistribute చేయబడదు మరియు **Apache-2.0**కి లోబడి ఉంటుంది. Third-party dependencies తమ స్వంత licensesను కొనసాగిస్తాయి.
+ఈ రిపోజిటరీ MIT లైసెన్స్ క్రింద ఉంది. Third Intelligence మోడల్ ఇక్కడ పునఃపంపిణీ చేయబడదు మరియు **Apache-2.0** కు లోబడి ఉంటుంది. మూడవ పక్ష ఆధారితాలు వాటి స్వంత లైసెన్స్‌లను కలిగి ఉంటాయి.

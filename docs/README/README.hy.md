@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Google Colab նոթատետր՝ ճապոնական աուդիո և վիդեո ֆայլերը տրանսկրիբացնելու համար՝ fișierelor audio și video în japoneză cu Third Intelligence **Haas-ja-v1.0**.
+Google Colab նոթատետր՝ ճապոներեն աուդիո և վիդեո ֆայլերը Third Intelligence-ի **Haas-ja-v1.5** մոդելով սղագրելու համար։
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_hy.ipynb)
 
 ## Հնարավորություններ
 
-- **Անվճար:** Rulează în mediul GPU gratuit Google Colab.
-- **ASR japonez:** Folosește [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), un model cu aproximativ 0.6B parametri pentru recunoașterea vorbirii japoneze.
-- **Արագ:** Transcrierea poate fi procesată rapid.
-- **Կետադրություն:** Modelul produce punctuație japoneză estimată.
-- **Ժամանակային նշումներ և ենթագրեր:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Երկար ֆայլերի մշակում:** Pot fi procesate și fișiere audio și video lungi.
-- **Google Drive աջակցություն:** Încărcați fișiere direct sau citiți-le din Google Drive; ZIP-ul de ieșire poate fi salvat opțional în Drive.
-- **Բազմաթիվ ելքեր:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest și ZIP.
+- **Անվճար.** Աշխատում է Google Colab-ի անվճար GPU միջավայրում։
+- **Ճապոներեն ASR.** Օգտագործում է [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B պարամետր)՝ բարելավված աղմուկակայունությամբ և կետադրությամբ։
+- **Արտածման ոճեր.** Փոխարկում `intended` (լռելյայն) և `verbatim` միջև։
+- **Ֆոկուս ռեժիմ.** Տրամադրեք 0.5–60 վրկ օրինակային հատված մեկ խոսողից՝ ձայների համադրման ժամանակ նրա վրա կենտրոնանալու համար։
+- **Հատուկ բառարան.** Ուժեղացրեք անունների և տեխնիկական տերմինների ճանաչումը։
+- **Ընտրովի արագ շարժիչ.** `USE_FAST_ENGINE`-ը լռելյայն `False` է; միացրեք երկար կամ խմբաքանակային առաջադրանքների համար (~2 րոպե առաջին կոմպիլյացիայի համար Colab T4-ում)։
+- **Ժամանակային նշումներ և ենթագրեր.** `subtitle`-ը ստեղծում է SRT հատվածների մոտավոր սահմաններով; `none`-ը անջատում է ժամանակը։
+- **Երկար ֆայլերի մշակում.** Աջակցում է նաև երկար աուդիո և վիդեո ֆայլեր։
+- **Google Drive աջակցություն.** Ուղղակի վերբեռնում կամ ընթերցում Google Drive-ից; ZIP-ը կարելի է պահպանել Drive-ում։
+- **Բազմաթիվ արտածումներ.** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest և ZIP։
 
 ## Օգտագործում
 
-1. Alegeți `INPUT_MODE` în **1. Settings** și ajustați alte setări dacă este necesar.
-2. Selectați **Runtime → Run all**.
-3. Cu `INPUT_MODE = "upload"`, alegeți fișierele în **2. File selection / Google Drive mount**.
-4. ZIP-ul de ieșire este descărcat automat după finalizarea procesării.
+1. **1. Settings** բաժնում ընտրեք `INPUT_MODE`-ը և կարգավորեք մյուս պարամետրերը։
+2. Ընտրեք **Runtime → Run all**։
+3. `INPUT_MODE = "upload"` դեպքում ընտրեք ֆայլերը **2. File selection / Google Drive mount** բաժնում։
+4. Արդյունքի ZIP-ը ավտոմատ կերպով ներբեռնվում է ավարտից հետո։
+
+## Արտածման ոճ, ֆոկուս ռեժիմ և հատուկ բառարան
+
+- `OUTPUT_STYLE`. `intended` (լռելյայն) տալիս է մաքուր տեքստ; `verbatim`-ը սղագրում է բառացի։
+- `USE_FAST_ENGINE`. `True` լինելիս միացնում է `haas_asr.fast.accelerate(model)` (լռելյայն `False`)։
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`. թողեք դատարկ՝ 2-րդ բաժնում 0.5–60 վրկ հատված վերբեռնելու համար, կամ նշեք MyDrive ուղի (կամ բացարձակ ուղի)։
+- `CUSTOM_VOCABULARY`. մուտքագրեք `Term=reading1,reading2; Term2=reading` (ընթերցումները սովորաբար կանայով; `=reading`-ը ընտրովի է)։
 
 ## Ժամանակային նշումների ռեժիմներ
 
-- `none`: fără informații temporale.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `none`. ժամանակային տվյալներ չկան։
+- `subtitle`. SRT՝ աուդիո հատվածների մոտավոր սկզբի/ավարտի ժամանակներով (ոչ բառային համադրում)։
 
-## Դեկոդեր
+## Ապակոդավորիչ
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5-ը օգտագործում է միայն TDT; CTC-ն հասանելի չէ։
 
 ## Երկար ֆայլեր
 
-`CHUNK_SECONDS` controlează durata internă a fragmentelor pentru fișiere lungi. Valorile mai mari reduc limitele și păstrează mai mult context, dar fac fiecare inferență mai grea și pot crește utilizarea memoriei GPU. Valorile mai mici ușurează fiecare inferență, dar creează mai multe limite, ceea ce poate afecta recunoașterea în jurul acelor puncte. Valoarea implicită este recomandată în majoritatea cazurilor.
+`CHUNK_SECONDS`-ը կառավարում է ներքին հատվածների տևողությունը։ Մեծ մասամբ խորհուրդ է տրվում լռելյայն արժեքը։
 
 ## Տեղայնացված միջերես
 
-Modelul ASR în sine este **doar pentru japoneză**. Localizarea README și a interfeței Colab acoperă toate cele **183 de limbi active ISO 639 Set 1** (`sh` învechit este exclus).
+ASR մոդելն ինքը **միայն ճապոներենի համար է**։ README-ի և Colab միջերեսի տեղայնացումը ընդգրկում է բոլոր **183 ակտիվ ISO 639 Set 1 լեզուները** (բացառությամբ `sh`-ի)։
 
-Engleza (`en`) este sursa canonică de traducere. Japoneza (`ja`) este o traducere revizuită și este copiată în rădăcina repository-ului ca prezentare implicită `README.md`. README-ul japonez din rădăcină **nu** este folosit ca sursă de traducere. Celelalte 181 de locale sunt traduse automat din engleză.
+Անգլերենը (`en`) կանոնիկ թարգմանության աղբյուրն է։ Ճապոներենը (`ja`) ստուգված թարգմանություն է և պատճենվում է որպես հիմնական `README.md`։ Մնացած 181 լեզուները թարգմանված են անգլերենից։
 
 ## Նշումներ
 
-- Նշումներbook-ul se oprește înainte de transcriere dacă nu este disponibil un GPU.
-- Timpul de procesare depinde de lungimea intrării, setări și GPU-ul alocat de Colab. Prima rulare descarcă și NeMo și modelul de aproximativ 1.23 GB.
-- Audio lung este procesat în fragmente interne, astfel încât recunoașterea poate fi afectată în jurul limitelor fragmentelor.
+- Նոթատետրը կանգ է առնում, եթե GPU հասանելի չէ։
+- Առաջին գործարկումը ներբեռնում է NeMo-ն և մոդելը (~1.29 GB)։
+- Երկար աուդիոն մշակվում է ներքին հատվածներով, ինչը կարող է ազդել սահմանների վրա։
 
-## Կանոնական աղբյուր և գեներացում
+## Կանոնիկ աղբյուր և գեներացում
 
-Surse canonice traductibile:
+Թարգմանվող կանոնիկ աղբյուրներ.
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` este snapshot-ul canonic sincronizat. Japoneza este menținută ca traducere revizuită în `locales/ja.json`, iar snapshot-ul README este copiat în rădăcină ca `README.md`.
+`locales/en.json`-ը համաժամեցված կանոնիկ պատճենն է։ Ճապոներենը պահպանվում է `locales/ja.json`-ում։
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Întreținerea traducerilor este separată de CI obișnuit. Utilizatorii obișnuiți și CI nu au nevoie de acreditări de traducere.
+Թարգմանությունների սպասարկումն առանձնացված է սովորական CI-ից։
 
-## Լիցենզիա
+## Արտոնագիր
 
-Structura notebook-ului și scripturile de build/verificare sunt licențiate MIT. Modelul Third Intelligence nu este redistribuit aici și este guvernat de **Apache-2.0**. Dependențele terțe își păstrează propriile licențe.
+Այս պահոցը տարածվում է MIT արտոնագրի ներքո։ Third Intelligence մոդելը այստեղ չի վերաբաշխվում և ենթակա է **Apache-2.0** արտոնագրի։ Երրորդ կողմի կախվածությունները պահպանում են իրենց սեփական արտոնագրերը։

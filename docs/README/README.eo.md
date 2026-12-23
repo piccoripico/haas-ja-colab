@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab-kajero por transskribi japanan aŭdion kaj videon per Third Intelligence **Haas-ja-v1.0**.
+Google Colab kajerlibro por transskribi japanajn aŭdajn kaj videajn dosierojn per **Haas-ja-v1.5** de Third Intelligence.
 
-[![Malfermi en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_eo.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_eo.ipynb)
 
 ## Trajtoj
 
-- **Senpaga:** Funkcias en la senpaga GPU-rultempo de Google Colab.
-- **Japana ASR:** Uzas [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), modelon kun proksimume 0,6B parametroj por japana parolrekono.
-- **Rapida:** La transskribo povas esti prilaborata rapide.
-- **Interpunkcio:** La modelo eligas taksitan japanan interpunkcion.
-- **Tempostampoj kaj subtitoloj:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Prilaboro de longaj dosieroj:** Ankaŭ longaj aŭdio- kaj videodosieroj povas esti prilaborataj.
-- **Subteno por Google Drive:** Alŝutu dosierojn rekte aŭ legu ilin el Google Drive; la eliga ZIP laŭvole povas esti konservita en Drive.
+- **Senpaga:** Ruliĝas en la senpaga GPU-medio de Google Colab.
+- **Japana ASR:** Uzas [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parametroj) kun plibonigita rezisto al bruo kaj interpunkcio.
+- **Eligaj stiloj:** Ŝanĝu inter `intended` (defaŭlta) kaj `verbatim`.
+- **Fokusa reĝimo:** Provizu referencan aŭdion (0.5–60 s) de unu parolanto por enfokusigi la transskribon kiam voĉoj interkovriĝas.
+- **Propra vortaro:** Plifortigu nomojn kaj fakterminojn per laŭvolaj legmanieroj.
+- **Laŭvola rapida motoro:** `USE_FAST_ENGINE` estas `False` defaŭlte; ŝaltu por longaj aŭ amasaj ruloj (~2 minutoj por unua kompilado sur Colab T4).
+- **Tempomarkoj kaj subtekstoj:** `subtitle` generas SRT kun proksimumaj segmentlimoj; `none` malŝaltas tempon.
+- **Longaj dosieroj:** Subtenas ankaŭ longajn aŭdajn kaj videajn dosierojn.
+- **Google Drive subteno:** Alŝutu rekte aŭ legu el Google Drive; la eliga ZIP povas esti konservita en Drive.
 - **Pluraj eligoj:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest kaj ZIP.
 
 ## Uzado
 
-1. Elektu `INPUT_MODE` en **1. Settings** kaj laŭbezone ĝustigu la aliajn agordojn.
+1. Elektu `INPUT_MODE` en **1. Settings** kaj agordu aliajn opciojn se necese.
 2. Elektu **Runtime → Run all**.
-3. Kun `INPUT_MODE = "upload"`, elektu dosierojn en **2. File selection / muntado de Google Drive**.
-4. La eliga ZIP estas aŭtomate elŝutata post la prilaboro.
+3. Kun `INPUT_MODE = "upload"`, elektu dosierojn en **2. File selection / Google Drive mount**.
+4. La eliga ZIP elŝutiĝas aŭtomate post la prilaborado.
 
-## Tempostampaj reĝimoj
+## Eliga stilo, fokusa reĝimo kaj propra vortaro
 
-- `none`: neniu tempa informo.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (defaŭlta) produktas puran tekston sen plenigaĵoj; `verbatim` transskribas ĉion laŭvorte.
+- `USE_FAST_ENGINE`: ŝaltas `haas_asr.fast.accelerate(model)` kiam `True` (`False` defaŭlte).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: lasu malplena por alŝuti 0.5–60 s registraĵon en sekcio 2 aŭ indiku vojon en MyDrive (aŭ absolutan vojon).
+- `CUSTOM_VOCABULARY`: enigu `Term=reading1,reading2; Term2=reading` (legmanieroj kutime en kanao; `=reading` estas laŭvola).
 
-## Malĉifrilo
+## Tempomarkaj reĝimoj
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: neniu tempoinformo.
+- `subtitle`: SRT kun proksimumaj komencaj/finaj tempoj de aŭdosegmentoj (ne vortnivela vicigo).
+
+## Malkodilo
+
+Haas-ja-v1.5 uzas nur TDT; CTC ne disponeblas.
 
 ## Longaj dosieroj
 
-`CHUNK_SECONDS` regas la internan fragmentodaŭron uzatan por longaj dosieroj. Pli grandaj valoroj reduktas limojn kaj konservas pli da kunteksto, sed igas ĉiun inferencon pli peza kaj povas pliigi uzon de GPU-memoro. Pli malgrandaj valoroj igas ĉiun inferencon pli malpeza sed kreas pli da limoj, kio povas influi rekonon ĉirkaŭ tiuj punktoj. La defaŭlta valoro estas rekomendata plejofte.
+`CHUNK_SECONDS` regas la daŭron de internaj segmentoj por longaj dosieroj. La defaŭlta valoro estas rekomendata en plej multaj kazoj.
 
-## Lokalizita interfaco
+## Tradukita uzantinterfaco
 
-La modelo ASR mem estas **nur por la japana**. Lokalizado de README kaj de la Colab-interfaco kovras ĉiujn **183 aktivajn lingvojn de ISO 639 Set 1** (la eksmoda `sh` estas ekskludita).
+La ASR-modelo mem estas **nur por la japana**. La tradukado de README kaj Colab-interfaco kovras ĉiujn **183 aktivajn lingvojn de ISO 639 Set 1** (ekskludante malnovan `sh`).
 
-La angla (`en`) estas la kanona tradukfonto. La japana (`ja`) estas reviziita traduko kaj estas kopiita al la radiko de la deponejo kiel la defaŭlta prezento de `README.md`. La radika japana README **ne** estas uzata kiel tradukfonto. La aliaj 181 lokaĵaroj estas maŝine tradukitaj el la angla.
+La angla (`en`) estas la kanonika tradukfonto. La japana (`ja`) estas reviziita traduko kaj kopiiĝas kiel ĉefa `README.md`. La ceteraj 181 lingvoj estas tradukitaj el la angla.
 
 ## Notoj
 
-- La kajero haltas antaŭ transskribo se GPU ne disponeblas.
-- La prilabora tempo dependas de la eniga longo, agordoj kaj la GPU asignita de Colab. La unua rulo ankaŭ elŝutas NeMo kaj la modelon de proksimume 1.23 GB.
-- Longa aŭdio estas prilaborata en internaj fragmentoj, do rekono povas esti influita ĉirkaŭ fragmentlimoj.
+- La kajerlibro haltas se GPU ne disponeblas.
+- La unua rulo elŝutas NeMo kaj la modelon (~1.29 GB).
+- Longa aŭdio estas prilaborata en internaj segmentoj, kio povas influi rekonadon ĉe limoj.
 
-## Kanona fonto kaj generado
+## Kanonika fonto kaj generado
 
 Kanonaj tradukeblaj fontoj:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` estas la sinkronigita kanona momentfoto. La japana estas prizorgata kiel reviziita traduko en `locales/ja.json`, kaj ĝia README-momentfoto estas kopiita al la radika `README.md`.
+`locales/en.json` estas la sinkronigita kanonika kopio. La japana estas prizorgata en `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Tradukprizorgado estas aparta de ordinara CI. Ordinaraj uzantoj kaj CI ne bezonas tradukajn akreditaĵojn.
+Prizorgado de tradukoj estas aparta de kutima CI.
 
-## Permesilo
+## Licenco
 
-La kajera strukturo kaj la skriptoj por konstruo/kontrolo estas licencitaj laŭ MIT. La modelo Third Intelligence ne estas redistribuata ĉi tie kaj estas regata de **Apache-2.0**. Triaj dependecoj konservas siajn proprajn permesilojn.
+Ĉi tiu deponejo estas sub la permesilo MIT. La modelo de Third Intelligence ne estas redistribuata ĉi tie kaj estas sub **Apache-2.0**. Dependecoj de triaj partioj konservas siajn proprajn permesilojn.

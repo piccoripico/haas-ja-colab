@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab koadernoa, japoniar audioa eta bideoa Third Intelligence **Haas-ja-v1.0** erabiliz transkribatzeko.
+Google Colab koadernoa japonierazko audioa eta bideoa transkribatzeko Third Intelligence-ren **Haas-ja-v1.5** ereduarekin.
 
-[![Ireki Colab-en](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_eu.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_eu.ipynb)
 
 ## Ezaugarriak
 
-- **Doakoa:** Google Colab-en doako GPU runtime-an exekutatzen da.
-- **Japoniar ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) erabiltzen du, japoniar hizketaren ezagutzarako gutxi gorabehera 0,6B parametrodun eredua.
-- **Azkarra:** Transkripzioa azkar prozesatu daiteke.
-- **Puntuazioa:** Ereduak estimatutako japoniar puntuazioa ateratzen du.
-- **Denbora-markak eta azpitituluak:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Fitxategi luzeen prozesamendua:** Audio eta bideo fitxategi luzeak ere prozesatu daitezke.
-- **Google Drive euskarria:** Igo fitxategiak zuzenean edo irakurri Google Drive-tik; irteerako ZIP aukeran Drive-n gorde daiteke.
+- **Doakoa:** Google Colab-en doako GPU ingurunean exekutatzen da.
+- **Japonierazko ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parametro) erabiltzen du, zarata-erresistentzia eta puntuazio hobetuekin.
+- **Irteera-estiloak:** Aldatu `intended` (lehenetsia) eta `verbatim` artean.
+- **Foku modua:** Eman hizlari baten 0.5–60 s-ko erreferentziazko klip bat ahotsak gainjartzean hizlari horretan zentratzeko.
+- **Hiztegi pertsonalizatua:** Indartu izenak eta termino teknikoak aukerako irakurketekin.
+- **Aukerako motor azkarra:** `USE_FAST_ENGINE` lehenetsiz `False` da; gaitu exekuzio luze edo multzoetarako (~2 minutu lehen konpilazioa Colab T4-n).
+- **Denbora-markak eta azpitituluak:** `subtitle`-k SRT sortzen du zatien gutxi gorabeherako mugekin; `none`-k denbora desgaitzen du.
+- **Fitxategi luzeak:** Audio- eta bideo-fitxategi luzeak ere prozesatzen ditu.
+- **Google Drive euskarria:** Igo zuzenean edo irakurri Google Drive-tik; irteerako ZIP fitxategia Drive-n gorde daiteke.
 - **Irteera anitz:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest eta ZIP.
 
 ## Erabilera
 
-1. Aukeratu `INPUT_MODE` **1. Settings** atalean eta doitu beste ezarpenak behar izanez gero.
-2. Aukeratu **Runtime → Run all**.
-3. `INPUT_MODE = "upload"` erabiltzean, aukeratu fitxategiak **2. File selection / Google Drive mount** atalean.
-4. Irteerako ZIP automatikoki deskargatzen da prozesamenduaren ondoren.
+1. Hautatu `INPUT_MODE` **1. Settings** atalean eta egokitu beste ezarpenak behar izanez gero.
+2. Hautatu **Runtime → Run all**.
+3. `INPUT_MODE = "upload"` aukerarekin, hautatu fitxategiak **2. File selection / Google Drive mount** atalean.
+4. Irteerako ZIP fitxategia automatikoki deskargatzen da amaitzean.
 
-## Denbora-marken moduak
+## Irteera-estiloa, foku modua eta hiztegi pertsonalizatua
 
-- `none`: ez dago denbora-informaziorik.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (lehenetsia) testu garbia ematen du betegarririk gabe; `verbatim`-ek esan bezala transkribatzen du.
+- `USE_FAST_ENGINE`: `True` denean `haas_asr.fast.accelerate(model)` gaitzen du (`False` lehenetsiz).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: utzi hutsik 2. atalean 0.5–60 s klipa igotzeko edo zehaztu bide bat MyDrive barruan (edo absolutua).
+- `CUSTOM_VOCABULARY`: sartu `Term=reading1,reading2; Term2=reading` (irakurketak normalean kanan; `=reading` aukerakoa da).
+
+## Denbora-marka moduak
+
+- `none`: denbora-informaziorik ez.
+- `subtitle`: SRT zatien gutxi gorabeherako hasiera/amaiera denborekin (ez hitz mailako lerrokatzea).
 
 ## Deskodetzailea
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5-ek TDT soilik erabiltzen du; CTC ez dago erabilgarri.
 
 ## Fitxategi luzeak
 
-`CHUNK_SECONDS`-ek fitxategi luzeetarako erabiltzen den barneko chunk-aren iraupena kontrolatzen du. Balio handiagoek mugak murriztu eta testuinguru gehiago mantentzen dute, baina inferentzia bakoitza astunagoa da eta GPU memoria gehiago erabil dezake. Balio txikiagoek inferentzia bakoitza arintzen dute baina muga gehiago sortzen dituzte, eta horrek puntu horien inguruko ezagutzan eragina izan dezake. Kasu gehienetan lehenetsitako balioa gomendatzen da.
+`CHUNK_SECONDS`-ek fitxategi luzeen barne-zatien iraupena kontrolatzen du. Kasu gehienetan lehenetsitako balioa gomendatzen da.
 
 ## Lokalizatutako interfazea
 
-ASR eredua bera **japonierarako bakarrik** da. README eta Colab UI-aren lokalizazioak **ISO 639 Set 1eko 183 hizkuntza aktiboak** estaltzen ditu (zaharkitutako `sh` kenduta).
+ASR eredua bera **japonierarako soilik** da. README eta Colab interfazearen lokalizazioak **ISO 639 Set 1-eko 183 hizkuntza aktiboak** hartzen ditu (`sh` zaharkitua kanpo).
 
-Ingelesa (`en`) da itzulpen-iturri kanonikoa. Japoniera (`ja`) berrikusitako itzulpena da eta biltegiaren erroan kopiatzen da `README.md` aurkezpen lehenetsi gisa. Erroko japoniar README **ez** da itzulpen-iturri gisa erabiltzen. Beste 181 locale-ak ingelesetik makinez itzultzen dira.
+Ingelesa (`en`) itzulpen-iturri kanonikoa da. Japoniera (`ja`) berrikusitako itzulpena da eta erroko `README.md` gisa kopiatzen da. Beste 181 hizkuntzak ingelesetik itzultzen dira.
 
 ## Oharrak
 
-- Koadernoa transkripzioaren aurretik gelditzen da GPU erabilgarri ez badago.
-- Prozesamendu-denbora sarreraren luzeraren, ezarpenen eta Colab-ek esleitutako GPU-aren araberakoa da. Lehen exekuzioak NeMo eta gutxi gorabehera 1.23 GB-ko eredua ere deskargatzen ditu.
-- Audio luzea barneko chunk-etan prozesatzen da; beraz, ezagutzak eragina izan dezake chunk-mugen inguruan.
+- Koadernoa gelditzen da GPUrik ez badago.
+- Lehen exekuzioak NeMo eta eredua (~1.29 GB) deskargatzen ditu.
+- Audio luzea barne-zatietan prozesatzen denez, mugek ezagutzan eragina izan dezakete.
 
-## Iturri kanonikoa eta sorrera
+## Iturri kanonikoa eta sorkuntza
 
 Itzul daitezkeen iturri kanonikoak:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` sinkronizatutako snapshot kanonikoa da. Japoniera berrikusitako itzulpen gisa mantentzen da `locales/ja.json`-en, eta haren README snapshot-a erroko `README.md`-era kopiatzen da.
+`locales/en.json` sinkronizatutako kopia kanonikoa da. Japoniera `locales/ja.json` fitxategian mantentzen da.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Itzulpenen mantentzea CI arruntetik bereizita dago. Ohiko erabiltzaileek eta CI-k ez dute itzulpen-kredentzialik behar.
+Itzulpenen mantentzea ohiko CI-tik bereizita dago.
 
 ## Lizentzia
 
-Koadernoaren egitura eta build/check scriptak MIT lizentziapean daude. Third Intelligence eredua ez da hemen birbanatzen eta **Apache-2.0**-ren mende dago. Hirugarrenen mendekotasunek beren lizentziak mantentzen dituzte.
+Biltegi hau MIT lizentziapean dago. Third Intelligence eredua ez da hemen birbanatzen eta **Apache-2.0** lizentziapean dago. Hirugarrenen mendekotasunek beren lizentziak gordetzen dituzte.

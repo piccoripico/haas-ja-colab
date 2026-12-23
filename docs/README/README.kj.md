@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook yokunyola mo text audio novideo yOshiJapani tashi longifa Third Intelligence **Haas-ja-v1.0**.
+Embo la Google Colab okushanga omawi novideo mOshijapani no **Haas-ja-v1.5** ya Third Intelligence.
 
-[![Patulula mu Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kj.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kj.ipynb)
 
-## Oinima tai dulu
+## Oinima ya fimana
 
-- **Free:** Oi longekida mu free GPU runtime ya Google Colab.
-- **ASR yOshiJapani:** Oi longifa [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model ina parameters di li popepi 0.6B yokudidilika omapopyo OshiJapani.
-- **Tashi ende nawa:** Transcription oya dulu okulongekwa nombili.
-- **Oimanyifo yokunyola:** Model oya pita oimanyifo yOshiJapani ya tengenekwa.
-- **Timestamps nosubtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Okulonga omafile male:** Audio novideo file male oga dulu okulongekwa.
-- **Google Drive:** Upload omafile pethimbo limwe ile u ga lese mo Google Drive; output ZIP oya dulu okupungulwa mu Drive nge wa hala.
-- **Output di lili:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, na ZIP.
+- **Oshali:** Otali longo mo Google Colab free GPU runtime.
+- **ASR yOshijapani:** Otali longifa [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Omikalo dokupitifa:** Lulula pokati ka `intended` (otete) na `verbatim`.
+- **Focus mode:** Yandja 0.5–60 s ewi lomupopi umwe opo ku shangwe ye aeke.
+- **Embo leendjovo:** Koleka omadina neendjovo dopauteknika.
+- **Oshilongifo shokweendelela (toorora):** `USE_FAST_ENGINE` o-`False` potete; mo Colab T4 compilation yotete ~2 omunute.
+- **Eefimbo no-subtitle:** `subtitle` otali shange SRT; `none` otali pate efimbo.
+- **Omafayela male:** Otali longo omafayela male omawi novideo.
+- **Ekwafo la Google Drive:** Tuma odirekta ile lesha mo Google Drive; ZIP otai dulu okukala mo Drive.
+- **Oikupitifa ihapu:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest na ZIP.
 
-## Omukalo wokulongifa
+## Osho to li longifa
 
-1. Hoolola `INPUT_MODE` mu **1. Settings** nohendulula settings dikwao nge sha pumbiwa.
+1. Hoolola `INPUT_MODE` mo **1. Settings**.
 2. Hoolola **Runtime → Run all**.
-3. Nge `INPUT_MODE = "upload"`, hoolola omafile mu **2. File selection / Google Drive mount**.
-4. Output ZIP oya downloadwa yoyo vene konima yokulongeka.
+3. Ngeenge `INPUT_MODE = "upload"`, hoolola omafayela mo **2. File selection / Google Drive mount**.
+4. O-ZIP otai kondo yo yene konima yoilonga.
 
-## Timestamp modes
+## Omukalo wokupitifa, focus mode nembo leendjovo
 
-- `none`: kape na timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (otete) oshishangwa shayela; `verbatim` ngaashi sha popiwa.
+- `USE_FAST_ENGINE`: ngeenge `True` otali patulula `haas_asr.fast.accelerate(model)` (`False` potete).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: efa po pamwe okutuma 0.5–60 s mo section 2, ile shanga ondjila mo MyDrive.
+- `CUSTOM_VOCABULARY`: shanga `Term=reading1,reading2; Term2=reading` (`=reading` ehoololo).
+
+## Omikalo deefimbo
+
+- `none`: kape na ouyelele wefimbo.
+- `subtitle`: SRT neefimbo doitukulwa.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 otali longifa TDT aike; CTC kai po.
 
-## Omafile male
+## Omafayela male
 
-`CHUNK_SECONDS` oya pangela efimbo lointerna chunk la longifwa koma file male. Ovalue inene oya shuna boundaries noya kaleka context inji, ndele inference keshe oya ninga idjuu noya dulu okulongifa GPU memory inji. Ovalue ishona oya ninga inference i dule, ndele oya ninga boundaries inji, oyo ya dulu okuponga recognition popepi naayo. Default oya yambididwa moinima inji.
+`CHUNK_SECONDS` otali pangela oule woitukulwa. Otete oiwa luhapu.
 
-## UI ya tulwa momalaka
+## UI yomalaka mahapu
 
-ASR model yoyo vene **yOshiJapani ashike**. README na Colab UI localization oya kwata **omalaka 183 ga active ISO 639 Set 1** agehe (`sh` ya kulupa kaya kwatwa).
+Model ya ASR oi li **kOshijapani alike**. Omatoloko wa README na Colab UI otaa kwatele mo **omalaka 183 ya ISO 639 Set 1** (`sh` inai kwatelwa mo).
 
-Oshiingilisa (`en`) osho canonical translation source. OshiJapani (`ja`) osho reviewed translation nokukopiwa ku root ya repository nga default `README.md`. Root Japanese README **kayi longifwa** nga translation source. Omalocale 181 makwao oga machine-translate okuza mOshiingilisa.
+Oshiingilisha (`en`) osho odjo yotete yomatoloko. Oshijapani (`ja`) etoloko la talwa nawa ndele tali kala `README.md`. Omalaka 181 makwao okwa tolokwa okuza mOshiingilisha.
 
-## Omapopyo
+## Omalondwelo
 
-- Notebook oya yema manga transcription ina tameka nge GPU kayi li po.
-- Processing time oya dependeka koure woinput, settings, na GPU ya gandjwa ku Colab. Mu run yotete, NeMo na model ya popepi 1.23 GB oya downloadwa wo.
-- Audio ile oya longekwa mointernal chunks, naasho recognition oya dulu okupongwa popepi nachunk boundaries.
+- Embo otali kanghama ngeenge kape na GPU.
+- Oshikando shotete otashi kondo NeMo nomodel (~1.29 GB).
+- Ewi lile ohali longwa moitukulwa meni.
 
-## Canonical source negeneration
+## Odjo yotete nokushanga
 
 Omithombo dhopamutemo dhi li mokutolokwa:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` oye synchronized canonical snapshot. OshiJapani osha pungulwa nga reviewed translation mu `locales/ja.json`, na README snapshot yasho oya kopiwa ku root `README.md`.
+`locales/en.json` odjo yotete; `locales/ja.json` etoloko lOshijapani la talwa nawa.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance oya yooloka noordinary CI. Ordinary users na CI kava pumbi translation credentials.
+Okupashukila omatoloko okwa tukulwa ko CI.
 
-## License
+## Elisensa
 
-Notebook scaffolding nabuild/check scripts odi na MIT license. Third Intelligence model kai redistributewa apa noya pangelwa ku **Apache-2.0**. Third-party dependencies oda kaleka licenses dado.
+Ombaanga ei oyi li koshi yelisensa ya MIT. Model ya Third Intelligence itai tandavelifwa vali apa noyi li koshi ya **Apache-2.0**. Oilongifo ikwao oi na omalisensa ayo vene.

@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Notebook ya Google Colab ya kũandĩka mũgambo wa Kĩjapani kuuma kũrĩ audio na video na Third Intelligence **Haas-ja-v1.0**.
+Ibuku rĩa Google Colab rĩa kwandĩka mũgambo na video cia Kĩjapani na **Haas-ja-v1.5** kuuma Third Intelligence.
 
-[![Hingũra na Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ki.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ki.ipynb)
 
-## Maũndũ marĩa ĩngĩhota
+## Maũndũ manene
 
-- **Ya tũhũ:** Ĩthĩaga na GPU runtime ya tũhũ ya Google Colab.
-- **ASR ya Kĩjapani:** Ĩhũthagĩra [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model ĩrĩ na parameters ta 0.6B ya kũmenya mũgambo wa Kĩjapani.
-- **Na ihenya:** Transcription nĩ ĩngĩhota gũthondekwo na ihenya.
-- **Tũmenyithia twa maũndĩko:** Model nĩ ĩrutaga tũmenyithia twa Kĩjapani tũrĩa ĩkuona tũrĩ two.
-- **Timestamps na subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Kũthondeka file nene:** Audio na video file nene nacio nĩ ingĩthondekwo.
-- **Google Drive:** Upload file o rĩmwe kana ũthome kuuma Google Drive; output ZIP no ĩigwo Drive ũngĩenda.
-- **Output nyingi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, na ZIP.
+- **Tũhũ:** Rĩrutaga wĩra harĩ GPU runtime ya tũhũ ya Google Colab.
+- **ASR ya Kĩjapani:** Rĩhũthagĩra [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Mĩthemba ya maandĩko:** Garũrĩra gatagatĩ ka `intended` (ya mbere) na `verbatim`.
+- **Focus mode:** Ikĩra mũgambo wa 0.5–60 s wa mwaria ũmwe nĩgetha ũrũmĩrĩre o we tu.
+- **Ciugo ciaku mwene:** Tĩtĩrithia marĩĩtwa na ciugo cia kĩũgo.
+- **Injini ya ihenya (gũthuura):** `USE_FAST_ENGINE` nĩ `False` mbere; harĩ Colab T4 compilation ya mbere ~2 ndagĩka.
+- **Mahinda na subtitles:** `subtitle` ĩthondekaga SRT; `none` ĩhoragia mahinda.
+- **Faili ndaihu:** Ĩrutaga wĩra na faili ndaihu cia mũgambo na video.
+- **Ũteithio wa Google Drive:** Tũma ĩmwe kwa ĩmwe kana ũthome kuuma Google Drive; ZIP no ĩigwo Drive.
+- **Maumĩrĩra maingĩ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest na ZIP.
 
-## Ũrĩa wa kũhũthĩra
+## Ũrĩa ĩhũthagĩrwo
 
-1. Thuura `INPUT_MODE` thĩinĩ wa **1. Settings** na ũgarũre settings ingĩ angĩkorwo nĩ no nginya.
+1. Thuura `INPUT_MODE` harĩ **1. Settings**.
 2. Thuura **Runtime → Run all**.
-3. Na `INPUT_MODE = "upload"`, thuura file thĩinĩ wa **2. File selection / Google Drive mount**.
-4. Output ZIP nĩ ĩdownloadagwo ĩyo nyene thuutha wa processing.
+3. Harĩ `INPUT_MODE = "upload"`, thuura faili harĩ **2. File selection / Google Drive mount**.
+4. ZIP ĩgũtũmwo o yene wĩra warĩka.
 
-## Timestamp modes
+## Mũthemba wa maandĩko, focus mode na ciugo ciaku mwene
 
-- `none`: gũtirĩ maũndũ ma mahinda.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ya mbere) maandĩko matheru; `verbatim` o ta ũrĩa kwario.
+- `USE_FAST_ENGINE`: rĩrĩa ĩrĩ `True` ĩhingũraga `haas_asr.fast.accelerate(model)` (`False` mbere).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: tiga hatarĩ kĩndũ nĩgetha ũtũme 0.5–60 s gĩcunjĩ-inĩ kĩa 2, kana wandĩke njĩra ya MyDrive.
+- `CUSTOM_VOCABULARY`: andĩka `Term=reading1,reading2; Term2=reading` (`=reading` ya gũthuura).
+
+## Mĩthemba ya mahinda
+
+- `none`: gũtirĩ ũhoro wa mahinda.
+- `subtitle`: SRT na mahinda ma icunjĩ.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 ĩhũthagĩra o TDT tu; CTC ndĩrĩ ho.
 
-## File nene
+## Faili ndaihu
 
-`CHUNK_SECONDS` nĩyo ĩtongoragia ũraihu wa internal chunk ũhũthĩtwo file nene. Value nene nĩ inyihagia boundaries na igũtigĩra context nyingĩ, no kila inference ĩkagĩa ũritũ na ĩhũthĩre GPU memory nyingĩ. Value nini nĩ igũtũma kila inference ĩgĩe nyũmba, no igathondeka boundaries nyingĩ, iria ingĩthĩĩnia recognition hakuhi nacio. Default nĩyo ĩrathimwo maita maingĩ.
+`CHUNK_SECONDS` ĩtũmaga ũraihu wa icunjĩ. Mũigana wa mbere nĩ mwega kaingĩ.
 
-## UI ya thiĩna wa locale
+## UI ya thiomi nyingĩ
 
-ASR model ĩyo nyene nĩ **ya Kĩjapani tu**. README na Colab UI localization nĩ ĩhumbaga **ndimi 183 iria irĩ active ISO 639 Set 1** (`sh` ya tene ndĩrĩmo).
+Model ya ASR nĩ ya **Kĩjapani tu**. Ũtaũri wa README na Colab UI ũhumbĩrĩte **thiomi ciothe 183 cia ISO 639 Set 1** (`sh` ĩtarĩ ho).
 
-Gĩthungu (`en`) nĩ canonical translation source. Kĩjapani (`ja`) nĩ translation ĩrĩa ĩthuthurĩtwo na ĩkopiwo mũthia-inĩ wa repository ta default `README.md`. Root Japanese README **ndĩhũthagĩrwo** ta translation source. Locale ingĩ 181 nĩ iratranslate-gwo na machine kuuma Gĩthungu.
+Kĩngeretha (`en`) nĩ kĩhumo kĩa mbere kĩa ũtaũri. Kĩjapani (`ja`) nĩ ũtaũri ũrĩa ũrorĩtwo na ũkandĩkwo `README.md`. Thiomi 181 ingĩ itaũrĩtwo kuuma Kĩngeretha.
 
-## Maũndũ ma kũmenya
+## Menyerera
 
-- Notebook nĩ ĩtigaga mbere ya transcription angĩkorwo GPU ndĩrĩ.
-- Processing time nĩ ĩrĩkaga na ũraihu wa input, settings, na GPU ĩrĩa Colab ĩheana. Run ya mbere nĩ ĩdownloadaga NeMo na model ya ta 1.23 GB o nayo.
-- Audio nene nĩ ĩthondekagwo na internal chunks, nĩ ũndũ ũcio recognition no ĩthĩnĩke hakuhi na chunk boundaries.
+- Ibuku rĩrũgamaga angĩkorwo gũtirĩ GPU.
+- Rĩita rĩa mbere rĩrutaga NeMo na model (~1.29 GB).
+- Mũgambo mũraihu ũrutagwo wĩra na icunjĩ.
 
-## Canonical source na generation
+## Kĩhumo na ũthondeki
 
 Mĩthĩingi ya mbere ya gũtaũrwo:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` nĩ synchronized canonical snapshot. Kĩjapani nĩ gĩtũũraga ta reviewed translation thĩinĩ wa `locales/ja.json`, na README snapshot yakĩo ĩkopiwo root `README.md`.
+`locales/en.json` nĩ kĩhumo; `locales/ja.json` nĩ ũtaũri wa Kĩjapani ũrĩa ũrorĩtwo.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance nĩ ya mwanya kuuma ordinary CI. Ordinary users na CI matirĩ na bata wa translation credentials.
+Ũmenyereri wa ũtaũri nĩ mũgayanie na CI.
 
-## License
+## Rũtha
 
-Notebook scaffolding na build/check scripts nĩ MIT licensed. Third Intelligence model ndĩredistribute-gwo haha na ĩtongoragwo nĩ **Apache-2.0**. Third-party dependencies nĩ itigaga licenses ciacio.
+Kĩgĩna gĩkĩ kĩrĩ rungu rwa rũtha rwa MIT. Model ya Third Intelligence ndĩgaayagwo rĩngĩ haha na ĩrĩ rungu rwa **Apache-2.0**. Indo ingĩ irĩ na marũtha maacio.

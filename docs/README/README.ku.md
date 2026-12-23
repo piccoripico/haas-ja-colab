@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Deftera Google Colab ji bo nivîsandina deng û vîdyoya Japonî bi Third Intelligence **Haas-ja-v1.0**.
+Deftera Google Colab ji bo veguherandina deng û vîdyoya Japonî bo nivîsê bi **Haas-ja-v1.5** ya Third Intelligence.
 
-[![Di Colab de veke](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ku.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ku.ipynb)
 
 ## Taybetmendî
 
-- **Belaş:** Li runtime GPU ya belaş a Google Colab dixebite.
-- **ASR ya Japonî:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) bi kar tîne, modeleke nêzî 0.6B parametreyan ji bo nasîna axaftina Japonî.
-- **Bilez:** Transkripsiyon dikare bilez were pêvajokirin.
-- **Xaldayîn:** Model xaldayîna Japonî ya texmînkirî derdixe.
-- **Demnîşan û binnivîs:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Pêvajokirina pelên dirêj:** Pelên deng û vîdyoyê yên dirêj jî dikarin werin pêvajokirin.
-- **Piştgiriya Google Drive:** Pelan rasterast bar bike an ji Google Drive bixwîne; ZIP ya derketinê dikare bi bijartin li Drive were tomarkirin.
-- **Derketinên pir:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest û ZIP.
+- **Belaş:** Li ser GPU ya belaş a Google Colab dixebite.
+- **ASR ya Japonî:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parametre) bi berxwedana baştir a li dijî dengê derve û xalbendiya pêşketî bi kar tîne.
+- **Şêwazên derketinê:** Di navbera `intended` (berdest) û `verbatim` de biguherîne.
+- **Moda balkişandinê:** Klîpeke referansê (0.5–60 s) ya axêverekî bide da ku dema deng li ser hev dikevin li ser wî bisekine.
+- **Ferhenga taybet:** Navan û têgehên teknîkî bi xwendinên vebijarkî bihêz bike.
+- **Motora bilez a vebijarkî:** `USE_FAST_ENGINE` bi awayekî berdest `False` e; ji bo karên dirêj an komî çalak bike (~2 deqe berhevkirina yekem li ser Colab T4).
+- **Nîşanên demê û jêrnivîs:** `subtitle` bi sînorên texmînî yên beşan SRT çêdike; `none` demê digire.
+- **Pelên dirêj:** Pelên dirêj ên deng û vîdyoyê jî dixebitîne.
+- **Piştgiriya Google Drive:** Rasterast bar bike an ji Google Drive bixwîne; ZIP dikare li Drive bê tomarkirin.
+- **Gelek derketin:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest û ZIP.
 
 ## Bikaranîn
 
-1. `INPUT_MODE` di **1. Settings** de hilbijêre û heke pêwîst be mîhengên din biguherîne.
+1. Di **1. Settings** de `INPUT_MODE` hilbijêre û mîhengên din biguherîne heke pêwîst be.
 2. **Runtime → Run all** hilbijêre.
-3. Bi `INPUT_MODE = "upload"`, pelan di **2. File selection / mount Google Drive** de hilbijêre.
-4. ZIP ya derketinê piştî pêvajokirinê xweber tê daxistin.
+3. Bi `INPUT_MODE = "upload"`, pelan di **2. File selection / Google Drive mount** de hilbijêre.
+4. Piştî qedandinê ZIP bixweber tê daxistin.
 
-## Modên demnîşanê
+## Şêwaza derketinê, moda balkişandinê û ferhenga taybet
 
-- `none`: agahdariya demê tune.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (berdest) nivîseke paqij bê peyvên vala dide; `verbatim` peyv bi peyv dinivîse.
+- `USE_FAST_ENGINE`: dema `True` be `haas_asr.fast.accelerate(model)` çalak dike (berdest `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: ji bo barkirina 0.5–60 s di beşa 2 de vala bihêle, an rêyekê di MyDrive de (an rêya tevahî) bide.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` binivîse (xwendin bi gelemperî bi kana; `=reading` vebijarkî ye).
+
+## Modên nîşanên demê
+
+- `none`: bê agahiya demê.
+- `subtitle`: SRT bi demên destpêk/dawî yên texmînî yên beşan (ne li asta peyvê).
 
 ## Dekoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 tenê TDT bi kar tîne; CTC ne berdest e.
 
 ## Pelên dirêj
 
-`CHUNK_SECONDS` dirêjahiya chunk a hundirîn ya ji bo pelên dirêj tê bikaranîn kontrol dike. Nirxên mezintir sînoran kêm dikin û context zêdetir diparêzin, lê her inference girantir dikin û dibe ku memory GPU zêdetir bikar bîne. Nirxên biçûktir her inference siviktir dikin lê sînorên zêdetir diafirînin, ku dikare li derdora wan xalan nasînê bandor bike. Di piraniya rewşan de nirxa standard tê pêşniyarkirin.
+`CHUNK_SECONDS` dirêjahiya beşên hundirîn ji bo pelên dirêj kontrol dike. Di piraniya rewşan de nirxa berdest tê pêşniyar kirin.
 
-## UI ya herêmîkirî
+## Navrûya wergerandî
 
-Modela ASR bixwe **tenê ji bo Japonî** ye. Herêmîkirina README û UI ya Colab **hemû 183 zimanên çalak ên ISO 639 Set 1** digire (`sh` ya kevn nayê hesibandin).
+Modela ASR bi xwe **tenê ji bo Japonî ye**. Wergerandina README û navrûya Colab hemî **183 zimanên çalak ên ISO 639 Set 1** (`sh` ne tê de) vedigire.
 
-Îngilîzî (`en`) çavkaniya canonical ya wergerê ye. Japonî (`ja`) wergera nirxandî ye û wek pêşandana standard a `README.md` li root a repository tê kopîkirin. README ya Japonî ya root **wek çavkaniya wergerê nayê bikaranîn**. 181 locale yên din ji Îngilîzî bi makîneyê têne wergerandin.
+Îngilîzî (`en`) çavkaniya bingehîn a wergerê ye. Japonî (`ja`) wergereke kontrolkirî ye û wekî `README.md` tê kopîkirin. 181 zimanên din ji Îngilîzî hatine wergerandin.
 
 ## Nîşe
 
-- Defter berî transkripsiyonê raweste heke GPU tune be.
-- Dema pêvajokirinê li gorî dirêjahiya input, mîheng û GPU ya Colab dide diguhere. Run a yekem NeMo û modela nêzî 1.23 GB jî dadixe.
-- Dengê dirêj di chunks ên hundirîn de tê pêvajokirin, ji ber vê yekê nasîn dikare li derdora sînorên chunk bandor bibe.
+- Heke GPU peyda nebe defter disekine.
+- Xebitandina yekem NeMo û modelê (~1.29 GB) dadixe.
+- Dengê dirêj bi beşên hundirîn tê xebitandin.
 
-## Çavkaniya canonical û generation
+## Çavkaniya bingehîn û afirandin
 
 Çavkaniyên canonical ên wergerbar:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` snapshot a canonical a senkronkirî ye. Japonî wek wergera nirxandî di `locales/ja.json` de tê parastin, û snapshot a README ya wê li root `README.md` tê kopîkirin.
+`locales/en.json` kopiya bingehîn e. Japonî di `locales/ja.json` de tê parastin.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Parastina wergerê ji CI ya asayî cuda ye. Bikarhênerên asayî û CI pêdivî bi credentials ên wergerê nakin.
+Parastina wergeran ji CI ya asayî cuda ye.
 
 ## Lîsans
 
-Scaffolding a notebook û scriptên build/check bi lîsansa MIT ne. Modela Third Intelligence li vir nû ve nayê belavkirin û di bin **Apache-2.0** de ye. Dependencies ên aliyê sêyem lîsansên xwe diparêzin.
+Ev depo di bin lîsansa MIT de ye. Modela Third Intelligence li vir nayê belavkirin û di bin **Apache-2.0** de ye. Girêdayînên aliyên sêyemîn lîsansên xwe diparêzin.

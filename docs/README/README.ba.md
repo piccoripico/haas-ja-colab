@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** ilə yapon audio və video fayllarını transkripsiya etmək üçün Google Colab дәптері.
+Third Intelligence **Haas-ja-v1.5** ярҙамында япон аудио һәм видео файлдарын текстҡа әйләндереү өсөн Google Colab дәфтәре.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ba.ipynb)
 
-## Мөмкинлектәр
+## Үҙенсәлектәр
 
-- **Бушлай:** Google Colab-ın pulsuz GPU mühitində işləyir.
-- **Yapon ASR:** Yapon nitqinin tanınması üçün təxminən 0.6B parametrli [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) modelindən istifadə edir.
-- **Тиҙ:** Transkripsiya sürətlə emal edilə bilər.
-- **Тыныш билдәләре:** Model təxmini yapon durğu işarələri çıxarır.
-- **Ваҡыт билдәләре һәм субтитрҙар:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Оҙон файлдарҙы эшкәртеү:** Uzun audio və video faylları da emal edilə bilər.
-- **Google Drive ярҙамы:** Faylları birbaşa yükləyin və ya Google Drive-dan oxuyun; çıxış ZIP-i istəyə görə Drive-a saxlanıla bilər.
-- **Çoxsaylı çıxışlar:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest və ZIP.
+- **Бушлай:** Google Colab-тың бушлай GPU мөхитендә эшләй.
+- **Япон ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B параметр) моделен ҡуллана.
+- **Сығарыу стилдәре:** `intended` (ғәҙәттәге) һәм `verbatim` араһында алмаштырыу.
+- **Фокус режимы:** Бер спикерға йүнәлтеү өсөн 0.5–60 сек өлгө аудио бирергә була.
+- **Махсус һүҙлек:** Исемдәрҙе һәм терминдарҙы уҡылышы менән көсәйтеү.
+- **Өҫтәмә тиҙ двигатель:** `USE_FAST_ENGINE` ғәҙәттә `False`; оҙон йәки күп файлдар өсөн тоҡандырығыҙ (Colab T4-тә беренсе компиляция ~2 минут).
+- **Ваҡыт тамғалары һәм субтитрҙар:** `subtitle` яҡынса өлөш сиктәре менән SRT яһай; `none` ваҡытты һүндерә.
+- **Оҙон файлдар:** Оҙон аудио һәм видео файлдар эшкәртелә.
+- **Google Drive ярҙамы:** Файлдарҙы туранан-тура тейәгеҙ йәки Google Drive-тан уҡығыҙ; ZIP Drive-та һаҡлана ала.
+- **Күп сығарыу форматтары:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
 
-## Ҡулланыу
+## Ҡулланыу тәртибе
 
-1. **1. Settings** bölməsində `INPUT_MODE` seçin və lazım olduqda digər parametrləri tənzimləyin.
-2. **Runtime → Run all** seçin.
-3. `INPUT_MODE = "upload"` olduqda **2. File selection / Google Drive mount** bölməsində faylları seçin.
-4. Emal bitdikdən sonra çıxış ZIP avtomatik endirilir.
+1. **1. Settings** бүлегендә `INPUT_MODE` һайлағыҙ.
+2. **Runtime → Run all** һайлағыҙ.
+3. `INPUT_MODE = "upload"` менән **2. File selection / Google Drive mount** бүлегендә файлдарҙы һайлағыҙ.
+4. Эш тамамланғас, ZIP үҙенән-үҙе күсереп алына.
 
-## Ваҡыт билдәһе режимдары
+## Сығарыу стиле, фокус режимы һәм махсус һүҙлек
 
-- `none`: vaxt məlumatı yoxdur.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ғәҙәттәге) таҙа текст бирә; `verbatim` әйтелгәнсә яҙа.
+- `USE_FAST_ENGINE`: `True` булғанда `haas_asr.fast.accelerate(model)` тоҡандырыла (ғәҙәттә `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: 2-се бүлектә 0.5–60 сек өлгө тейәү өсөн буш ҡалдырығыҙ йәки MyDrive юлын күрһәтегеҙ.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` форматында индерегеҙ (`=reading` мотлаҡ түгел).
+
+## Ваҡыт тамғаһы режимдары
+
+- `none`: ваҡыт мәғлүмәте юҡ.
+- `subtitle`: өлөштәрҙең яҡынса башланыу/тамамланыу ваҡыты менән SRT.
 
 ## Декодер
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 тик TDT ҡуллана; CTC юҡ.
 
 ## Оҙон файлдар
 
-`CHUNK_SECONDS` uzun fayllar üçün daxili hissənin müddətini idarə edir. Böyük dəyərlər sərhədləri azaldır və daha çox kontekst saxlayır, lakin hər inferensiyanı ağırlaşdırır və GPU yaddaş istifadəsini artıra bilər. Kiçik dəyərlər hər inferensiyanı yüngülləşdirir, lakin daha çox sərhəd yaradır və bu nöqtələr ətrafında tanımaya təsir edə bilər. Əksər hallarda standart dəyər tövsiyə olunur.
+`CHUNK_SECONDS` оҙон файлдарҙың эске өлөш оҙонлоғон билдәләй. Күп осраҡта ғәҙәттәге ҡиммәт кәңәш ителә.
 
-## Урындағылаштырылған интерфейс
+## Локаллаштырылған интерфейс
 
-ASR modelinin özü **yalnız yapon dili üçündür**. README və Colab interfeysinin lokallaşdırılması bütün **183 aktiv ISO 639 Set 1 dilini** əhatə edir (köhnəlmiş `sh` istisnadır).
+ASR моделе үҙе **тик япон теле өсөн**. README һәм Colab интерфейсы **183 актив ISO 639 Set 1 телен** (`sh` индермәйенсә) үҙ эсенә ала.
 
-İngilis dili (`en`) kanonik tərcümə mənbəyidir. Yapon dili (`ja`) yoxlanılmış tərcümədir və standart `README.md` təqdimatı kimi repository kökünə kopyalanır. Kökdəki yapon README-si **tərcümə mənbəyi kimi istifadə edilmir**. Qalan 181 locale ingilis dilindən maşın tərcüməsi olunur.
+Инглиз теле (`en`) төп тәржемә сығанағы булып тора. Япон теле (`ja`) тикшерелгән тәржемә һәм төп `README.md` булараҡ күсерелә. Ҡалған 181 тел инглиз теленән тәржемә ителгән.
 
 ## Иҫкәрмәләр
 
-- GPU mövcud deyilsə, notebook transkripsiyadan əvvəl dayanır.
-- Emal müddəti giriş uzunluğundan, parametrlərdən və Colab tərəfindən ayrılan GPU-dan asılıdır. İlk işə salınmada NeMo və təxminən 1.23 GB model də endirilir.
-- Uzun audio daxili hissələrdə emal olunur, buna görə hissə sərhədləri yaxınlığında tanıma təsirlənə bilər.
+- GPU булмаһа, дәфтәр туҡтай.
+- Беренсе тапҡыр эшләткәндә NeMo һәм яҡынса 1.29 GB модель күсереп алына.
+- Оҙон аудио өлөштәргә бүленеп эшкәртелә.
 
-## Каноник сығанаҡ һәм генерация
+## Төп сығанаҡ һәм генерация
 
-Kanonik tərcümə olunan mənbələr:
+Тәржемә ителә торған төп сығанаҡтар:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` sinxronlaşdırılmış kanonik snapshot-dır. Yapon dili `locales/ja.json` daxilində yoxlanılmış tərcümə kimi saxlanılır və onun README snapshot-u `README.md` kimi kökə kopyalanır.
+`locales/en.json` — синхронлаштырылған төп күсермә. Япон теле `locales/ja.json` файлында һаҡлана.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Tərcümə baxımı adi CI-dən ayrıdır. Adi istifadəçilər və CI üçün tərcümə etimadnamələri tələb olunmur.
+Тәржемәләрҙе яңыртыу ғәҙәти CI-нан айырылған.
 
 ## Лицензия
 
-Notebook skeleti və build/check skriptləri MIT lisenziyalıdır. Third Intelligence modeli burada yenidən paylanmır və **Apache-2.0** ilə tənzimlənir. Üçüncü tərəf asılılıqları öz lisenziyalarını saxlayır.
+Был репозиторий MIT лицензияһы аҫтында. Third Intelligence моделе бында ҡабаттан таратылмай һәм **Apache-2.0** лицензияһы менән көйләнә. Өсөнсө яҡ бәйлелектәр үҙ лицензияларын һаҡлай.

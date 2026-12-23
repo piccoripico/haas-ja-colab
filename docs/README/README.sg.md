@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook ti transcrire audio na vidéo ti Japonais na text na Third Intelligence **Haas-ja-v1.0**.
+Mbeti ti Google Colab ti su audio na video ti yanga ti Japon na **Haas-ja-v1.5** ti Third Intelligence.
 
-[![Zingo na Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_sg.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_sg.ipynb)
 
-## Ayeke ti lo
+## Akusala ti lo
 
-- **Nzoni na mbongo pepe:** Lo yeke gi na GPU runtime ti Google Colab so ayeke na mbongo pepe.
-- **Japanese ASR:** Lo yeke sara na [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model ti 0.6B-parameter tongana so mpo na Japanese speech recognition.
-- **Hio:** Transcription alingbi ti process hio.
-- **Punctuation:** Model ayeke pika Japanese punctuation so lo pensé.
-- **Timestamp na subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Long-file processing:** Audio na video file so ayeke kota alingbi mpe ti process.
-- **Google Drive support:** Upload file droit wala diko azo ti lo na Google Drive; output ZIP alingbi ti save na Drive tongana mo ye.
-- **Output mingi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, na ZIP.
+- **Senge senge:** Lo tambela na ndo GPU runtime senge senge ti Google Colab.
+- **ASR ti Japon:** Lo sara kusala na [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B paramètres).
+- **Alê ti sigingo mbeti:** Gbian na popo ti `intended` (kozo ni) na `verbatim`.
+- **Focus mode:** Zia go ti tapande (0.5–60 s) ti zo oko ti su gi tënë ti lo.
+- **Dictionnaire ti mo mveni:** Kpengba airi na atënë ti kusala.
+- **Masini ti hio (ti soro):** `USE_FAST_ENGINE` ayeke `False` na tongo nda ni; na Colab T4 compilation kozo ~minute 2.
+- **L'heure na subtitles:** `subtitle` aleke SRT; `none` akanga l'heure.
+- **Afichier so ayo:** Lo sara kusala nga na afichier ti audio na video so ayo.
+- **Maboko ti Google Drive:** Tokua hio wala diko na Google Drive; a lingbi ti bata ZIP na Drive.
+- **Asigingo mingi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest na ZIP.
 
-## Legue ti sara na ni
+## Lege ti sarango kusala
 
-1. Hiri `INPUT_MODE` na **1. Settings** na changé setting oko tongana ayeke na besoin.
-2. Hiri **Runtime → Run all**.
-3. Tongana `INPUT_MODE = "upload"`, hiri file na **2. File selection / Google Drive mount**.
-4. Tongana processing awu, output ZIP ayeke download lo oko.
+1. Soro `INPUT_MODE` na **1. Settings**.
+2. Soro **Runtime → Run all**.
+3. Na `INPUT_MODE = "upload"`, soro afichier na **2. File selection / Google Drive mount**.
+4. ZIP ayeke zu lo mveni tongana kusala ahunzi.
 
-## Timestamp modes
+## Lê ti sigingo, focus mode na dictionnaire
 
-- `none`: timing information ayeke pepe.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (kozo ni) mbeti so avuru; `verbatim` tongana so a tene ni.
+- `USE_FAST_ENGINE`: tongana `True`, alungula `haas_asr.fast.accelerate(model)` (`False` na tongo nda ni).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: zia senge ti tokua 0.5–60 s na mbage 2, wala fa lege na MyDrive.
+- `CUSTOM_VOCABULARY`: su `Term=reading1,reading2; Term2=reading` (`=reading` ti soro).
+
+## Alê ti l'heure
+
+- `none`: sango ti l'heure ayeke dä pepe.
+- `subtitle`: SRT na al'heure ti ambage ti go.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 ayeke sara kusala gi na TDT; CTC ayeke dä pepe.
 
-## File kota
+## Afichier so ayo
 
-`CHUNK_SECONDS` ayeke commander longueur ti internal chunk so ayeke sara na file kota. Value kota ayeke kiri boundary na sese na bata context mingi, mais inference oko oko ayeke kota na alingbi ti za GPU memory mingi. Value kete ayeke sala inference oko oko facile mais ayeke sala boundary mingi, so alingbi ti touché recognition na ndö ni. Na mbage mingi, default ayeke nzoni.
+`CHUNK_SECONDS` akomande yongo ti ambage na yâ ni. Wungo ti tongo nda ni ayeke nzoni mingi ni.
 
-## UI so atraduire
+## UI ti ayanga mingi
 
-ASR model lo oko ayeke **Japanese-only**. README na Colab UI localization ayeke couvrir **183 active ISO 639 Set 1 languages** kue (deprecated `sh` ayeke na ni pepe).
+Modèle ASR ni ayeke **gi ndali ti yanga ti Japon**. Kiringo pekoni ti README na Colab UI amu **ayanga 183 kue ti ISO 639 Set 1** (`sh` ayeke dä pepe).
 
-English (`en`) ayeke canonical translation source. Japanese (`ja`) ayeke reviewed translation na ayeke copy na repository root tongana default `README.md` presentation. Root Japanese README **ayeke sara pepe** tongana translation source. Locale 181 so asigigi ayeke machine-translated tî English.
+Anglais (`en`) ayeke kozo nda ti kiringo pekoni. Japon (`ja`) ayeke kiringo pekoni so a ba ni nzoni si aduti `README.md`. Ambeni yanga 181 a kiri pekoni londo na Anglais.
 
-## Atene ti hinga
+## Batango li
 
-- Notebook ayeke londo avant transcription tongana GPU ayeke pepe.
-- Processing time ayeke depend na longueur ti input, setting, na GPU so Colab apesi. Na run ti kozo, NeMo na model ti 1.23 GB tongana so ayeke download mpe.
-- Audio kota ayeke process na internal chunks, tongana ni recognition alingbi ti changé na chunk boundaries.
+- Mbeti ayeke luti tongana GPU ayeke dä pepe.
+- Kozo kusala amu NeMo na modèle (~1.29 GB).
+- Go so ayo a sara kusala na ni na ambage na yâ ni.
 
-## Canonical source na generation
+## Kozo nda na lekengo ni
 
 Âsource ti mbênî so alingbi ti traduction:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ayeke synchronized canonical snapshot. Japanese ayeke bata tongana reviewed translation na `locales/ja.json`, na README snapshot ti lo ayeke copy na root `README.md`.
+`locales/en.json` ayeke kozo nda; `locales/ja.json` ayeke kiringo pekoni ti Japon so a ba ni nzoni.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ayeke separate na ordinary CI. Ordinary users na CI ayeke na besoin ti translation credentials pepe.
+Batango kiringo pekoni akangbi na CI.
 
-## License
+## Licence
 
-Notebook scaffolding na build/check scripts ayeke MIT licensed. Third Intelligence model ayeke redistribute na ndo so pepe na **Apache-2.0** ayeke commander ni. Third-party dependencies ayeke bata licenses ti azo.
+Dâ so ayeke na gbe ti licence MIT. A kangbi modèle ti Third Intelligence ge mbeni pepe na lo yeke na gbe ti **Apache-2.0**. Ambeni ye so a kanga tere na ni abata licence ti ala mveni.

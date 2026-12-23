@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab ನೋಟ್‌ಬುಕ್, Third Intelligence **Haas-ja-v1.0** ಬಳಸಿ ಜಪಾನೀಸ್ ಆಡಿಯೋ ಮತ್ತು ವೀಡಿಯೊವನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸಲು.
+Third Intelligence ನ **Haas-ja-v1.5** ಬಳಸಿ ಜಪಾನೀಸ್ ಆಡಿಯೋ ಮತ್ತು ವೀಡಿಯೊ ಟ್ರಾನ್ಸ್‌ಕ್ರೈಬ್ ಮಾಡಲು Google Colab ನೋಟ್‌ಬುಕ್.
 
-[![Colab ನಲ್ಲಿ ತೆರೆಯಿರಿ](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kn.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kn.ipynb)
 
 ## ವೈಶಿಷ್ಟ್ಯಗಳು
 
-- **ಉಚಿತ:** Google Colab ನ ಉಚಿತ GPU runtime ನಲ್ಲಿ ಚಾಲನೆಯಾಗುತ್ತದೆ.
-- **ಜಪಾನೀಸ್ ASR:** ಜಪಾನೀಸ್ ಮಾತು ಗುರುತಿಸಲು ಸುಮಾರು 0.6B parameters ಇರುವ [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) ಮಾದರಿಯನ್ನು ಬಳಸುತ್ತದೆ.
-- **ವೇಗ:** ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಷನ್ ಅನ್ನು ತ್ವರಿತವಾಗಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಬಹುದು.
-- **ವಿರಾಮಚಿಹ್ನೆಗಳು:** ಮಾದರಿ ಅಂದಾಜಿಸಿದ ಜಪಾನೀಸ್ ವಿರಾಮಚಿಹ್ನೆಗಳನ್ನು ಹೊರಹಾಕುತ್ತದೆ.
-- **ಟೈಮ್‌ಸ್ಟ್ಯಾಂಪ್ ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗಳು:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
+- **ಉಚಿತ:** Google Colab ನ ಉಚಿತ GPU ರನ್‌ಟೈಮ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.
+- **ಜಪಾನೀಸ್ ASR:** ಸುಧಾರಿತ ಶಬ್ದ ಪ್ರತಿರೋಧ ಮತ್ತು ವಿರಾಮಚಿಹ್ನೆಗಳೊಂದಿಗೆ [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು) ಬಳಸುತ್ತದೆ.
+- **ಔಟ್‌ಪುಟ್ ಶೈಲಿಗಳು:** `intended` (ಡೀಫಾಲ್ಟ್) ಮತ್ತು `verbatim` ನಡುವೆ ಬದಲಾಯಿಸಿ.
+- **ಫೋಕಸ್ ಮೋಡ್:** ಧ್ವನಿಗಳು ಒಟ್ಟಿಗೆ ಬಂದಾಗ ಒಬ್ಬ ವಕ್ತಾರರ ಮೇಲೆ ಗಮನ ಹರಿಸಲು 0.5–60 ಸೆಕೆಂಡ್ ಉಲ್ಲೇಖ ಕ್ಲಿಪ್ ನೀಡಿ.
+- **ಕಸ್ಟಮ್ ಶಬ್ದಕೋಶ:** ಹೆಸರುಗಳು ಮತ್ತು ತಾಂತ್ರಿಕ ಪದಗಳ ಗುರುತಿಸುವಿಕೆಯನ್ನು ಹೆಚ್ಚಿಸಿ.
+- **ಐಚ್ಛಿಕ ವೇಗದ ಎಂಜಿನ್:** `USE_FAST_ENGINE` ಡೀಫಾಲ್ಟ್ ಆಗಿ `False`; ದೀರ್ಘ ಅಥವಾ ಬ್ಯಾಚ್ ಕಾರ್ಯಗಳಿಗೆ ಸಕ್ರಿಯಗೊಳಿಸಿ (Colab T4 ನಲ್ಲಿ ಮೊದಲ ಕಂಪೈಲೇಶನ್ ~2 ನಿಮಿಷ).
+- **ಟೈಮ್‌ಸ್ಟ್ಯಾಂಪ್‌ಗಳು ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗಳು:** `subtitle` ಅಂದಾಜು ವಿಭಾಗ ಗಡಿಗಳೊಂದಿಗೆ SRT ರಚಿಸುತ್ತದೆ; `none` ಸಮಯವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.
 - **ದೀರ್ಘ ಫೈಲ್ ಪ್ರಕ್ರಿಯೆ:** ದೀರ್ಘ ಆಡಿಯೋ ಮತ್ತು ವೀಡಿಯೊ ಫೈಲ್‌ಗಳನ್ನೂ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಬಹುದು.
-- **Google Drive ಬೆಂಬಲ:** ಫೈಲ್‌ಗಳನ್ನು ನೇರವಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ Google Drive ನಿಂದ ಓದಿ; output ZIP ಅನ್ನು ಆಯ್ಕೆಯಾಗಿ Drive ಗೆ ಉಳಿಸಬಹುದು.
-- **ಬಹು output ಗಳು:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ಮತ್ತು ZIP.
+- **Google Drive ಬೆಂಬಲ:** ನೇರವಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ Google Drive ನಿಂದ ಓದಿ; ಔಟ್‌ಪುಟ್ ZIP ಅನ್ನು Drive ನಲ್ಲಿ ಉಳಿಸಬಹುದು.
+- **ಬಹು ಔಟ್‌ಪುಟ್‌ಗಳು:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ಮತ್ತು ZIP.
 
-## ಬಳಕೆ
+## ಬಳಸುವ ವಿಧಾನ
 
-1. **1. Settings** ನಲ್ಲಿ `INPUT_MODE` ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ಅಗತ್ಯವಿದ್ದರೆ ಇತರೆ settings ಸರಿಹೊಂದಿಸಿ.
-2. **Runtime → Run all** ಆಯ್ಕೆ ಮಾಡಿ.
-3. `INPUT_MODE = "upload"` ಇದ್ದರೆ **2. File selection / Google Drive mount** ನಲ್ಲಿ ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.
-4. ಪ್ರಕ್ರಿಯೆಯ ನಂತರ output ZIP ಸ್ವಯಂಚಾಲಿತವಾಗಿ download ಆಗುತ್ತದೆ.
+1. **1. Settings** ನಲ್ಲಿ `INPUT_MODE` ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಅಗತ್ಯವಿದ್ದರೆ ಇತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ.
+2. **Runtime → Run all** ಆಯ್ಕೆಮಾಡಿ.
+3. `INPUT_MODE = "upload"` ನೊಂದಿಗೆ **2. File selection / Google Drive mount** ನಲ್ಲಿ ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+4. ಪ್ರಕ್ರಿಯೆ ಮುಗಿದ ನಂತರ ಔಟ್‌ಪುಟ್ ZIP ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ.
 
-## Timestamp modes
+## ಔಟ್‌ಪುಟ್ ಶೈಲಿ, ಫೋಕಸ್ ಮೋಡ್ ಮತ್ತು ಕಸ್ಟಮ್ ಶಬ್ದಕೋಶ
 
-- `none`: ಸಮಯದ ಮಾಹಿತಿ ಇಲ್ಲ.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ಡೀಫಾಲ್ಟ್) ಸ್ವಚ್ಛವಾದ ಪಠ್ಯ ನೀಡುತ್ತದೆ; `verbatim` ಹೇಳಿದಂತೆಯೇ ಬರೆಯುತ್ತದೆ.
+- `USE_FAST_ENGINE`: `True` ಇದ್ದಾಗ `haas_asr.fast.accelerate(model)` ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ (ಡೀಫಾಲ್ಟ್ `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: ವಿಭಾಗ 2 ರಲ್ಲಿ 0.5–60 ಸೆಕೆಂಡ್ ಕ್ಲಿಪ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಖಾಲಿ ಬಿಡಿ, ಅಥವಾ MyDrive ಪಥ (ಅಥವಾ ಪೂರ್ಣ ಪಥ) ನೀಡಿ.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` ನಮೂದಿಸಿ (ಉಚ್ಚಾರಣೆ ಸಾಮಾನ್ಯವಾಗಿ ಕಾನಾದಲ್ಲಿ; `=reading` ಐಚ್ಛಿಕ).
 
-## Decoder
+## ಟೈಮ್‌ಸ್ಟ್ಯಾಂಪ್ ಮೋಡ್‌ಗಳು
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: ಸಮಯ ಮಾಹಿತಿ ಇಲ್ಲ.
+- `subtitle`: ವಿಭಾಗಗಳ ಅಂದಾಜು ಆರಂಭ/ಅಂತ್ಯ ಸಮಯಗಳೊಂದಿಗೆ SRT (ಪದ ಮಟ್ಟದ ಜೋಡಣೆ ಅಲ್ಲ).
+
+## ಡಿಕೋಡರ್
+
+Haas-ja-v1.5 ಕೇವಲ TDT ಬಳಸುತ್ತದೆ; CTC ಲಭ್ಯವಿಲ್ಲ.
 
 ## ದೀರ್ಘ ಫೈಲ್‌ಗಳು
 
-`CHUNK_SECONDS` ದೀರ್ಘ ಫೈಲ್‌ಗಳಿಗೆ ಬಳಸುವ internal chunk ಅವಧಿಯನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ. ದೊಡ್ಡ values boundaries ಕಡಿಮೆ ಮಾಡಿ ಹೆಚ್ಚು context ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ, ಆದರೆ ಪ್ರತಿಯೊಂದು inference ಭಾರವಾಗುತ್ತದೆ ಮತ್ತು ಹೆಚ್ಚು GPU memory ಬಳಸಬಹುದು. ಸಣ್ಣ values ಪ್ರತಿಯೊಂದು inference ಅನ್ನು ಹಗುರಗೊಳಿಸುತ್ತವೆ ಆದರೆ ಹೆಚ್ಚು boundaries ರಚಿಸುತ್ತವೆ, ಇದರಿಂದ ಆ ಬಿಂದುಗಳ ಸುತ್ತ recognition ಪ್ರಭಾವಿತರಾಗಬಹುದು. ಹೆಚ್ಚಿನ ಸಂದರ್ಭಗಳಲ್ಲಿ default value ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ.
+`CHUNK_SECONDS` ದೀರ್ಘ ಫೈಲ್‌ಗಳ ಆಂತರಿಕ ವಿಭಾಗದ ಅವಧಿಯನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ. ಹೆಚ್ಚಿನ ಸಂದರ್ಭಗಳಲ್ಲಿ ಡೀಫಾಲ್ಟ್ ಮೌಲ್ಯ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ.
 
 ## ಸ್ಥಳೀಕರಿಸಿದ UI
 
-ASR model ಸ್ವತಃ **ಜಪಾನೀಸ್‌ಗೆ ಮಾತ್ರ**. README ಮತ್ತು Colab UI localization **ISO 639 Set 1 ರ ಎಲ್ಲಾ 183 ಸಕ್ರಿಯ ಭಾಷೆಗಳನ್ನು** ಒಳಗೊಂಡಿದೆ (deprecated `sh` ಹೊರತುಪಡಿಸಿ).
+ASR ಮಾದರಿಯು **ಜಪಾನೀಸ್ ಭಾಷೆಗೆ ಮಾತ್ರ**. README ಮತ್ತು Colab UI ಸ್ಥಳೀಕರಣವು ಎಲ್ಲಾ **183 ಸಕ್ರಿಯ ISO 639 Set 1 ಭಾಷೆಗಳನ್ನು** (`sh` ಹೊರತುಪಡಿಸಿ) ಒಳಗೊಂಡಿದೆ.
 
-ಇಂಗ್ಲಿಷ್ (`en`) canonical translation source. ಜಪಾನೀಸ್ (`ja`) reviewed translation ಆಗಿದ್ದು default `README.md` presentation ಆಗಿ repository root ಗೆ copy ಆಗುತ್ತದೆ. root ನ ಜಪಾನೀಸ್ README **translation source ಆಗಿ ಬಳಸಲಾಗುವುದಿಲ್ಲ**. ಇತರೆ 181 locales ಇಂಗ್ಲಿಷ್‌ನಿಂದ machine-translated ಆಗುತ್ತವೆ.
+ಇಂಗ್ಲಿಷ್ (`en`) ಪ್ರಮುಖ ಅನುವಾದ ಮೂಲವಾಗಿದೆ. ಜಪಾನೀಸ್ (`ja`) ಪರಿಶೀಲಿಸಿದ ಅನುವಾದವಾಗಿದ್ದು ಮುಖ್ಯ `README.md` ಆಗಿ ನಕಲಿಸಲಾಗುತ್ತದೆ. ಉಳಿದ 181 ಭಾಷೆಗಳನ್ನು ಇಂಗ್ಲಿಷ್‌ನಿಂದ ಅನುವಾದಿಸಲಾಗಿದೆ.
 
 ## ಟಿಪ್ಪಣಿಗಳು
 
-- GPU ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ notebook transcription ಗಿಂತ ಮೊದಲು ನಿಲ್ಲುತ್ತದೆ.
-- Processing time input length, settings ಮತ್ತು Colab ನೀಡಿದ GPU ಮೇಲೆ ಅವಲಂಬಿತ. ಮೊದಲ run ನಲ್ಲಿ NeMo ಮತ್ತು ಸುಮಾರು 1.23 GB model ಕೂಡ download ಆಗುತ್ತದೆ.
-- ದೀರ್ಘ audio ಅನ್ನು internal chunks ನಲ್ಲಿ process ಮಾಡಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ chunk boundaries ಸುತ್ತ recognition ಪ್ರಭಾವಿತರಾಗಬಹುದು.
+- GPU ಇಲ್ಲದಿದ್ದರೆ ನೋಟ್‌ಬುಕ್ ನಿಲ್ಲುತ್ತದೆ.
+- ಮೊದಲ ರನ್ NeMo ಮತ್ತು ಮಾದರಿ (~1.29 GB) ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ.
+- ದೀರ್ಘ ಆಡಿಯೋ ಆಂತರಿಕ ವಿಭಾಗಗಳಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಯಾಗುತ್ತದೆ, ಇದು ಗಡಿಗಳಲ್ಲಿ ಗುರುತಿಸುವಿಕೆಗೆ ಪರಿಣಾಮ ಬೀರಬಹುದು.
 
-## Canonical source ಮತ್ತು generation
+## ಮೂಲ ಮತ್ತು ಉತ್ಪಾದನೆ
 
 ಅನುವಾದಿಸಬಹುದಾದ ಅಧಿಕೃತ ಮೂಲಗಳು:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot ಆಗಿದೆ. ಜಪಾನೀಸ್ `locales/ja.json` ನಲ್ಲಿ reviewed translation ಆಗಿ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಅದರ README snapshot ಅನ್ನು root `README.md` ಗೆ copy ಮಾಡಲಾಗುತ್ತದೆ.
+`locales/en.json` ಸಿಂಕ್ರೊನೈಸ್ ಮಾಡಿದ ಮೂಲ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್. ಜಪಾನೀಸ್ ಅನ್ನು `locales/ja.json` ನಲ್ಲಿ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ಸಾಮಾನ್ಯ CI ಯಿಂದ ಪ್ರತ್ಯೇಕವಾಗಿದೆ. ಸಾಮಾನ್ಯ users ಮತ್ತು CI ಗೆ translation credentials ಅಗತ್ಯವಿಲ್ಲ.
+ಅನುವಾದ ನಿರ್ವಹಣೆ ಸಾಮಾನ್ಯ CI ಯಿಂದ ಪ್ರತ್ಯೇಕವಾಗಿದೆ.
 
 ## ಪರವಾನಗಿ
 
-Notebook scaffolding ಮತ್ತು build/check scripts MIT ಪರವಾನಗಿಯಲ್ಲಿವೆ. Third Intelligence model ಅನ್ನು ಇಲ್ಲಿ ಮರುಹಂಚಿಕೆ ಮಾಡಲಾಗುವುದಿಲ್ಲ ಮತ್ತು ಇದು **Apache-2.0** ಅಡಿಯಲ್ಲಿ ಇದೆ. Third-party dependencies ತಮ್ಮದೇ ಪರವಾನಗಿಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ.
+ಈ ರೆಪೊಸಿಟರಿ MIT ಪರವಾನಗಿ ಅಡಿಯಲ್ಲಿದೆ. Third Intelligence ಮಾದರಿಯನ್ನು ಇಲ್ಲಿ ಮರುವಿತರಣೆ ಮಾಡಲಾಗುವುದಿಲ್ಲ ಮತ್ತು ಅದು **Apache-2.0** ಗೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ. ತೃತೀಯ-ಪಕ್ಷದ ಅವಲಂಬನೆಗಳು ತಮ್ಮದೇ ಪರವಾನಗಿಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ.

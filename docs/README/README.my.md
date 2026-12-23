@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** ဖြင့် ဂျပန် audio နှင့် video များကို စာသားပြောင်းရန် Google Colab notebook.
+Third Intelligence ၏ **Haas-ja-v1.5** ဖြင့် ဂျပန်ဘာသာ အသံနှင့် ဗီဒီယိုများကို စာသားပြောင်းရန် Google Colab မှတ်စုစာအုပ်။
 
-[![Colab တွင်ဖွင့်ရန်](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_my.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_my.ipynb)
 
 ## အင်္ဂါရပ်များ
 
-- **အခမဲ့:** Google Colab ၏ အခမဲ့ GPU runtime တွင် လည်ပတ်သည်.
-- **ဂျပန် ASR:** ဂျပန်စကားသံ အသိအမှတ်ပြုရန် parameter 0.6B ခန့်ရှိသော [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) model ကို အသုံးပြုသည်.
-- **မြန်ဆန်:** Transcription ကို မြန်မြန်ဆန်ဆန် process လုပ်နိုင်သည်.
-- **ပုဒ်ဖြတ်ပုဒ်ရပ်:** Model သည် ခန့်မှန်းထားသော ဂျပန် punctuation ကို output ထုတ်သည်.
-- **Timestamps နှင့် subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ဖိုင်ရှည် processing:** Audio နှင့် video ဖိုင်ရှည်များကိုလည်း process လုပ်နိုင်သည်.
-- **Google Drive ပံ့ပိုးမှု:** Files ကို တိုက်ရိုက် upload လုပ်နိုင်သလို Google Drive မှ ဖတ်နိုင်သည်; output ZIP ကို ရွေးချယ်၍ Drive တွင် save လုပ်နိုင်သည်.
-- **Output မျိုးစုံ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
+- **အခမဲ့:** Google Colab ၏ အခမဲ့ GPU runtime ပေါ်တွင် လုပ်ဆောင်နိုင်ပါသည်။
+- **ဂျပန် ASR:** ဆူညံသံခံနိုင်ရည်နှင့် ပုဒ်ဖြတ်ပုဒ်ရပ် ပိုမိုကောင်းမွန်သော [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B) ကို အသုံးပြုပါသည်။
+- **ထုတ်ပေးသည့်ပုံစံများ:** `intended` (မူလ) နှင့် `verbatim` အကြား ပြောင်းလဲနိုင်ပါသည်။
+- **Focus mode:** အသံများ ထပ်နေသည့်အခါ ပြောဆိုသူတစ်ဦးတည်းအပေါ် အာရုံစိုက်ရန် 0.5–60 စက္ကန့် နမူနာကလစ် ထည့်သွင်းနိုင်ပါသည်။
+- **စိတ်ကြိုက်ဝေါဟာရ:** နာမည်များနှင့် နည်းပညာဝေါဟာရများကို အသံထွက်ဖတ်ပုံနှင့်တကွ အားဖြည့်နိုင်ပါသည်။
+- **အမြန်အင်ဂျင် (ရွေးချယ်နိုင်):** `USE_FAST_ENGINE` သည် မူလတွင် `False` ဖြစ်ပြီး ဖိုင်ရှည် သို့မဟုတ် အများအပြားအတွက် ဖွင့်နိုင်ပါသည် (Colab T4 ပေါ်တွင် ပထမ compile ~2 မိနစ်)။
+- **အချိန်မှတ်တမ်းနှင့် စာတန်းထိုး:** `subtitle` သည် အပိုင်းနယ်နိမိတ် ခန့်မှန်းချိန်များဖြင့် SRT ထုတ်ပေးပြီး `none` သည် အချိန်ကို ပိတ်ထားပါသည်။
+- **ဖိုင်ရှည်လုပ်ဆောင်မှု:** ရှည်လျားသော အသံနှင့် ဗီဒီယိုဖိုင်များကိုလည်း လုပ်ဆောင်နိုင်ပါသည်။
+- **Google Drive ပံ့ပိုးမှု:** တိုက်ရိုက်တင်ခြင်း သို့မဟုတ် Google Drive မှ ဖတ်ခြင်း ပြုလုပ်နိုင်ပြီး ZIP ကို Drive တွင် သိမ်းဆည်းနိုင်ပါသည်။
+- **ထုတ်ပေးမှုမျိုးစုံ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest နှင့် ZIP။
 
-## အသုံးပြုနည်း
+## အသုံးပြုပုံ
 
-1. **1. Settings** တွင် `INPUT_MODE` ကို ရွေးပြီး လိုအပ်လျှင် အခြား settings ကို ချိန်ညှိပါ.
-2. **Runtime → Run all** ကို ရွေးပါ.
-3. `INPUT_MODE = "upload"` ဆိုလျှင် **2. File selection / Google Drive mount** တွင် files ကို ရွေးပါ.
-4. Processing ပြီးသောအခါ output ZIP ကို အလိုအလျောက် download လုပ်သည်.
+1. **1. Settings** တွင် `INPUT_MODE` ကို ရွေးချယ်ပြီး လိုအပ်ပါက အခြားဆက်တင်များကို ညှိပါ။
+2. **Runtime → Run all** ကို ရွေးချယ်ပါ။
+3. `INPUT_MODE = "upload"` ဖြင့် **2. File selection / Google Drive mount** တွင် ဖိုင်များကို ရွေးချယ်ပါ။
+4. လုပ်ဆောင်မှု ပြီးဆုံးသောအခါ ZIP ဖိုင် အလိုအလျောက် ဒေါင်းလုဒ်ဆွဲပါမည်။
 
-## Timestamp modes
+## ထုတ်ပေးသည့်ပုံစံ၊ Focus mode နှင့် စိတ်ကြိုက်ဝေါဟာရ
 
-- `none`: အချိန်အချက်အလက် မရှိ.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (မူလ) သည် သန့်ရှင်းဖတ်လွယ်သော စာသားထုတ်ပေးပြီး `verbatim` သည် ပြောသည့်အတိုင်း အတိအကျ ရေးသားပါသည်။
+- `USE_FAST_ENGINE`: `True` ဖြစ်လျှင် `haas_asr.fast.accelerate(model)` ကို ဖွင့်ပေးပါသည် (မူလ `False`)။
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: အပိုင်း 2 တွင် 0.5–60 စက္ကန့် ကလစ်တင်ရန် ဗလာထားပါ သို့မဟုတ် MyDrive လမ်းကြောင်း (သို့မဟုတ် အပြည့်အစုံလမ်းကြောင်း) ဖော်ပြပါ။
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` ဟု ထည့်ပါ (ဖတ်ပုံကို များသောအားဖြင့် kana ဖြင့် ရေးပြီး `=reading` ချန်ထားနိုင်သည်)။
+
+## အချိန်မှတ်တမ်းမုဒ်များ
+
+- `none`: အချိန်အချက်အလက် မပါဝင်ပါ။
+- `subtitle`: အသံအပိုင်းများ၏ ခန့်မှန်းအစ/အဆုံး အချိန်များပါသော SRT (စကားလုံးအလိုက် မဟုတ်ပါ)။
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 သည် TDT တစ်မျိုးတည်းကိုသာ အသုံးပြုပြီး CTC မရရှိနိုင်ပါ။
 
-## ဖိုင်ရှည်များ
+## ရှည်လျားသောဖိုင်များ
 
-`CHUNK_SECONDS` သည် ဖိုင်ရှည်များအတွက် internal chunk အရှည်ကို ထိန်းချုပ်သည်. Value ကြီးလျှင် boundaries လျော့ပြီး context ပိုထိန်းနိုင်သော်လည်း inference တစ်ကြိမ်ချင်း ပိုလေးပြီး GPU memory ပိုသုံးနိုင်သည်. Value သေးလျှင် inference ပေါ့သော်လည်း boundaries ပိုများ၍ အနီးဝန်းကျင် recognition ကို ထိခိုက်နိုင်သည်. အများအားဖြင့် default value ကို အကြံပြုသည်.
+`CHUNK_SECONDS` သည် ဖိုင်ရှည်များအတွက် အတွင်းအပိုင်းခွဲ ကြာချိန်ကို ထိန်းချုပ်ပါသည်။ အများစုတွင် မူလတန်ဖိုးကို အကြံပြုပါသည်။
 
-## ဒေသသုံးဘာသာပြန်ထားသော UI
+## ဘာသာစကားစုံ UI
 
-ASR model ကိုယ်တိုင်သည် **ဂျပန်ဘာသာသာ** ဖြစ်သည်. README နှင့် Colab UI localization သည် **183 active ISO 639 Set 1 languages** အားလုံးကို ဖုံးလွှမ်းသည် (deprecated `sh` မပါ).
+ASR မော်ဒယ်ကိုယ်တိုင်မှာ **ဂျပန်ဘာသာအတွက်သာ** ဖြစ်ပါသည်။ README နှင့် Colab UI ဘာသာပြန်ဆိုမှုသည် **ISO 639 Set 1 ၏ အသက်ဝင်ဘာသာစကား 183 မျိုးလုံး** (`sh` မပါဝင်) ကို လွှမ်းခြုံထားပါသည်။
 
-English (`en`) သည် canonical translation source ဖြစ်သည်. Japanese (`ja`) သည် reviewed translation ဖြစ်ပြီး repository root တွင် default `README.md` presentation အဖြစ် copy လုပ်သည်. Root Japanese README ကို **translation source အဖြစ် မသုံးပါ**. ကျန် 181 locales ကို English မှ machine translation လုပ်သည်.
+အင်္ဂလိပ် (`en`) သည် မူရင်းဘာသာပြန်အရင်းအမြစ်ဖြစ်သည်။ ဂျပန် (`ja`) သည် စစ်ဆေးပြီးဘာသာပြန်ဖြစ်ပြီး အဓိက `README.md` အဖြစ် ကူးယူထားသည်။ ကျန် 181 ဘာသာကို အင်္ဂလိပ်မှ ဘာသာပြန်ထားသည်။
 
 ## မှတ်ချက်များ
 
-- GPU မရှိပါက notebook သည် transcription မစခင် ရပ်သည်.
-- Processing time သည် input length, settings, Colab မှ ပေးသော GPU ပေါ်မူတည်သည်. ပထမ run တွင် NeMo နှင့် 1.23 GB ခန့် model ကိုလည်း download လုပ်သည်.
-- Audio ရှည်ကို internal chunks များဖြင့် process လုပ်သောကြောင့် chunk boundaries အနီး recognition ထိခိုက်နိုင်သည်.
+- GPU မရရှိနိုင်ပါက မှတ်စုစာအုပ် ရပ်တန့်သွားပါမည်။
+- ပထမဆုံးအကြိမ်တွင် NeMo နှင့် မော်ဒယ် (~1.29 GB) ကို ဒေါင်းလုဒ်ဆွဲပါသည်။
+- ရှည်လျားသောအသံကို အပိုင်းခွဲလုပ်ဆောင်သောကြောင့် နယ်နိမိတ်များတွင် မှတ်မိမှုကို သက်ရောက်နိုင်ပါသည်။
 
-## Canonical source နှင့် generation
+## မူရင်းအရင်းအမြစ်နှင့် ထုတ်လုပ်မှု
 
 ဘာသာပြန်နိုင်သော canonical sources:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` သည် synchronized canonical snapshot ဖြစ်သည်. Japanese ကို `locales/ja.json` တွင် reviewed translation အဖြစ် ထိန်းသိမ်းပြီး ၎င်း၏ README snapshot ကို root `README.md` သို့ copy လုပ်သည်.
+`locales/en.json` သည် ချိန်ကိုက်ထားသော မူရင်းမိတ္တူဖြစ်ပြီး ဂျပန်ဘာသာကို `locales/ja.json` တွင် ထိန်းသိမ်းထားသည်။
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance သည် ပုံမှန် CI နှင့် သီးခြားဖြစ်သည်. ပုံမှန် users နှင့် CI သည် translation credentials မလိုအပ်.
+ဘာသာပြန်ထိန်းသိမ်းမှုကို ပုံမှန် CI မှ ခွဲထုတ်ထားပါသည်။
 
-## License
+## လိုင်စင်
 
-Notebook scaffolding နှင့် build/check scripts သည် MIT licensed ဖြစ်သည်. Third Intelligence model ကို ဤနေရာတွင် redistribute မလုပ်ဘဲ **Apache-2.0** အောက်တွင် ရှိသည်. Third-party dependencies များသည် မိမိတို့ licenses ကို ထိန်းထားသည်.
+ဤရီပိုစီတိုရီသည် MIT လိုင်စင်အောက်တွင် ရှိပါသည်။ Third Intelligence မော်ဒယ်ကို ဤနေရာတွင် ပြန်လည်ဖြန့်ဝေခြင်းမပြုဘဲ **Apache-2.0** အောက်တွင် ရှိပါသည်။ အခြားပြင်ပမှီခိုမှုများသည် ၎င်းတို့၏ ကိုယ်ပိုင်လိုင်စင်များအတိုင်း ဖြစ်သည်။

@@ -1,51 +1,60 @@
 # Haas Japanese Colab
 
-Notebook de Google Colab ta transcribir audio y video en chaponés con Third Intelligence **Haas-ja-v1.0**.
+Cuaderno de Google Colab ta transcribir audio y video en chaponés con Third Intelligence **Haas-ja-v1.5**.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_an.ipynb)
 
 ## Caracteristicas
 
-- **Gratis:** Funciona en o runtime GPU gratis de Google Colab.
-- **ASR chaponés:** Fa servir [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), un modelo d'aproximadament 0.6B parametros ta reconoiximiento de fabla chaponés.
-- **Rapido:** A transcripción se puede procesar rapidament.
-- **Puntuación:** O modelo produce puntuación chaponés estimada.
-- **Marcas de tiempo y subtitols:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Procesamiento de fichers largos:** Tamién se pueden procesar fichers d'audio y video largos.
-- **Suporte de Google Drive:** Puya fichers directament u leye-los dende Google Drive; o ZIP de salida se puede alzar opcionalment en Drive.
+- **De baldre:** Funciona en a GPU de baldre de Google Colab.
+- **ASR en chaponés:** Emplega [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5), un modelo d'alto u baixo 0.63B parametros con millor resistencia a lo rudio y puntuación.
+- **Estilos de salida:** Cambia entre `intended` (por defecto) y `verbatim`.
+- **Modo enfoque:** Opcionalment proporciona un audio de referencia de 0.5–60 s d'un fablant ta enfocar-se en él cuan se superposan voces.
+- **Vocabulario personalizau:** Refuerza nombres y termins tecnicos con lecturas opcionals.
+- **Motor rapido opcional:** `USE_FAST_ENGINE` ye `False` por defecto; activa-lo ta procesos largos u lotes (uns 2 minutos de compilación inicial en Colab T4).
+- **Marcas de tiempo y subtitols:** `subtitle` chenera SRT con tiempos aproximaus de bloques; `none` desactiva lo tiempo.
+- **Fichers largos:** Tamién procesa fichers largos d'audio y video.
+- **Soporte de Google Drive:** Puya fichers dreitament u leye-los dende Google Drive; o ZIP de salida puede alzar-se en Drive.
 - **Multiples salidas:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest y ZIP.
 
 ## Uso
 
-1. Triga `INPUT_MODE` en **1. Settings** y achusta atras opcions si cal.
-2. Triga **Runtime → Run all**.
+1. Triga `INPUT_MODE` en **1. Settings** y achusta atros parametros si cal.
+2. Selecciona **Runtime → Run all**.
 3. Con `INPUT_MODE = "upload"`, triga os fichers en **2. File selection / Google Drive mount**.
-4. O ZIP de salida se descarga automaticament dimpués d'o procesamiento.
+4. O ZIP de salida se descarga automaticament en rematar.
 
-## Modos de marcas de tiempo
+## Estilo de salida, modo enfoque y vocabulario personalizau
+
+- `OUTPUT_STYLE`: `intended` (por defecto) chenera texto limpio sin moletiellas; `verbatim` transcribe tot tal como se diz.
+- `USE_FAST_ENGINE`: activa `haas_asr.fast.accelerate(model)` cuan ye `True` (`False` por defecto).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: cuan ye activau, deixa `FOCUS_SPEAKER_PATH` vuedo ta puyar 0.5–60 s en a sección 2 u indica una rota en MyDrive (u absoluta).
+- `CUSTOM_VOCABULARY`: escribe `Term=reading1,reading2; Term2=reading` (`=reading` opcional).
+
+## Modos de marca de tiempo
 
 - `none`: sin información de tiempo.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `subtitle`: SRT con tiempos aproximaus d'inicio/fin de bloque.
 
-## Decoder
+## Decodificador
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 nomás emplega TDT; CTC no ye disponible.
 
 ## Fichers largos
 
-`CHUNK_SECONDS` controla a duración interna d'os trozos usada ta fichers largos. Valors mas grans reducen os limits y mantienen mas contexto, pero fan cada inferencia mas pesada y pueden aumentar l'uso de memoria GPU. Valors mas chicots fan cada inferencia mas lichera pero crean mas limits, cosa que puede afectar o reconoiximiento arredol d'ixes puntos. En a mayoría d'os casos se recomienda o valor por defecto.
+`CHUNK_SECONDS` controla a duración d'os bloques internos ta fichers largos. Se recomienda lo valor por defecto en a mayoría d'os casos.
 
-## Interficie localizada
+## Interfaz localizada
 
-O modelo ASR mesmo ye **nomás ta chaponés**. A localización d'o README y d'a interficie Colab cubre todas as **183 luengas activas d'ISO 639 Set 1** (se excluye `sh`, obsoleta).
+O modelo ASR ye **nomás en chaponés**. A localización d'o README y a interfaz de Colab cubre os **183 idiomas activos d'ISO 639 Set 1** (`sh` excluiu).
 
-L'anglés (`en`) ye a fuent canonica de traducción. O chaponés (`ja`) ye una traducción revisada y se copia en a raíz d'o repositorio como presentación `README.md` por defecto. O README chaponés d'a raíz **no** s'emplega como fuent de traducción. As atras 181 locales son traducidas automaticament dende l'anglés.
+L'anglés (`en`) ye a fuent canonica de traducción. O chaponés (`ja`) ye una traducción revisada y se copia como `README.md` principal. Os atros 181 idiomas se traducen dende l'anglés.
 
 ## Notas
 
-- O notebook s'atura antes d'a transcripción si no bi ha una GPU disponible.
-- O tiempo de procesamiento depende d'a duración d'a dentrada, as opcions y a GPU asignada por Colab. A primera execución tamién descarga NeMo y o modelo d'aproximadament 1.23 GB.
-- L'audio largo se procesa en trozos internos, asinas que o reconoiximiento puede quedar afectau cerca d'os limits d'os trozos.
+- O cuaderno s'atura si no bi ha GPU.
+- A primera execución descarga NeMo y o modelo d'alto u baixo 1.29 GB.
+- L'audio largo se procesa en bloques internos.
 
 ## Fuent canonica y cheneración
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ye a instantania canonica sincronizada. O chaponés se mantién como traducción revisada en `locales/ja.json`, y a suya instantania README se copia en a raíz como `README.md`.
+`locales/en.json` ye a instantania canonica sincronizada. O chaponés se mantiene en `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-O mantenimiento d'as traduccions ye separau d'o CI ordinario. Os usuarios ordinaris y o CI no amenesten credencials de traducción.
+O mantenimiento de traduccions ye separau d'o CI ordinario.
 
 ## Licencia
 
-A estructura d'o notebook y os scripts build/check son baixo licencia MIT. O modelo Third Intelligence no se redistribuye aquí y ye gobernau por **Apache-2.0**. As dependencias de tercers mantienen as suyas propias licencias.
+Iste repositorio ye baixo licencia MIT. O modelo de Third Intelligence no se redistribuye aquí y se riche por **Apache-2.0**. As dependencias de tercers conservan as suyas propias licencias.

@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** ئارقىلىق ياپونچە ئاۋاز ۋە ۋىدىيونى تېكىستكە ئايلاندۇرۇش ئۈچۈن Google Colab notebook.
+Third Intelligence نىڭ **Haas-ja-v1.5** مودېلى بىلەن ياپونچە ئاۋاز ۋە سىنلارنى تېكىستكە ئايلاندۇرۇش ئۈچۈن Google Colab خاتىرە دەپتىرى.
 
-[![Colab دا ئېچىڭ](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ug.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ug.ipynb)
 
-## ئىقتىدارلار
+## ئىقتىدارلىرى
 
-- **ھەقسىز:** Google Colab نىڭ ھەقسىز GPU runtime ىدا ئىشلەيدۇ.
-- **ياپونچە ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) نى ئىشلىتىدۇ؛ بۇ ياپونچە سۆزلەشنى تونۇش ئۈچۈن تەخمىنەن 0.6B-parameter model.
-- **تېز:** Transcription نى تېز بىر تەرەپ قىلغىلى بولىدۇ.
-- **تىنىش بەلگىلىرى:** Model مۆلچەرلەنگەن ياپونچە punctuation نى چىقىرىدۇ.
-- **Timestamp ۋە subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ئۇزۇن file بىر تەرەپ قىلىش:** ئۇزۇن audio ۋە video file لارنىمۇ بىر تەرەپ قىلغىلى بولىدۇ.
-- **Google Drive قوللاش:** File نى بىۋاسىتە upload قىلىڭ ياكى Google Drive دىن ئوقۇڭ؛ output ZIP نى خالىسا Drive غا save قىلغىلى بولىدۇ.
-- **كۆپ خىل output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ۋە ZIP.
+- **ھەقسىز:** Google Colab نىڭ ھەقسىز GPU ئىجرا مۇھىتىدا ئىشلەيدۇ.
+- **ياپونچە ASR:** شاۋقۇنغا چىدامچانلىقى ۋە تىنىش بەلگىلىرى ياخشىلانغان [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B پارامېتىر) نى ئىشلىتىدۇ.
+- **چىقىرىش ئۇسلۇبلىرى:** `intended` (كۆڭۈلدىكى) ۋە `verbatim` ئارىسىدا ئالماشتۇرۇڭ.
+- **فوكۇس ھالىتى:** ئاۋازلار ئارىلىشىپ كەتكەندە بىر سۆزلىگۈچىگە مەركەزلىشىش ئۈچۈن 0.5–60 سېكۇنتلۇق ئۈلگە كلىپ بېرىڭ.
+- **ئىختىيارىي لۇغەت:** ئىسىم ۋە تېخنىكىلىق ئاتالغۇلارنى ئوقۇلۇشى بىلەن كۈچەيتىڭ.
+- **ئىختىيارىي تېز ماتور:** `USE_FAST_ENGINE` كۆڭۈلدىكى ھالەتتە `False`؛ ئۇزۇن ياكى توپ ۋەزىپىلەر ئۈچۈن ئېچىڭ (Colab T4 دا تۇنجى تەرجىمە ~2 مىنۇت).
+- **ۋاقىت بەلگىسى ۋە تارماق تېكىست:** `subtitle` بۆلەكلەرنىڭ تەخمىنىي چېگرىسى بىلەن SRT ھاسىل قىلىدۇ؛ `none` ۋاقىتنى تاقايدۇ.
+- **ئۇزۇن ھۆججەت بىر تەرەپ قىلىش:** ئۇزۇن ئاۋاز ۋە سىن ھۆججەتلىرىنىمۇ قوللايدۇ.
+- **Google Drive قوللىشى:** بىۋاسىتە يۈكلەڭ ياكى Google Drive تىن ئوقۇڭ؛ چىقىرىلغان ZIP نى Drive دا ساقلىغىلى بولىدۇ.
+- **كۆپ خىل چىقىرىشلار:** TXT، Markdown، JSON، CSV، XLSX، SRT، manifest ۋە ZIP.
 
-## ئىشلىتىش
+## ئىشلىتىش ئۇسۇلى
 
-1. **1. Settings** ئىچىدە `INPUT_MODE` نى تاللاپ، زۆرۈر بولسا باشقا setting لارنى تەڭشەڭ.
+1. **1. Settings** بۆلۈمىدە `INPUT_MODE` نى تاللاڭ ۋە زۆرۈر بولسا باشقا تەڭشەكلەرنى تەڭشەڭ.
 2. **Runtime → Run all** نى تاللاڭ.
-3. `INPUT_MODE = "upload"` بولسا **2. File selection / Google Drive mount** ئىچىدە file تاللاڭ.
-4. Processing تاماملانغاندىن كېيىن output ZIP ئاپتوماتىك download بولىدۇ.
+3. `INPUT_MODE = "upload"` بىلەن **2. File selection / Google Drive mount** بۆلۈمىدە ھۆججەتلەرنى تاللاڭ.
+4. بىر تەرەپ قىلىش تاماملانغاندىن كېيىن ZIP ئاپتوماتىك چۈشۈرۈلىدۇ.
 
-## Timestamp mode لىرى
+## چىقىرىش ئۇسلۇبى، فوكۇس ھالىتى ۋە ئىختىيارىي لۇغەت
 
-- `none`: timing information يوق.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (كۆڭۈلدىكى) پاكىز تېكىست بېرىدۇ؛ `verbatim` سۆزمۇ-سۆز يازىدۇ.
+- `USE_FAST_ENGINE`: `True` بولغاندا `haas_asr.fast.accelerate(model)` نى قوزغىتىدۇ (`False` كۆڭۈلدىكى).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: 2-بۆلۈمدە 0.5–60 سېكۇنتلۇق كلىپ يۈكلەش ئۈچۈن بوش قالدۇرۇڭ ياكى MyDrive يولىنى (ياكى تولۇق يولنى) كۆرسىتىڭ.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` كىرگۈزۈڭ (ئوقۇلۇشى ئادەتتە كانادا؛ `=reading` ئىختىيارىي).
 
-## Decoder
+## ۋاقىت بەلگىسى ھالەتلىرى
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: ۋاقىت ئۇچۇرى يوق.
+- `subtitle`: ئاۋاز بۆلەكلىرىنىڭ تەخمىنىي باشلىنىش/ئاخىرلىشىش ۋاقتى بىلەن SRT (سۆز دەرىجىسىدە ئەمەس).
 
-## ئۇزۇن file لار
+## يېشىگۈچ (Decoder)
 
-`CHUNK_SECONDS` ئۇزۇن file ئۈچۈن ئىشلىتىلىدىغان internal chunk نىڭ داۋاملىشىش ۋاقتىنى كونترول قىلىدۇ. چوڭ value boundary نى ئازايتىپ تېخىمۇ كۆپ context نى ساقلايدۇ، بىراق ھەر بىر inference ئېغىرلىشىپ GPU memory ئىشلىتىشنى ئاشۇرۇشى مۇمكىن. كىچىك value ھەر بىر inference نى يېنىكلىتىدۇ، بىراق تېخىمۇ كۆپ boundary ھاسىل قىلىپ شۇ جايلار ئەتراپىدىكى recognition غا تەسىر قىلىشى مۇمكىن. كۆپىنچە ئەھۋالدا default تەۋسىيە قىلىنىدۇ.
+Haas-ja-v1.5 پەقەت TDT نىلا ئىشلىتىدۇ؛ CTC يوق.
+
+## ئۇزۇن ھۆججەتلەر
+
+`CHUNK_SECONDS` ئۇزۇن ھۆججەتلەر ئۈچۈن ئىچكى بۆلەك داۋاملىشىش ۋاقتىنى كونترول قىلىدۇ. كۆپ ئەھۋالدا كۆڭۈلدىكى قىممەت تەۋسىيە قىلىنىدۇ.
 
 ## يەرلىكلەشتۈرۈلگەن UI
 
-ASR model ئۆزى **Japanese-only**. README ۋە Colab UI localization بارلىق **183 active ISO 639 Set 1 languages** نى قاپلايدۇ (deprecated `sh` چىقىرىۋېتىلگەن).
+ASR مودېلىنىڭ ئۆزى **پەقەت ياپون تىلى ئۈچۈن**. README ۋە Colab UI تەرجىمىسى **ISO 639 Set 1 نىڭ بارلىق 183 ئاكتىپ تىلىنى** (`sh` دىن باشقا) ئۆز ئىچىگە ئالىدۇ.
 
-English (`en`) canonical translation source. Japanese (`ja`) reviewed translation بولۇپ، default `README.md` presentation سۈپىتىدە repository root قا copy قىلىنىدۇ. Root Japanese README translation source سۈپىتىدە **ئىشلىتىلمەيدۇ**. قالغان 181 locale English تىن machine-translated قىلىنغان.
+ئىنگلىزچە (`en`) ئاساسىي تەرجىمە مەنبەسى. ياپونچە (`ja`) تەكشۈرۈلگەن تەرجىمە بولۇپ، ئاساسىي `README.md` قىلىپ كۆچۈرۈلىدۇ. قالغان 181 تىل ئىنگلىزچىدىن تەرجىمە قىلىنغان.
 
-## ئىزاھات
+## ئەسكەرتىشلەر
 
-- GPU بولمىسا notebook transcription دىن بۇرۇن توختايدۇ.
-- Processing time input ئۇزۇنلۇقى، setting ۋە Colab تەقسىملىگەن GPU غا باغلىق. بىرىنچى run دا NeMo ۋە تەخمىنەن 1.23 GB model مۇ download بولىدۇ.
-- ئۇزۇن audio internal chunk لاردا بىر تەرەپ قىلىنىدۇ، شۇڭا chunk boundary ئەتراپىدا recognition تەسىرگە ئۇچرىشى مۇمكىن.
+- GPU بولمىسا خاتىرە دەپتەر توختايدۇ.
+- تۇنجى ئىجرا NeMo ۋە مودېل (~1.29 GB) نى چۈشۈرىدۇ.
+- ئۇزۇن ئاۋاز ئىچكى بۆلەكلەردە بىر تەرەپ قىلىنىدۇ، بۇ چېگرىلاردا تونۇشقا تەسىر كۆرسىتىشى مۇمكىن.
 
-## Canonical source ۋە generation
+## ئاساسىي مەنبە ۋە ھاسىل قىلىش
 
-Canonical translatable source:
+تەرجىمە قىلىنىدىغان ئاساسىي مەنبەلەر:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot. Japanese `locales/ja.json` ئىچىدە reviewed translation سۈپىتىدە ساقلىنىدۇ، ئۇنىڭ README snapshot ى root `README.md` غا copy قىلىنىدۇ.
+`locales/en.json` ماسقەدەملەنگەن ئاساسىي نۇسخا. ياپونچە `locales/ja.json` دا ساقلىنىدۇ.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ئادەتتىكى CI دىن ئايرىم. ئادەتتىكى user ۋە CI غا translation credential لازىم ئەمەس.
+تەرجىمىلەرنى ئاسراش ئادەتتىكى CI دىن ئايرىلغان.
 
-## License
+## ئىجازەتنامە
 
-Notebook scaffolding ۋە build/check script MIT licensed. Third Intelligence model بۇ يەردە قايتا تارقىتىلمايدۇ ۋە **Apache-2.0** بويىچە باشقۇرۇلىدۇ. Third-party dependency ئۆز license لىرىنى ساقلايدۇ.
+بۇ ئامبار MIT ئىجازەتنامىسى ئاستىدا. Third Intelligence مودېلى بۇ يەردە قايتا تارقىتىلمايدۇ ۋە **Apache-2.0** غا بويسۇنىدۇ. ئۈچىنچى تەرەپ بېقىندىلىرى ئۆز ئىجازەتنامىلىرىنى ساقلايدۇ.

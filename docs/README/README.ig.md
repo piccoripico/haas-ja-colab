@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Akwụkwọ Google Colab maka ịtụgharị ọdịyo na vidiyo Japanese gaa ederede site na Third Intelligence **Haas-ja-v1.0**.
+Akwụkwọ ndetu Google Colab maka idegharị ọdịyo na vidiyo Japan na **Haas-ja-v1.5** nke Third Intelligence.
 
-[![Mepee na Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ig.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ig.ipynb)
 
 ## Njirimara
 
-- **N’efu:** Ọ na-agba na runtime GPU n’efu nke Google Colab.
-- **ASR Japanese:** Ọ na-eji [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model nwere ihe dị ka 0.6B parameters maka ịmata okwu Japanese.
-- **Ngwa ngwa:** Enwere ike ịhazi transcription ngwa ngwa.
-- **Akara edemede:** Model na-ewepụta akara edemede Japanese a tụrụ anya ya.
-- **Timestamps na subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Nhazi faịlụ ogologo:** A pụkwara ịhazi faịlụ ọdịyo na vidiyo ogologo.
-- **Nkwado Google Drive:** Bulite faịlụ ozugbo ma ọ bụ gụọ ha site na Google Drive; enwere ike ịchekwa output ZIP na Drive ma ọ bụrụ na achọrọ.
-- **Outputs ọtụtụ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest na ZIP.
+- **N'efu:** Ọ na-arụ ọrụ na GPU runtime efu nke Google Colab.
+- **ASR Japan:** Na-eji [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) nwere ikike iguzogide mkpọtụ na akara edemede ka mma.
+- **Ụdị mmepụta:** Gbanwee n'etiti `intended` (ndabara) na `verbatim`.
+- **Ọnọdụ ilekwasị anya:** Nye obere ọdịyo ntụaka (0.5–60 s) nke otu onye iji lekwasị anya n'okwu ya mgbe olu jikọtara.
+- **Okwu omenala:** Mee ka nchọpụta aha na okwu nka sikwuo ike.
+- **Igwe ngwa ngwa nhọrọ:** `USE_FAST_ENGINE` bụ `False` na ndabara; gbanye maka ọrụ ogologo ma ọ bụ ọtụtụ faịlụ (~nkeji 2 maka nchịkọta mbụ na Colab T4).
+- **Akara oge na ndepụta okwu:** `subtitle` na-emepụta SRT nwere ókè oge nke akụkụ; `none` na-agbanyụ oge.
+- **Nhazi faịlụ ogologo:** Na-akwado faịlụ ọdịyo na vidiyo ogologo.
+- **Nkwado Google Drive:** Bulite ozugbo ma ọ bụ gụọ site na Google Drive; enwere ike ịchekwa ZIP na Drive.
+- **Mmepụta dị iche iche:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest na ZIP.
 
-## Ojiji
+## Otu esi eji ya
 
-1. Họrọ `INPUT_MODE` na **1. Settings** ma gbanwee settings ndị ọzọ ma ọ bụrụ na ọ dị mkpa.
+1. Họrọ `INPUT_MODE` na **1. Settings** ma hazie ntọala ndị ọzọ ma ọ dị mkpa.
 2. Họrọ **Runtime → Run all**.
-3. Mgbe `INPUT_MODE = "upload"`, họrọ faịlụ na **2. File selection / mount Google Drive**.
-4. A na-ebudata output ZIP n’onwe ya mgbe nhazi gasịrị.
+3. Na `INPUT_MODE = "upload"`, họrọ faịlụ na **2. File selection / Google Drive mount**.
+4. A na-ebudata ZIP na akpaghị aka mgbe nhazi gwụchara.
 
-## Ụdị timestamp
+## Ụdị mmepụta, ọnọdụ ilekwasị anya na okwu omenala
+
+- `OUTPUT_STYLE`: `intended` (ndabara) na-ewepụta ederede dị ọcha; `verbatim` na-ede ihe niile dịka e si kwuo.
+- `USE_FAST_ENGINE`: na-agbanye `haas_asr.fast.accelerate(model)` mgbe ọ bụ `True` (`False` na ndabara).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: hapụ ka ọ tọgbọ chakoo iji bulite 0.5–60 s na ngalaba 2, ma ọ bụ nye ụzọ n'okpuru MyDrive (ma ọ bụ ụzọ zuru ezu).
+- `CUSTOM_VOCABULARY`: tinye `Term=reading1,reading2; Term2=reading` (ọgụgụ na-abụkarị na kana; `=reading` bụ nhọrọ).
+
+## Ụdị akara oge
 
 - `none`: enweghị ozi oge.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `subtitle`: SRT nwere oge mmalite/ọgwụgwụ akụkụ (ọ bụghị nke okwu n'otu n'otu).
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 na-eji TDT naanị; CTC adịghị.
 
 ## Faịlụ ogologo
 
-`CHUNK_SECONDS` na-achịkwa ogologo internal chunk eji maka faịlụ ogologo. Values ka ukwuu na-ebelata boundaries ma na-edobe context karịa, mana inference ọ bụla na-adị arọ karị ma nwee ike iji memory GPU karịa. Values pere mpe na-eme inference ọ bụla mfe karị mana na-emepụta boundaries karịa, nke nwere ike imetụta recognition n’akụkụ ebe ndị ahụ. A na-atụ aro default value n’ọtụtụ ọnọdụ.
+`CHUNK_SECONDS` na-achịkwa ogologo akụkụ n'ime maka faịlụ ogologo. A na-akwado ọnụọgụ ndabara n'ọtụtụ oge.
 
-## UI e mere ka ọ dabara asụsụ
+## UI asụsụ dị iche iche
 
-Model ASR n’onwe ya bụ **naanị Japanese**. Localization nke README na Colab UI na-ekpuchi **asụsụ 183 niile dị ndụ nke ISO 639 Set 1** (`sh` ochie ewepụla).
+Ụdị ASR n'onwe ya bụ **maka asụsụ Japan naanị**. Ntụgharị asụsụ README na Colab UI kpuchiri **asụsụ 183 na-arụ ọrụ nke ISO 639 Set 1** (`sh` ewepụrụ).
 
-Bekee (`en`) bụ canonical translation source. Japanese (`ja`) bụ translation a nyochachara ma a na-edetuo ya na repository root dị ka default presentation `README.md`. Japanese README dị na root **anaghị eji ya dị ka translation source**. Locale 181 ndị ọzọ bụ machine translation sitere na Bekee.
+Bekee (`en`) bụ isi mmalite ntụgharị asụsụ. Japan (`ja`) bụ ntụgharị enyochara ma detuo ya dịka `README.md`. Asụsụ 181 ndị ọzọ ka atụgharịrị site na Bekee.
 
-## Nkọwa
+## Ndetu
 
-- Notebook na-akwụsị tupu transcription ma ọ bụrụ na GPU adịghị.
-- Oge nhazi dabere na ogologo input, settings na GPU Colab kenyere. First run na-ebudata NeMo na model ihe dị ka 1.23 GB kwa.
-- A na-ahazi audio ogologo n’ime internal chunks, ya mere recognition nwere ike imetụta n’akụkụ chunk boundaries.
+- Akwụkwọ ndetu na-akwụsị ma ọ bụrụ na enweghị GPU.
+- Ọsọ mbụ na-ebudata NeMo na ụdị ahụ (~1.29 GB).
+- A na-ahazi ọdịyo ogologo n'akụkụ n'ime, nke nwere ike imetụta nchọpụta na ókè.
 
-## Canonical source na generation
+## Isi mmalite na mmepụta
 
 Canonical sources enwere ike ịtụgharị:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` bụ synchronized canonical snapshot. A na-elekọta Japanese dị ka reviewed translation na `locales/ja.json`, a na-edetuo snapshot README ya na root `README.md`.
+`locales/en.json` bụ nnomi isi mmalite. A na-echekwa Japan na `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Nlekọta translation dị iche na CI nkịtị. Ndị ọrụ nkịtị na CI achọghị translation credentials.
+Nlekọta ntụgharị asụsụ dị iche na CI nkịtị.
 
-## License
+## Ikikere
 
-Notebook scaffolding na build/check scripts dị n’okpuru license MIT. Model Third Intelligence anaghị ekesa ọzọ ebe a ma nọ n’okpuru **Apache-2.0**. Third-party dependencies na-edobe licenses nke ha.
+Ebe nchekwa a dị n'okpuru ikike MIT. A naghị ekesaghachi model Third Intelligence ebe a ma ọ dị n'okpuru **Apache-2.0**. Ngwa ndị ọzọ na-ejide ikike nke ha.

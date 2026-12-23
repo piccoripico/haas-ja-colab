@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook japanimiut oqaasiinik nipinik videonillu Third Intelligence **Haas-ja-v1.0** atorlugu allaganngortitsinissamut.
+Google Colab allattaavik Japanimiutut nipit videollu allanngortinnissaannut Third Intelligence **Haas-ja-v1.5** atorlugu.
 
-[![Colab-imi ammaruk](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kl.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kl.ipynb)
 
-## Suliarineqarsinnaasut
+## Piginnaasat
 
-- **Akeqanngilaq:** Google Colab-ip akeqanngitsumik GPU runtime-ani ingerlasarpoq.
-- **Japanimiut oqaasiinut ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model miss. 0.6B parameterilik japanimiut oqaasiinik ilisarsinermut, atorneqartarpoq.
-- **Sukkasuumik:** Transcription sukkasuumik suliarineqarsinnaavoq.
-- **Allannermi ilisarnaatit:** Model japanimiut oqaasiini allannermi ilisarnaatit naatsorsuutigineqartut anillatsittarpai.
-- **Timestamps aamma subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **File-t takisuut:** Audio aamma video file-t takisuut aamma suliarineqarsinnaapput.
-- **Google Drive:** File-t toqqaannartumik upload-ikkit imaluunniit Google Drive-imit atuakkit; output ZIP kissaatigigaanni Drive-mut toqqorneqarsinnaavoq.
-- **Output-it assigiinngitsut:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest aamma ZIP.
+- **Akeqanngitsoq:** Google Colab-ip GPU runtime-ani akeqanngitsumi ingerlasarpoq.
+- **Japanimiutut ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) atorpaa.
+- **Allannerup ilusii:** `intended` (nalinginnaasoq) aamma `verbatim` akornanni toqqaagit.
+- **Focus mode:** Oqaluttup ataatsip nipaanik 0.5–60 s ilanngussigit nipit katikkaangata taanna kisimi allanneqaqqullugu.
+- **Oqaatsit immikkut ittut:** Aqqi aamma teknikkikkut oqaatsit nukittorsakkit.
+- **Motori sukkasooq (toqqagassaq):** `USE_FAST_ENGINE` nalinginnaasumik `False`-uuvoq; Colab T4-mi siullermeerluni compilation ~2 minutsit.
+- **Piffissap nalunaaqqutai aamma allagartalersuineq:** `subtitle`-ip SRT sanasarpaa; `none`-ip piffissaq qamittarpaa.
+- **Fiilit takisuut:** Nipit videollu takisuut suliarisinnaavai.
+- **Google Drive tapersersuineq:** Toqqaannartumik ikkugukkit imaluunniit Google Drive-mit atuaruk; ZIP Drive-mi toqqorneqarsinnaavoq.
+- **Allatassat arlallit:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest aamma ZIP.
 
-## Atornissaa
+## Atornera
 
-1. **1. Settings**-imi `INPUT_MODE` toqqaruk, pisariaqarpallu settings allat allanngortikkit.
+1. **1. Settings**-imi `INPUT_MODE` toqqaruk.
 2. **Runtime → Run all** toqqaruk.
-3. `INPUT_MODE = "upload"`-imi, **2. File selection / Google Drive mount**-imi file-t toqqakkit.
-4. Suliarineqareerpat output ZIP nammineq download-issaaq.
+3. `INPUT_MODE = "upload"` atorlugu **2. File selection / Google Drive mount**-imi fiilit toqqakkit.
+4. Suliarineq naammassippat ZIP nammineq aaneqassaaq.
 
-## Timestamp mode-t
+## Allannerup ilusia, focus mode aamma oqaatsit immikkut ittut
 
-- `none`: piffissamut paasissutissaqanngilaq.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (nalinginnaasoq) allataq kusanartoq; `verbatim` oqaatigineqartutut.
+- `USE_FAST_ENGINE`: `True`-ugaangat `haas_asr.fast.accelerate(model)` ikippaa (`False` nalinginnaasoq).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: imaqartinnagu qimuguk immikkoortoq 2-mi 0.5–60 s ikkussiniaruit, imaluunniit MyDrive-mi aqqut allaguk.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` allaguk (`=reading` nammineq).
 
-## Decoder
+## Piffissap nalunaaqqutaasa ilusii
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: piffissaq pillugu paasissutissaqanngilaq.
+- `subtitle`: SRT immikkoortut piffissaannik (oqaaseq ataasiakkaarlugu pinnagu).
 
-## File-t takisuut
+## Dekoderi
 
-`CHUNK_SECONDS` file-ni takisuuni internal chunk-ip sivisussusaa aqutsarpaa. Value-t anginerit boundaries ikilisittarpaat context-ilu annertunerusoq pigiinnarlugu, kisianni inference ataasiakkaat oqimaannerulersarput GPU memory-lu annertunerusoq atorneqarsinnaalluni. Value-t minnerit inference ataasiakkaat oqinnerulersittarpaat, kisianni boundaries amerlanerulersittarlugit, tamannalu taakkua eqqaanni recognition-imut sunniuteqarsinnaavoq. Pisuni amerlanerni default innersuussutigineqarpoq.
+Haas-ja-v1.5-ip TDT kisimi atorpaa; CTC atuutinngilaq.
 
-## UI nutserneqarsimasoq
+## Fiilit takisuut
 
-ASR model nammineq **japanimiut oqaasiinut kisimi** naatsorsuussaavoq. README aamma Colab UI localization **ISO 639 Set 1-imi oqaatsit active 183-it tamarmik** ilanngullugit suliarineqarput (`sh` pisoqaq ilanngunneqanngilaq).
+`CHUNK_SECONDS`-ip immikkoortut sivisussusaat aquppai. Nalinginnaasoq amerlanertigut innersuussutaavoq.
 
-Tuluttut (`en`) canonical translation source-iuvoq. Japanimiutut (`ja`) reviewed translation-iuvoq repository-p root-ianut default `README.md`-itut kopiigaq. Root-imi Japanese README **translation source-itut atorneqanngilaq**. Locale-t allat 181-it tuluttut machine-translate-erneqartarput.
+## Oqaatsit arlallit UI
+
+ASR modeli nammineq **Japanimiutut kisimi** atuuppoq. README aamma Colab UI **ISO 639 Set 1 oqaatsit 183-it** tamaasa matussuserpai (`sh` pinnagu).
+
+Tuluttut (`en`) nutserinermut aallaaviuvoq. Japanimiutut (`ja`) misissorneqarsimasoq nutserineruvoq `README.md`-mullu assilinneqarluni. Oqaatsit 181-it allat Tuluttumiit nutserneqarput.
 
 ## Maluginiagassat
 
-- GPU atorneqarsinnaanngippat notebook transcription sioqqullugu unittarpoq.
-- Processing time input-ip sivisussusaa, settings aamma Colab-ip GPU tunniussaa apeqqutaallutik allanngortarpoq. Run siulleq NeMo aamma model miss. 1.23 GB download-erneqarput.
-- Audio takisooq internal chunks atorlugit suliarineqartarpoq, taamaattumillu recognition chunk boundaries eqqaanni sunnerneqarsinnaavoq.
+- GPU peqanngippat allattaavik unissaaq.
+- Siullermeerluni ingerlanermi NeMo aamma modeli (~1.29 GB) aaneqartarput.
+- Nipit takisuut immikkoortukkaarlugit suliarineqartarput.
 
-## Canonical source aamma generation
+## Aallaavik aamma sanaartorneq
 
 Nutserneqarsinnaasut aallaaviit pingaarnerit:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot-iuvoq. Japanimiutut reviewed translation-itut `locales/ja.json`-imi нигоҳineqarpoq, README snapshot-ialu root `README.md`-imut kopiigaavoq.
+`locales/en.json` aallaaviuvoq; `locales/ja.json` Japanimiutut nutserineruvoq misissorneqarsimasoq.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ordinary CI-mit immikkoortuuvoq. Ordinary users aamma CI translation credentials pisariaqartinngilaat.
+Nutserinerit aserfallatsaalineqarnerat CI-mit immikkoortitaavoq.
 
-## License
+## Akuersissut
 
-Notebook scaffolding aamma build/check scripts MIT licenseqarput. Third Intelligence model uani redistributerneqanngilaq, **Apache-2.0**-imillu aqunneqarpoq. Third-party dependencies namminneq license-tik pigiinnartarpaat.
+Toqqorsivik una MIT-imik akuersissuteqarpoq. Third Intelligence-ip modellia uani siammarterneqanngilaq **Apache-2.0**-llu ataaniilluni. Atortut allat namminneq akuersissuteqarput.

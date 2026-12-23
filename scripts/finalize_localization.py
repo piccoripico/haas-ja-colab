@@ -22,7 +22,7 @@ SET1 = ROOT / "localization" / "set1_languages.json"
 CANONICAL = "en"
 ROOT_PRESENTATION = "ja"
 PUBLISHABLE = {"canonical", "reviewed", "machine-translated"}
-FINAL_ARCHIVE_NAME = "haas-ja-colab-v1.0.0-set1-183-en-canonical-final.zip"
+FINAL_ARCHIVE_NAME = "haas-ja-colab-v1.5.0-set1-183-en-canonical-final.zip"
 TRANSIENT_RELATIVE_PATHS = {
     "localization/translation_plan.json",
     "localization/translation_run_report.json",

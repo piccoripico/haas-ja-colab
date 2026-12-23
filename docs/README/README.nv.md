@@ -1,51 +1,60 @@
 # Haas Japanese Colab
 
-Google Colab notebook bee Nihon bizaad audio dóó video file bee hane’ áłts’íísí Third Intelligence **Haas-ja-v1.0** bee haz’ánígíí.
+Google Colab naaltsoos Binááʼádaałtsʼózí bizaad audio dóó video akʼeʼalchí biniiyé **Haas-ja-v1.5** Third Intelligence bitsʼą́ą́dóó.
 
-[![Colab-gi naashá](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_nv.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_nv.ipynb)
 
-## Bee ádáat’į́
+## Baa Haneʼígíí
 
-- **T’áá doo béeso da:** Google Colab free GPU runtime bikáá’ dah naashá.
-- **Nihon bizaad ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) bee haz’ánígíí, 0.6B parameter bee Nihon bizaad yáłti’ígíí áłtsé áł’ąąh ná’ádoolnííł, bee naalnish.
-- **Áłts’áázh:** Transcription hólǫ́ǫ́góó áłts’áázh bee naalnish.
-- **Naaltsoos bikáá’ dah naazhch’į́į́d:** Model Nihon bizaad punctuation ádaat’éego bee nidahałnííł.
-- **Timestamps dóó subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **File háádáníłtso:** Audio dóó video file háádáníłtso áko t’áá ájiił’į́į́ł.
-- **Google Drive:** File t’áá ánááshchį́į́h upload yiłkaah, doodago Google Drive bínaalkaah; output ZIP Drive-gi bee ájít’į́į́ł nizhónígo.
-- **Output łahda neel’ą́ą́’:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, dóó ZIP.
+- **Tʼáá jííkʼe:** Google Colab free GPU runtime biiʼ naalnish.
+- **Binááʼádaałtsʼózí ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) choyoołʼįįh.
+- **Akʼeʼalchí bikʼehgo:** `intended` (áłtséhígíí) dóó `verbatim` bitaʼ łahgo ánálnééh.
+- **Focus mode:** Tʼáá łáʼí yáłtiʼí 0.5–60 s reference audio niiʼaah tʼáá éí tʼéiyá akʼeʼalchí biniiyé.
+- **Custom vocabulary:** Yízhí dóó technical saad yáʼátʼéehgo bééhoozįįh.
+- **Tsxį́įłgo engine (nínízingo):** `USE_FAST_ENGINE` áłtsé `False`; Colab T4 biiʼ áłtsé compilation ~2 minutes.
+- **Ahééʼílkid dóó subtitles:** `subtitle` éí SRT áyósin; `none` éí timing yóóʼiiyeeh.
+- **Files nineezígíí:** Audio dóó video files nineezígíí biiʼ naalnish.
+- **Google Drive áká anáʼálwoʼ:** Upload tʼáá ákǫ́ǫ́ doodaiiʼ Google Drive bitsʼą́ą́dóó; ZIP éí Drive biiʼ dah siʼą́.
+- **Outputs tʼóó ahayóí:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, dóó ZIP.
 
-## Haash yiníł’į́
+## Choyoołʼįįhgo
 
-1. **1. Settings** bii’ `INPUT_MODE` yíníłtaa, doodago settings łahda háida yíníł’į́į́ł.
-2. **Runtime → Run all** yíníłtaa.
-3. `INPUT_MODE = "upload"` ííłtaahgo, **2. File selection / Google Drive mount** bii’ file yíníłtaa.
-4. Naalnish ádeiyááłgo output ZIP t’áá bídeeshłaa download.
+1. **1. Settings** biiʼ `INPUT_MODE` náyiilááh.
+2. **Runtime → Run all** náyiilááh.
+3. `INPUT_MODE = "upload"` bił **2. File selection / Google Drive mount** biiʼ files náyiilááh.
+4. Naanish ałtso ályaa bikʼijįʼ ZIP tʼáá bí download ádoolnííł.
 
-## Timestamp mode
+## Output style, focus mode, dóó custom vocabulary
 
-- `none`: doo time information hólǫ́ǫ da.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (áłtsé) naaltsoos yáʼátʼéehgo; `verbatim` tʼáá hadzoodzíʼígíí.
+- `USE_FAST_ENGINE`: `True` jį́įgo `haas_asr.fast.accelerate(model)` diiltłiʼ (`False` áłtsé).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: section 2 biiʼ 0.5–60 s upload biniiyé tʼáadoo biiʼ sinilígíí áńlééh, doodaiiʼ MyDrive path.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` (`=reading` nínízingo).
+
+## Timestamp modes
+
+- `none`: ahééʼílkid haneʼ ádin.
+- `subtitle`: SRT chunk boundaries bikʼehgo.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 éí TDT tʼéiyá choyoołʼįįh; CTC ádin.
 
-## File háádáníłtso
+## Files nineezígíí
 
-`CHUNK_SECONDS` internal chunk háádáníłtso file bee naalnishígíí bee haz’ánígíí bee yáłta’. Value háádáníłtso boundaries yázhí áyiilaa dóó context łahda neel’ą́ą́’ bee ájít’į́, ndi inference t’ááłá’í bee naalnish łahda nit’į́ dóó GPU memory neel’ą́ą́’ bee naalnish. Value yázhí inference bee naalnish hazh’ó’ó nizhónígo, ndi boundaries neel’ą́ą́’ áyiilaa, áko recognition bee naalnish nahaz’ą́ą́ bee doo bee ájoodlą́ą́ł da. Default t’áá ałtso bá hazh’ó’ó nizhóní.
+`CHUNK_SECONDS` éí chunk duration yee naalnish. Áłtsé value yáʼátʼééh.
 
-## UI bizaad bee ájít’į́
+## Saad tʼóó ahayóí UI
 
-ASR model t’áá bee **Nihon bizaad t’ááłá’í bee naalnish**. README dóó Colab UI localization **183 active ISO 639 Set 1 languages** t’áá ałtso bee naalnish (`sh` doo bee naalnish da).
+ASR model éí **Binááʼádaałtsʼózí bizaad tʼéiyá**. README dóó Colab UI éí **183 saad ISO 639 Set 1** (`sh` ádin) biiʼ hólǫ́.
 
-English (`en`) canonical translation source át’é. Nihon bizaad (`ja`) reviewed translation át’é dóó repository root-gi default `README.md` ádaat’éego bee naalnish. Root Japanese README **translation source doo át’é da**. Locale 181 łahda English bikáá’ machine-translate daaníłkaah.
+Bilagáana bizaad (`en`) éí áłtsé haneʼ. Binááʼádaałtsʼózí bizaad (`ja`) éí yáʼátʼéehgo hazhdítʼéego `README.md` yileeh. Náánáłah 181 saad éí Bilagáana bizaad bitsʼą́ą́dóó ályaa.
 
-## Háida bee ájoodlą́ą́ł
+## Baa Ákonízin
 
-- GPU doo hólǫ́ǫ da notebook transcription áłtsé bee naalnish doo áł’į́į́ł da.
-- Processing time input háádáníłtso, settings, dóó Colab GPU bee naalnishígíí bikáá’ daazlį́. Run áłtséedi NeMo dóó model 1.23 GB nahalingo download áyiilaa.
-- Audio háádáníłtso internal chunks bee naalnish, áko chunk boundaries nahaz’ą́ą́ recognition doo t’áá íiyisíí bee ájoodlą́ą́ł da.
+- GPU ádingo naaltsoos niʼ kónééh.
+- Áłtsé run éí NeMo dóó ~1.29 GB model download íidoolííł.
+- Audio nineezígíí ałtsʼádaasdzohgo naalnish.
 
 ## Canonical source dóó generation
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot át’é. Nihon bizaad reviewed translation ádaat’éego `locales/ja.json` bii’ bee ájít’į́, dóó README snapshot root `README.md`-gi kopii áyiilaa.
+`locales/en.json` canonical; `locales/ja.json` reviewed Japanese.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ordinary CI bikáá’ háida bee naalnish. Ordinary users dóó CI doo translation credentials bee haz’ą́ą́ da.
+Translation maintenance éí CI bitsʼą́ą́dóó ałtsʼáʼáłtʼą́.
 
 ## License
 
-Notebook scaffolding dóó build/check scripts MIT licensed da. Third Intelligence model doo kwe’é redistribute ádaat’éego bee naalnish da, **Apache-2.0** bee haz’ánígíí bee naalnish. Third-party dependencies t’áá bíla’ashdla’ii licenses bee ájít’į́.
+Díí repository éí MIT License biyaagi hólǫ́. Third Intelligence model doo kweʼé nínáádaʼiiltsóós da áádóó **Apache-2.0** biyaagi hólǫ́. Náánáłah dependencies tʼáá bí bi-licenses dahólǫ́.

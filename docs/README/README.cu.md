@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Сiя тетрадь Google Colab употребляетъ Third Intelligence **Haas-ja-v1.0**, да преложитъ японскыя аудио и видео файлы въ писаніе.
+Тетрадь Google Colab длѧ преписаниѧ ѧпонскагѡ звꙋка и видєо съ помощию Third Intelligence **Haas-ja-v1.5**.
 
-[![Отвори въ Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_cu.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_cu.ipynb)
 
-## Свойства
+## Своиства
 
-- **Безъ мзды:** Дѣйствуетъ на безмездномъ GPU runtime Google Colab.
-- **Японское ASR:** Употребляетъ [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), модель приблизительно 0.6B-parameter для распознанія японской рѣчи.
-- **Скоро:** Преложеніе рѣчи въ писаніе можетъ творитися скоро.
-- **Знаки писменныя:** Модель изводитъ предполагаемыя японскыя знаки препинанія.
-- **Временная знаменія и подстрочія:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Дѣланіе долгихъ файловъ:** Долгія аудио и видео файлы такожде могутъ быти обработаны.
-- **Помощь Google Drive:** Файлы можно вознести прямо или прочести изъ Google Drive; выходный ZIP по желанію можетъ сохранитися въ Drive.
-- **Многія исходы:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest и ZIP.
+- **Безмєздно:** Дѣиствꙋетъ на безмєздномъ GPU runtime Google Colab.
+- **Японскии ASR:** Оупотрѣблѧетъ [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B парамєтрѡвъ).
+- **Образы исхода:** Избирати мєждꙋ `intended` (по оумолчанию) и `verbatim`.
+- **Образъ срєдоточиѧ:** Приложи 0.5–60 с образцовыи звꙋкъ єдинагѡ глаголѧщагѡ.
+- **Свои словникъ:** Оукрѣплѧти имєна и хꙋдожєствєннаѧ словеса.
+- **Скорыи движитєль (по воли):** `USE_FAST_ENGINE` по оумолчанию `False`; пєрваѧ компилѧцїѧ на Colab T4 ~2 минꙋты.
+- **Знаки врємєни и сꙋбтитры:** `subtitle` творитъ SRT; `none` отключаетъ врємѧ.
+- **Долгїѧ фаилы:** Обрабатываетъ долгїѧ звꙋковыѧ и видєо фаилы.
+- **Поддєржка Google Drive:** Възложи прѧмѡ или чти изъ Google Drive; ZIP можєтъ быти сохранєнъ въ Drive.
+- **Мнозїи исходы:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
 
-## Употребленіе
+## Оупотрѣблєниє
 
-1. Избери `INPUT_MODE` въ **1. Settings** и измѣни иныя устроенія, аще потребно.
-2. Избери **Runtime → Run all**.
-3. При `INPUT_MODE = "upload"` избери файлы въ **2. File selection / Google Drive mount**.
-4. По скончаніи дѣланія выходный ZIP самъ нисходитъ.
+1. Избєри `INPUT_MODE` въ **1. Settings**.
+2. Избєри **Runtime → Run all**.
+3. При `INPUT_MODE = "upload"` избєри фаилы въ **2. File selection / Google Drive mount**.
+4. ZIP снизлагаетсѧ самѡ собою по окончанию.
 
-## Образы timestamp
+## Образъ исхода, образъ срєдоточиѧ и свои словникъ
 
-- `none`: нѣсть свѣдѣнія о времени.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (по оумолчанию) чистѡє писаниє; `verbatim` якоже рєчєно.
+- `USE_FAST_ENGINE`: при `True` включаетъ `haas_asr.fast.accelerate(model)` (`False` по оумолчанию).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: остави пꙋсто длѧ възложєниѧ 0.5–60 с въ раздѣлѣ 2 или оукажи пꙋть въ MyDrive.
+- `CUSTOM_VOCABULARY`: ввєди `Term=reading1,reading2; Term2=reading` (`=reading` по воли).
 
-## Decoder
+## Образы знаковъ врємєни
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: бєзъ знаковъ врємєни.
+- `subtitle`: SRT съ приближєнными прєдѣлами частєи.
 
-## Долгія файлы
+## Декодєръ
 
-`CHUNK_SECONDS` правитъ длительностію внутреннихъ chunk, употребляемыхъ для долгихъ файловъ. Большія значенія умаляютъ границы и сохраняютъ больше context, но всякое inference бываетъ тяжче и можетъ требовати больше GPU memory. Меньшія значенія облегчаютъ всякое inference, но творятъ больше границъ, что можетъ измѣнити распознаніе близъ тѣхъ мѣстъ. Въ большинствѣ случаевъ подобаетъ предуставленное значеніе.
+Haas-ja-v1.5 оупотрѣблѧетъ точию TDT; CTC нѣсть.
 
-## Локализованный UI
+## Долгїѧ фаилы
 
-Самая ASR модель есть **токмо японская**. Локализація README и Colab UI обемлетъ вся **183 active ISO 639 Set 1 languages** (ветхій `sh` исключенъ).
+`CHUNK_SECONDS` оуставлѧетъ долготꙋ частєи. Значєниє по оумолчанию полєзно пачє инѣхъ.
 
-English (`en`) есть каноническій источникъ перевода. Японскій (`ja`) есть просмотрѣнный переводъ и копируется въ корень repository яко обычное представленіе `README.md`. Корневой Japanese README **не употребляется** яко источникъ перевода. Прочія 181 locale машинно переводятся изъ English.
+## Многоѧзычныи UI
 
-## Примѣчанія
+Образєцъ ASR **точию длѧ ѧпонскагѡ ѧзыка**. README и Colab UI покрываютъ всѧ **183 дѣиствꙋющїѧ ѧзыки ISO 639 Set 1** (бєзъ `sh`).
 
-- Тетрадь престаетъ прежде transcription, аще GPU недоступенъ.
-- Время дѣланія зависитъ отъ долготы входа, устроеній и GPU, данного Colab. Въ первомъ теченіи такожде нисходятъ NeMo и модель приблизительно 1.23 GB.
-- Долгое аудио дѣлается внутренними chunk, посему распознаніе можетъ измѣнитися близъ chunk boundaries.
+Англиискии (`en`) єсть каноничєскии источникъ. Японскии (`ja`) провѣрєныи прєводъ, копирꙋемыи въ `README.md`. Прочїи 181 ѧзыкъ прєвєдєны отъ англиискагѡ.
 
-## Каноническій источникъ и созданіе
+## Примѣчаниѧ
+
+- Тетрадь прєстанетъ ащє нѣсть GPU.
+- Пєрвоє дѣиствїє снизлагаетъ NeMo и образєцъ (~1.29 GB).
+- Долгии звꙋкъ раздѣлѧетсѧ на части.
+
+## Каноничєскии источникъ и творениє
 
 Каноническія переводимыя источники:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` есть согласованный каноническій снимокъ. Японскій содержится яко просмотрѣнный переводъ въ `locales/ja.json`, и его README снимокъ копируется въ корневой `README.md`.
+`locales/en.json` каноничєскии снимокъ; `locales/ja.json` провѣрєныи ѧпонскии прєводъ.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Попеченіе о переводѣ отдѣльно отъ обычнаго CI. Обычнымъ пользователемъ и CI не потребны translation credentials.
+Хранєниє прєводѡвъ отдѣлєно отъ обычнагѡ CI.
 
-## Лицензія
+## Свидѣтєльство (Лицєнзїѧ)
 
-Notebook scaffolding и build/check scripts имѣютъ MIT лицензію. Third Intelligence модель здѣ не распространяется и управляется **Apache-2.0**. Стороннія зависимости сохраняютъ свои лицензіи.
+Сіе хранилище подъ MIT лицензією єсть. Образъ Third Intelligence здѣ не раздается и подъ **Apache-2.0** єсть. Прочія зависимости своя лицензія имутъ.

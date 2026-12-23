@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-ብ Third Intelligence **Haas-ja-v1.0** ጃፓንኛ audioን videoን ናብ ጽሑፍ ንምቕያር ዝጥቀም Google Colab notebook።
+ብ **Haas-ja-v1.5** ናይ Third Intelligence ጃፓንኛ ድምጽን ቪድዮን ናብ ጽሑፍ ንምቕያር Google Colab ደብተር።
 
-[![ኣብ Colab ክፈት](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ti.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ti.ipynb)
 
 ## ባህርያት
 
-- **ነጻ:** ኣብ ናይ Google Colab ነጻ GPU runtime ይሰርሕ።
-- **ጃፓንኛ ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) ይጥቀም፤ እዚ ንጃፓንኛ speech recognition ዝኸውን ኣስታት 0.6B-parameter model እዩ።
-- **ቅልጡፍ:** Transcription ብቕልጡፍ process ክግበር ይኽእል።
-- **ምልክታት ስርዓተ-ነጥቢ:** Model ዝገመቶ ጃፓንኛ punctuation የውጽእ።
-- **Timestampን subtitleን:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ነዊሕ file processing:** ነዊሕ audioን video fileን እውን process ክግበር ይኽእል።
-- **Google Drive support:** File ብቐጥታ upload ግበር ወይ ካብ Google Drive ኣንብብ፤ output ZIP እንተደሊኻ ኣብ Drive save ክግበር ይኽእል።
-- **ብዙሕ output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ከምኡውን ZIP።
+- **ብነጻ:** ኣብ ናይ Google Colab ነጻ GPU runtime ይሰርሕ።
+- **ጃፓንኛ ASR:** ዝተመሓየሸ ናይ ጫውጫውታ ተጻዋርነትን ስርዓተ-ነጥብን ዘለዎ [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B) ይጥቀም።
+- **ቅዲ ውጽኢት:** ኣብ መንጎ `intended` (ነባሪ) ከምኡ'ውን `verbatim` ቀይር።
+- **Focus mode:** ድምጽታት ክሕወሱ ከለዉ ኣብ ሓደ ተዛራባይ ንምትኳር 0.5–60 ካልኢት መወከሲ ድምጺ ኣእቱ።
+- **ብሕታዊ መዝገበ-ቃላት:** ኣስማትን ቴክኒካዊ ቃላትን ምስ ኣንባብኦም ኣሐይል።
+- **ቅልጡፍ ሞተር (ኣማራጺ):** `USE_FAST_ENGINE` ብነባሪ `False` እዩ፤ ንነዋሕቲ ወይ ብዙሓት ስራሓት ክፈት (~2 ደቒቕ ቀዳማይ ምድላው ኣብ Colab T4)።
+- **ምልክታት ግዜን ንኡስ-ኣርእስትን:** `subtitle` ብግምታዊ ደረት ክፋላት SRT ይፈጥር፤ `none` ግዜ የጥፍእ።
+- **ነዋሕቲ ፋይላት:** ነዋሕቲ ድምጽን ቪድዮን ፋይላት እውን ይሰርሕ።
+- **ደገፍ Google Drive:** ብቀጥታ ጸዓን ወይ ካብ Google Drive ኣንብብ፤ ውጽኢት ZIP ኣብ Drive ክዕቀብ ይኽእል።
+- **ብዙሕ ውጽኢታት:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ከምኡ'ውን ZIP።
 
 ## ኣጠቓቕማ
 
-1. ኣብ **1. Settings** `INPUT_MODE` ምረጽ እሞ እንተድለየ ካልእ setting ኣስተኻኽል።
+1. ኣብ **1. Settings** `INPUT_MODE` ምረጽ፣ ዘድሊ እንተኾይኑ ካልኦት ቅንብራት ቀይር።
 2. **Runtime → Run all** ምረጽ።
-3. `INPUT_MODE = "upload"` እንተኾይኑ ኣብ **2. File selection / Google Drive mount** file ምረጽ።
-4. Processing ምስተዛዘመ output ZIP ብኣውቶማቲክ download ይግበር።
+3. ብ `INPUT_MODE = "upload"` ኣብ **2. File selection / Google Drive mount** ፋይላት ምረጽ።
+4. ስራሕ ምስ ተወድአ ZIP ብርእሱ ይወርድ።
 
-## Timestamp mode
+## ቅዲ ውጽኢት፣ Focus mode ከምኡ'ውን ብሕታዊ መዝገበ-ቃላት
 
-- `none`: timing information የለን።
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ነባሪ) ጽሩይ ጽሑፍ ይህብ፤ `verbatim` ቃል ብቃል ይጽሕፍ።
+- `USE_FAST_ENGINE`: `True` ክኸውን ከሎ `haas_asr.fast.accelerate(model)` የብርህ (`False` ነባሪ)።
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: ኣብ ክፋል 2 0.5–60 ካልኢት ንምጽዓን ባዶ ግደፎ ወይ ኣብ MyDrive ዘሎ መገዲ ሃብ።
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` ኣእቱ (ኣንባብኡ መብዛሕትኡ ብካና፤ `=reading` ኣማራጺ እዩ)።
 
-## Decoder
+## ዓይነታት ምልክት ግዜ
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: ሓበሬታ ግዜ የለን።
+- `subtitle`: SRT ምስ ግምታዊ መጀመርታ/መወዳእታ ግዜ ክፋላት (ብደረጃ ቃል ኣይኮነን)።
 
-## ነዊሕ file
+## ዲኮደር
 
-`CHUNK_SECONDS` ንነዊሕ file ዝጥቀመሉ internal chunk ንውሓት ይቆጻጸር። ዓበይቲ value boundary ይቕንሱ እሞ ዝያዳ context ይዕቅቡ፣ ግን ነፍሲ ወከፍ inference ዝኸበደ ኮይኑ GPU memory ክውስኽ ይኽእል። ንኣሽቱ value ነፍሲ ወከፍ inference የቕልሉ፣ ግን ዝያዳ boundary ይፈጥሩ እሞ ኣብ ከባቢኦም recognition ክጽልዉ ይኽእሉ። ኣብ መብዛሕትኡ ኩነታት default ይምከር።
+Haas-ja-v1.5 TDT ጥራይ ይጥቀም፤ CTC የለን።
 
-## ዝተተርጎመ UI
+## ነዋሕቲ ፋይላት
 
-ASR model ባዕሉ **Japanese-only** እዩ። READMEን Colab UI localizationን ንኹሎም **183 active ISO 639 Set 1 languages** ይሽፍን (deprecated `sh` ኣይካተትን)።
+`CHUNK_SECONDS` ንነዋሕቲ ፋይላት ናይ ውሽጣዊ ክፋላት ንውሓት ይቆጻጸር። ኣብ መብዛሕትኡ ኩነታት ነባሪ ዋጋ ይምከር።
 
-English (`en`) canonical translation source እዩ። Japanese (`ja`) reviewed translation እዩ እሞ ከም default `README.md` presentation ናብ repository root copy ይግበር። Root Japanese README ከም translation source **ኣይጥቀምን**። እቶም ካልኦት 181 locale ካብ English machine-translated እዮም።
+## ብብዙሕ ቋንቋታት ዝተተርጎመ UI
+
+እቲ ASR ሞዴል **ንጃፓንኛ ጥራይ** እዩ። ትርጉም README ከምኡ'ውን Colab UI ንኹሎም **183 ንጡፋት ቋንቋታት ISO 639 Set 1** (`sh` ዘይሓወሰ) ይሽፍን።
+
+እንግሊዝኛ (`en`) ቀንዲ ምንጪ ትርጉም እዩ። ጃፓንኛ (`ja`) ዝተገምገመ ትርጉም ኮይኑ ከም `README.md` ይቕዳሕ። እቶም 181 ቋንቋታት ካብ እንግሊዝኛ ዝተተርጎሙ እዮም።
 
 ## መዘኻኸሪ
 
-- GPU እንተዘየሎ notebook ቅድሚ transcription ይቋረጽ።
-- Processing time ኣብ input ንውሓት፣ setting፣ ከምኡውን ብ Colab ዝተመደበ GPU ይምርኮስ። ኣብ መጀመርታ run NeMoን እቲ ኣስታት 1.23 GB modelን እውን download ይግበሩ።
-- ነዊሕ audio ብ internal chunk ይ process ግበር፣ ስለዚ recognition ኣብ ከባቢ chunk boundary ክጽሎ ይኽእል።
+- GPU እንተዘየለ ደብተር ደው ይብል።
+- ቀዳማይ ምጅማር NeMo ከምኡ'ውን ሞዴል (~1.29 GB) የውርድ።
+- ነዊሕ ድምጺ ብውሽጣዊ ክፋላት ይስራሕ።
 
-## Canonical sourceን generationን
+## ቀንዲ ምንጭን ምፍጣርን
 
-Canonical translatable source:
+ዝትርጎሙ ቀንዲ ምንጭታት:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot እዩ። Japanese ኣብ `locales/ja.json` ከም reviewed translation ይዕቀብ፣ README snapshot ድማ ናብ root `README.md` copy ይግበር።
+`locales/en.json` ዝተሰማምዐ ቀንዲ ቅዳሕ እዩ። ጃፓንኛ ኣብ `locales/ja.json` ይዕቀብ።
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ካብ ordinary CI ዝተፈለየ እዩ። Ordinary userን CIን translation credential ኣየድልዮምን።
+ምክንኻን ትርጉማት ካብ ስሩዕ CI ዝተፈለየ እዩ።
 
-## License
+## ፍቓድ
 
-Notebook scaffoldingን build/check scriptን MIT licensed እዮም። Third Intelligence model ኣብዚ ዳግማይ ኣይዝርጋሕን እሞ ብ **Apache-2.0** ይመሓደር። Third-party dependency ናይ ገዛእ ርእሶም license ይዕቅቡ።
+እዚ መኽዘን (repository) ኣብ ትሕቲ ፍቓድ MIT እዩ። ናይ Third Intelligence ሞዴል ኣብዚ ዳግም ኣይዝርጋሕን ብ **Apache-2.0** ይመሓደር። ካልኦት ደገፍቲ ናይ ባዕሎም ፍቓድ ይሕዙ።

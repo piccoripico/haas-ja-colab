@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Notebook Google Colab na prepis japonského dźwięku i wideo za pomocą Third Intelligence **Haas-ja-v1.0**.
+Zápisník Google Colab na prepis japonského audia a videa pomocou modelu **Haas-ja-v1.5** od Third Intelligence.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_sk.ipynb)
 
 ## Funkcie
 
-- **Zdarma:** Beží w bezpłatnym środowisku GPU Google Colab.
-- **Japonský ASR:** Używa [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), modelu o około 0.6B parametrów do rozpoznawania japońskiej mowy.
-- **Rýchly:** Transkrypcja może być przetwarzana szybko.
-- **Interpunkce:** Model generuje szacowaną japońską interpunkcję.
-- **Časové značky a titulky:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Spracovanie dlouhých souborů:** Można również przetwarzać długie pliki audio i wideo.
-- **Podpora Google Drive:** Przesyłaj pliki bezpośrednio lub odczytuj je z Google Drive; wynikowy ZIP może być opcjonalnie zapisany na Drive.
-- **Více výstupních formátů:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest i ZIP.
+- **Zadarmo:** Beží v bezplatnom GPU prostredí Google Colab.
+- **Japonský ASR:** Používa [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parametrov) so zvýšenou odolnosťou proti šumu a lepšou interpunkciou.
+- **Štýly výstupu:** Prepínajte medzi `intended` (predvolené) a `verbatim`.
+- **Režim zaostrenia:** Poskytnite referenčný klip (0.5–60 s) jedného rečníka na zaostrenie pri prekrývaní hlasov.
+- **Vlastný slovník:** Posilnite mená a odborné výrazy pomocou voliteľných čítaní.
+- **Voliteľný rýchly engine:** `USE_FAST_ENGINE` je predvolene `False`; zapnite pre dlhé alebo dávkové spracovanie (~2 minúty prvá kompilácia na Colab T4).
+- **Časové značky a titulky:** `subtitle` generuje SRT s približnými hranicami úsekov; `none` vypína časovanie.
+- **Spracovanie dlhých súborov:** Podporuje aj dlhé audio a video súbory.
+- **Podpora Google Drive:** Priame nahranie alebo čítanie z Google Drive; výstupný ZIP možno uložiť na Drive.
+- **Viacero výstupov:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest a ZIP.
 
 ## Použitie
 
-1. Wybierz `INPUT_MODE` w **1. Settings** i w razie potrzeby dostosuj inne ustawienia.
-2. Wybierz **Runtime → Run all**.
-3. Przy `INPUT_MODE = "upload"` wybierz pliki w **2. File selection / Google Drive mount**.
-4. Wynikowy ZIP zostanie automatycznie pobrany po zakończeniu przetwarzania.
+1. Vyberte `INPUT_MODE` v sekcii **1. Settings** a podľa potreby upravte ďalšie nastavenia.
+2. Vyberte **Runtime → Run all**.
+3. Pri `INPUT_MODE = "upload"` vyberte súbory v sekcii **2. File selection / Google Drive mount**.
+4. Výstupný ZIP sa po dokončení automaticky stiahne.
 
-## Režimy časových značek
+## Štýl výstupu, režim zaostrenia a vlastný slovník
 
-- `none`: bez informacji o czasie.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (predvolené) poskytuje čistý text bez výplňových slov; `verbatim` prepisuje doslovne.
+- `USE_FAST_ENGINE`: pri `True` zapína `haas_asr.fast.accelerate(model)` (predvolene `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: nechajte prázdne pre nahranie klipu 0.5–60 s v sekcii 2 alebo zadajte cestu v MyDrive (alebo absolútnu).
+- `CUSTOM_VOCABULARY`: zadajte `Term=reading1,reading2; Term2=reading` (čítania zvyčajne v kane; `=reading` je voliteľné).
+
+## Režimy časových značiek
+
+- `none`: bez časových informácií.
+- `subtitle`: SRT s približnými časmi začiatku/konca úsekov (nie zarovnanie na úrovni slov).
 
 ## Dekodér
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 používa iba TDT; CTC nie je k dispozícii.
 
-## Dlhé soubory
+## Dlhé súbory
 
-`CHUNK_SECONDS` steruje wewnętrznym czasem trwania fragmentu używanym dla długich plików. Większe wartości zmniejszają liczbę granic i zachowują więcej kontekstu, ale każda inferencja jest cięższa i może zwiększać użycie pamięci GPU. Mniejsze wartości odciążają każdą inferencję, ale tworzą więcej granic, co może wpływać na rozpoznawanie w ich pobliżu. W większości przypadków zalecana jest wartość domyślna.
+`CHUNK_SECONDS` riadi dĺžku interných úsekov pre dlhé súbory. Vo väčšine prípadov sa odporúča predvolená hodnota.
 
-## Lokalizované rozhraní
+## Lokalizované rozhranie
 
-Sam model ASR jest **tylko dla języka japonského**. Lokalizacja README i interfejsu Colab obejmuje wszystkie **183 aktywne języki ISO 639 Set 1** (przestarzały `sh` jest wykluczony).
+Samotný model ASR je určený **iba pre japončinu**. Lokalizácia README a rozhrania Colab pokrýva všetkých **183 aktívnych jazykov ISO 639 Set 1** (bez zastaraného `sh`).
 
-Angielski (`en`) jest kanonicznym źródłem tłumaczenia. Japonský (`ja`) jest przejrzanym tłumaczeniem i jest kopiowany do katalogu głównego repozytorium jako domyślna prezentacja `README.md`. Japonský README w katalogu głównym **nie** jest używany jako źródło tłumaczenia. Pozostałe 181 lokalizacji są tłumaczone maszynowo z angielskiego.
+Angličtina (`en`) je kanonickým zdrojom prekladu. Japončina (`ja`) je skontrolovaný preklad a kopíruje sa ako hlavný `README.md`. Ostatných 181 jazykov je preložených z angličtiny.
 
 ## Poznámky
 
-- Notatnik zatrzymuje się przed transkrypcją, jeśli GPU nie jest dostępne.
-- Czas przetwarzania zależy od długości wejścia, ustawień i GPU przydzielonego przez Colab. Przy pierwszym uruchomieniu pobierane są również NeMo i model o rozmiarze około 1.23 GB.
-- Długie audio jest przetwarzane w wewnętrznych fragmentach, więc rozpoznawanie może być mniej dokładne w pobliżu granic fragmentów.
+- Zápisník sa zastaví, ak nie je dostupné GPU.
+- Prvé spustenie stiahne NeMo a model (~1.29 GB).
+- Dlhé audio sa spracováva v interných úsekoch, čo môže ovplyvniť rozpoznávanie na hraniciach.
 
 ## Kanonický zdroj a generovanie
 
-Kanoniczne źródła przeznaczone do tłumaczenia:
+Kanonické zdroje na preklad:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` jest zsynchronizowanym kanonicznym snapshotem. Japonský jest utrzymywany jako przejrzane tłumaczenie w `locales/ja.json`, a jego snapshot README jest kopiowany do katalogu głównego jako `README.md`.
+`locales/en.json` je synchronizovaná kanonická kópia. Japončina sa udržiava v `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Utrzymanie tłumaczeń jest oddzielone od zwykłego CI. Zwykli użytkownicy i CI nie potrzebują poświadczeń do tłumaczeń.
+Údržba prekladov je oddelená od bežného CI.
 
-## Licence
+## Licencia
 
-Szkielet notatnika oraz skrypty budowania/sprawdzania są objęte licencją MIT. Model Third Intelligence nie jest tutaj redystrybuowany i podlega **Apache-2.0**. Zależności firm trzecich zachowują własne licencje.
+Tento repozitár je pod licenciou MIT. Model Third Intelligence sa tu ďalej nedistribuuje a vzťahuje sa naň **Apache-2.0**. Závislosti tretích strán si zachovávajú vlastné licencie.

@@ -1,51 +1,60 @@
 # Haas Japanese Colab
 
-Google Colab mazina'igan gaa-ozhichigaadeg ji-ozhibii'igewin Japanin odoodemag audio miinawaa video, Third Intelligence **Haas-ja-v1.0** ji-odaabajichigaadeg.
+Google Colab mazina'igan wii-ozhibii'iged Japan-inwewin audio miinawaa video **Haas-ja-v1.5** Third Intelligence-ong.
 
-[![Baatiin Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_oj.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_oj.ipynb)
 
-## Aaniin ge-izhichigaadeg
+## Gaganoonidiwinan
 
-- **Giizhigad:** Odaabajichigaade Google Colab free GPU runtime.
-- **Japanin ASR:** Odaabajitoon [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), aapiji 0.6B parameter model gaa-ozhichigaadeg Japanin gidawewin ji-ozhibii'igewin.
-- **Wiiba:** Gashkitoon wiiba ji-gichi-ozhibii'igewin.
-- **Gikinoo'amaadiwin mazina'iganan:** Model biindig ozhichige Japanin punctuation gaa-inaadiziwang.
-- **Timestamps miinawaa subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Gichi-file da-odaapinigaade:** Gichi audio miinawaa video files gashkitoon da-izhichigaadewag.
-- **Google Drive:** File baatiin nagamonan gemaa onaakonan gaa-ayaawan Google Drive; output ZIP gashkitoon da-ashkigaade Drive ishkode gii-ikidooyan.
-- **Midaaswiin output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, miinawaa ZIP.
+- **Gaa-diba'amaagowin:** Anokii Google Colab free GPU runtime-ing.
+- **Japan ASR:** Aabajitoon [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Output styles:** Aanji' `intended` (nitam) miinawaa `verbatim`.
+- **Focus mode:** Miizh 0.5–60 s reference audio bezhig gaagiigidod wii-ozhibii'iged wiin eta.
+- **Custom vocabulary:** Mashkawizi-mikwendam izhinikaazowinan miinawaa technical ikidowinan.
+- **Fast engine (optional):** `USE_FAST_ENGINE` nitam `False`; Colab T4-ing nitam compilation ~2 minutes.
+- **Timestamps miinawaa subtitles:** `subtitle` ozhitoon SRT; `none` gibaa'an timing.
+- **Ginwaa files:** Anokaadan ginwaa audio miinawaa video files.
+- **Google Drive wiidookodaadiwin:** Upload direct gemaa agindan Google Drive-ing; ZIP daa-ganawendaade Drive-ing.
+- **Nibiiwa outputs:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, miinawaa ZIP.
 
-## Aaniin ji-odaabajitooyan
+## Aabajitoowin
 
-1. Onaakon `INPUT_MODE` **1. Settings** nindoonji, miinawaa ozhibii'an geyaabi settings apane ge-izhichigeyin.
-2. Onaakon **Runtime → Run all**.
-3. Giishpin `INPUT_MODE = "upload"`, onaakon files **2. File selection / Google Drive mount** nindoonji.
-4. Gii-ishkwaa-izhichigaadeg, output ZIP gagwe da-download-igaade.
+1. Onaabandan `INPUT_MODE` **1. Settings**-ing.
+2. Onaabandan **Runtime → Run all**.
+3. `INPUT_MODE = "upload"`-ing, onaabandan files **2. File selection / Google Drive mount**-ing.
+4. Giizhitaag ZIP download-aade tibinawe.
+
+## Output style, focus mode, miinawaa custom vocabulary
+
+- `OUTPUT_STYLE`: `intended` (nitam) bini-ozhibii'igewin; `verbatim` ezhi-ikidong.
+- `USE_FAST_ENGINE`: `True` biskaakonan `haas_asr.fast.accelerate(model)` (`False` nitam).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: blank section 2 upload (0.5–60 s) gemaa MyDrive path.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` (`=reading` onaabanjigan).
 
 ## Timestamp modes
 
-- `none`: gaawiin wiiji-timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `none`: gaa timing info.
+- `subtitle`: SRT chunk start/end times-ing.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 aabajitoon TDT eta; gaa CTC ayaasinoon.
 
-## Gichi files
+## Ginwaa files
 
-`CHUNK_SECONDS` onaakon aaniin apii internal chunk da-ayaamagak gichi file. Gichi values maakadewag boundaries miinawaa nawaj ganawendaan context, dash bebe inference nawaj gichi miinawaa gashkitoon nawaj GPU memory ji-odaabajitoog. Agaasing values bebe inference bebakaan da-izhichige, dash nawaj boundaries ozhichigaadewag, ge-onji recognition ji-ani-bakaanagak asemaa. Default mino-inaakonigaade gechiwaag cases.
+`CHUNK_SECONDS` diba'an chunk duration. Nitam value onizhishi.
 
-## Geyaabi localized UI
+## Nibiiwa-inwewin UI
 
-ASR model gagwe **Japanin gidawewin eta** odaabajitoon. README miinawaa Colab UI localization gashkitoon **183 active ISO 639 Set 1 languages** (`sh` gaa-ani-deprecated gaawiin biindigesinoon).
+ASR model **Japan-inwewin eta**. README miinawaa Colab UI **183 active ISO 639 Set 1** inwewinan (`sh` gaa ayaasinoon).
 
-English (`en`) wiin canonical translation source. Japanese (`ja`) reviewed translation, miinawaa ozhichigaade repository root ji-ayaamagak default `README.md`. Root Japanese README **gaawiin** translation source. Aanind 181 locales machine-translated English nindoonji.
+Zhaaganaashiimowin (`en`) canonical source. Japan (`ja`) reviewed translation (`README.md`). 181 inwewinan translated Zhaaganaashiimowin-ing.
 
-## Gagwejiganan
+## Wiindamaagewinan
 
-- Notebook gii-gashkiwan wiin transcription ji-maajitaag, giishpin GPU gaawiin ayaasinoon.
-- Processing time aaniin minik input, settings, miinawaa GPU gaa-miinigowin Google Colab. Niigaan run gii-maajitaag, NeMo miinawaa aapiji 1.23 GB model da-download-igaadewag.
-- Gichi audio internal chunks izhichigaadewag, ge-onji recognition ji-bakaanagak chunk boundaries asemaa.
+- Giishpin gaa GPU ayaasinoog mazina'igan gibichii.
+- Nitam run download NeMo miinawaa ~1.29 GB model.
+- Ginwaa audio anokii segments-ing.
 
 ## Canonical source miinawaa generation
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot. Japanese reviewed translation gaa-ganawendamaag `locales/ja.json`, miinawaa README snapshot ozhichigaade root `README.md`.
+`locales/en.json` canonical; `locales/ja.json` reviewed Japanese.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance bebakaan izhichigaade ordinary CI nindoonji. Ordinary users miinawaa CI gaawiin translation credentials gagwejitoosiig.
+Translation maintenance bakwezhigaade CI-ing.
 
 ## License
 
-Notebook scaffolding miinawaa build/check scripts MIT licensed. Third Intelligence model gaawiin izhichigaadesinoon omaa, miinawaa **Apache-2.0** onaakonigewin gagwe. Third-party dependencies ganawendamoog bezhig-bezhig o-do-license-wa.
+O'ow repository MIT License-ing ayaa. Third Intelligence model gaa omaa miinawaa biidigaadesinoon miinawaa **Apache-2.0**-ing ayaa. Kotak dependencies tibinawe licenses ayaawan.

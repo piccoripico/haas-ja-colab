@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-I-Google Colab notebook yokuguqula iaudio nevidiyo yesiJapan ibe ngumbhalo kusetyenziswa i-Third Intelligence **Haas-ja-v1.0**.
+Incwadi yamanqaku ye-Google Colab yokubhala umsindo nevidiyo yesiJapan nge-**Haas-ja-v1.5** ye-Third Intelligence.
 
-[![Vula kwi-Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_xh.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_xh.ipynb)
 
 ## Iimpawu
 
 - **Simahla:** Isebenza kwi-GPU runtime yasimahla ye-Google Colab.
-- **Japanese ASR:** Isebenzisa [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), imodeli ene-parameters ezimalunga ne-0.6B yokuqonda intetho yesiJapan.
-- **Iyakhawuleza:** I-transcription ingalungiswa ngokukhawuleza.
-- **Iimpawu zokubhala:** Imodeli ikhupha Japanese punctuation eqikelelweyo.
-- **Timestamps kunye subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Ukulungisa iifayile ezinde:** Iifayile zeaudio nevidiyo ezinde nazo zinokulungiswa.
-- **Inkxaso ye-Google Drive:** Upload iifayile ngqo okanye uzifunde kwi-Google Drive; i-output ZIP inokugcinwa kwi-Drive ngokuzikhethela.
-- **Iziphumo ezininzi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, kunye ZIP.
+- **I-ASR yesiJapan:** Isebenzisa [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) enokumelana okuphuculweyo nengxolo neziphumlisi.
+- **Izimbo zokuphuma:** Tshintsha phakathi kwe-`intended` (emiselweyo) kunye ne-`verbatim`.
+- **Imowudi yokugxila:** Nika isiqwengana somzekelo (0.5–60 s) sesithethi esinye ukuze kugxilwe kuso xa amazwi edibana.
+- **Isigama esikhethekileyo:** Qinisa amagama namagama obuchwepheshe ngeendlela zokufunda ongazikhetha.
+- **Injini ekhawulezayo (ongayikhetha):** `USE_FAST_ENGINE` yi-`False` ekuqaleni; yivule kwiifayile ezinde okanye ezininzi (~imizuzu emi-2 ukuhlanganiswa kokuqala kwi-Colab T4).
+- **Izikhathi nezihlokwana:** `subtitle` ivelisa i-SRT ngemida eqikelelwayo yeziqwenga; `none` icima ixesha.
+- **Iifayile ezinde:** Ixhasa neefayile ezinde zomsindo nevidiyo.
+- **Inkxaso ye-Google Drive:** Layisha ngqo okanye ufunde kwi-Google Drive; i-ZIP ingagcinwa kwi-Drive.
+- **Iziphumo ezininzi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest kunye ne-ZIP.
 
-## Ukusetyenziswa
+## Indlela yokusebenzisa
 
-1. Khetha `INPUT_MODE` kwi-**1. Settings** uze ulungise ezinye settings xa kufuneka.
+1. Khetha i-`INPUT_MODE` kwi-**1. Settings** uze uhlengahlengise ezinye iisetingi ukuba kuyimfuneko.
 2. Khetha **Runtime → Run all**.
-3. Xa `INPUT_MODE = "upload"`, khetha iifayile kwi-**2. File selection / Google Drive mount**.
-4. I-output ZIP ikhutshelwa ngokuzenzekelayo emva kokuba processing igqityiwe.
+3. Nge-`INPUT_MODE = "upload"`, khetha iifayile kwi-**2. File selection / Google Drive mount**.
+4. I-ZIP iya kukhutshelwa ngokuzenzekelayo emva kokuba umsebenzi ugqityiwe.
 
-## Iindlela ze-timestamp
+## Isimbo sokuphuma, imowudi yokugxila nesigama esikhethekileyo
 
-- `none`: akukho timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (emiselweyo) inika umbhalo ococekileyo; `verbatim` ibhala igama negama.
+- `USE_FAST_ENGINE`: xa iyi-`True`, ivula `haas_asr.fast.accelerate(model)` (`False` ekuqaleni).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: shiya kungenanto ukulayisha 0.5–60 s kwicandelo 2 okanye nika indlela kwi-MyDrive (okanye epheleleyo).
+- `CUSTOM_VOCABULARY`: faka `Term=reading1,reading2; Term2=reading` (ukufunda kudla ngokuba nge-kana; `=reading` ayimfuneko).
 
-## Decoder
+## Iimowudi zezikhathi
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: akukho lwazi lwexesha.
+- `subtitle`: i-SRT enamaxesha aqikelelwayo okuqala/okuphela kweziqwenga (hayi kwigama ngalinye).
+
+## I-Decoder
+
+I-Haas-ja-v1.5 isebenzisa i-TDT kuphela; i-CTC ayifumaneki.
 
 ## Iifayile ezinde
 
-`CHUNK_SECONDS` ilawula internal chunk duration esetyenziswa kwiifayile ezinde. Values ezinkulu zinciphisa boundaries kwaye zigcina context eninzi, kodwa zenza inference nganye ibe nzima kwaye zinokwandisa ukusetyenziswa kwe-GPU memory. Values ezincinci zenza inference nganye ibe lula kodwa zenza boundaries ezininzi, nto leyo enokuchaphazela recognition kufuphi naloo ndawo. I-default iyacetyiswa kwiimeko ezininzi.
+`CHUNK_SECONDS` ilawula ubude beziqwenga ngaphakathi kwiifayile ezinde. Ixabiso elimiselweyo liyacetyiswa kwiimeko ezininzi.
 
-## UI eyenziwe yasekuhlaleni
+## I-UI yeelwimi ezininzi
 
-Imodeli ye-ASR ngokwayo **yeyesiJapan kuphela**. I-localization ye-README kunye ne-Colab UI igubungela zonke **183 active ISO 639 Set 1 languages** (i-deprecated `sh` ayiqukwanga).
+Imodeli ye-ASR ngokwayo **yeyesiJapan kuphela**. Ukuguqulelwa kwe-README ne-Colab UI kuquka **zonke iilwimi ezisebenzayo ezili-183 ze-ISO 639 Set 1** (ngaphandle kwe-`sh`).
 
-English (`en`) yi-canonical translation source. Japanese (`ja`) yi-reviewed translation kwaye ikopishwa kwi-repository root njenge-default `README.md` presentation. I-root Japanese README **ayisetyenziswa** njenge-translation source. Ezinye ii-locale eziyi-181 zi-machine-translated zisuka kwi-English.
+IsiNgesi (`en`) ngumthombo osisiseko woguqulelo. IsiJapan (`ja`) luguqulelo oluphononongiweyo kwaye lukopishelwa njenge-`README.md`. Ezinye iilwimi ezili-181 ziguqulelwe zisuka esiNgesini.
 
 ## Amanqaku
 
-- I-notebook iyema ngaphambi kwe-transcription ukuba i-GPU ayifumaneki.
-- Processing time ixhomekeke kubude be-input, settings, kunye ne-GPU eyabelwe yi-Colab. Kwi-run yokuqala, i-NeMo kunye nemodeli emalunga ne-1.23 GB nazo ziyakhutshelwa.
-- Long audio ilungiswa kwi-internal chunks, ngoko recognition inokuchaphazeleka kufuphi ne-chunk boundaries.
+- Incwadi yamanqaku iyama ukuba akukho GPU.
+- Ukuqala kokuqala kukhuphela i-NeMo nemodeli (~1.29 GB).
+- Umsindo omde usebenza ngeziqwenga ngaphakathi, nto leyo enokuchaphazela ukuqondwa kwimida.
 
-## Canonical source kunye generation
+## Umthombo osisiseko nokuvelisa
 
 Imithombo esisiseko enokuguqulelwa:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` yi-synchronized canonical snapshot. Japanese igcinwa njenge-reviewed translation kwi-`locales/ja.json`, kwaye i-README snapshot yayo ikopishwa kwi-root `README.md`.
+`locales/en.json` yikopi esisiseko. IsiJapan sigcinwa kwi-`locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance yahlukile kwi-ordinary CI. Ordinary users kunye CI azidingi translation credentials.
+Ukugcinwa koguqulelo kwahlulwe kwi-CI eqhelekileyo.
 
 ## Ilayisensi
 
-Notebook scaffolding kunye build/check scripts zi-MIT licensed. Imodeli ye-Third Intelligence ayisasazwa kwakhona apha kwaye ilawulwa yi-**Apache-2.0**. Third-party dependencies zigcina iilayisensi zazo.
+Olu vimba luphantsi kweLayisensi ye-MIT. Imodeli ye-Third Intelligence ayiphindi isasazwe apha kwaye ilawulwa yi-**Apache-2.0**. Ezinye izinto ezixhomekeke kuzo zigcina iilayisensi zazo.

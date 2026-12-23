@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook ngam transkribude audio e video Japonais e binndol huutoraade Third Intelligence **Haas-ja-v1.0**.
+Deftere Google Colab ngam winndude ojoo e wideyoo e ɗemngal Sapone e **Haas-ja-v1.5** mo Third Intelligence.
 
-[![Uddit e Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ff.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ff.ipynb)
 
-## Fannuji
+## Fannuuji
 
-- **Dokkal:** Ina dogga e GPU runtime dokkal Google Colab.
-- **Japanese ASR:** Ina huutora [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model 0.6B-parameter ɗo ɓuri ɓadude ngam Japanese speech recognition.
-- **Jaawɗe:** Transcription ina waawi process-de jaawɗe.
-- **Punctuation:** Model ɗum ina yaltina Japanese punctuation ɗum waɗi miijooji.
-- **Timestamp e subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Long-file processing:** Audio e video file juutɗe ina mbaawi process-de.
-- **Google Drive support:** Upload file tigi walla jang ɗe e Google Drive; output ZIP ina waawi save-de e Drive so a yiɗi.
-- **Outputji keewɗi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, e ZIP.
+- **Meere:** Ina golla e GPU runtime meere mo Google Colab.
+- **ASR Sapone:** Ina huutoroo [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameteer).
+- **Sifaaji yaltugol:** Waylu hakkunde `intended` (fuɗɗoode) e `verbatim`.
+- **Focus mode:** Waɗ ojoo yeru (0.5–60 s) mo kaaloowo gooto ngam winndude tan haala makko.
+- **Saggitorde heeriinde:** Ɓeydu keɓtinol inɗe e kelme karallaagal.
+- **Masin yaawɗo (cuɓagol):** `USE_FAST_ENGINE` ko `False` e fuɗɗoode; e Colab T4 compilation arandeere ina ƴetta fotde hojomaaji 2.
+- **Maale waktu e subtitir:** `subtitle` ina sosa SRT; `none` ina udda waktu.
+- **Piille juutɗe:** Ina waawi golloraade piille ojoo e wideyoo juutɗe.
+- **Ballal Google Drive:** Yaltin piille walla tar e Google Drive; ZIP ina waawi moofteede e Drive.
+- **Yaltugol keewngol:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, e ZIP.
 
-## Huutoraade
+## No huutortee
 
-1. Suɓo `INPUT_MODE` e **1. Settings** tee waylu setting goɗɗi so ina sokli.
+1. Suɓo `INPUT_MODE` e **1. Settings**.
 2. Suɓo **Runtime → Run all**.
-3. So `INPUT_MODE = "upload"`, suɓo file e **2. File selection / Google Drive mount**.
-4. Caggal processing timmude, output ZIP ina download-a hoore mum.
+3. E `INPUT_MODE = "upload"`, suɓo piille e **2. File selection / Google Drive mount**.
+4. ZIP ina aawtoo e hoore mum caggal golle.
 
-## Timestamp modes
+## Sifa yaltugol, focus mode e saggitorde heeriinde
 
-- `none`: alaa timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (fuɗɗoode) binndol laaɓtungol; `verbatim` no haaliraa nii.
+- `USE_FAST_ENGINE`: so `True` ina uddita `haas_asr.fast.accelerate(model)` (`False` e fuɗɗoode).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: accu meere ngam yaltinde 0.5–60 s e taƴre 2, walla hollu laawol MyDrive.
+- `CUSTOM_VOCABULARY`: winndu `Term=reading1,reading2; Term2=reading` (`=reading` suɓaango).
 
-## Decoder
+## Sifaaji waktu
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: alaa kabaaru waktu.
+- `subtitle`: SRT e waktu puɗɗital/timmal peeje.
 
-## File juutɗe
+## Dekoder
 
-`CHUNK_SECONDS` ina laamu juuteendi internal chunk ɗi huutoraa e file juutɗe. Value mawɗe ina ustina boundary tee joga context ɓurɗo, kono inference kala ina ɓeyda teddugol tee ina waawi huutoraade GPU memory ɓurɗo. Value pamɗe ina hoyna inference kala kono waɗa boundary keewɗe, ɗum ina waawi tampinde recognition e nokkuuji ɗiin. E ko ɓuri heewde, default ɗum ko ko ɓuri moƴƴude.
+Haas-ja-v1.5 ina huutoroo TDT tan; CTC alaa.
 
-## UI firotaaɗo
+## Piille juutɗe
 
-ASR model ɗum tigi ko **Japanese-only**. README e Colab UI localization ina waɗa **183 active ISO 639 Set 1 languages** fof (deprecated `sh` alaa e mum).
+`CHUNK_SECONDS` ina laamoo njuuteendi peeje nder mum. Kiisol fuɗɗoode ina wasiyaa.
 
-English (`en`) ko canonical translation source. Japanese (`ja`) ko reviewed translation tee ina copy-aa to repository root no default `README.md` presentation. Root Japanese README **huwataako** no translation source. Locale 181 goɗɗe ko machine-translated ummoraade e English.
+## UI e ɗemɗe keewɗe
 
-## Tintinooje
+Model ASR oo ko **ɗemngal Sapone tan**. Firo README e Colab UI ina huufna **ɗemɗe 183 ISO 639 Set 1** (`sh` ina yaltinaa).
 
-- Notebook dartoto hade transcription fuɗɗaade so GPU alaa.
-- Processing time ina fawii e juuteendi input, setting, e GPU mo Colab hokkata. E run arande, NeMo e model 1.23 GB ɗo ɓadi ina download-aa kadi.
-- Audio juutɗo ina process-aa e internal chunks, ɗum waɗi recognition ina waawi waylude e chunk boundaries.
+Engele (`en`) ko iwdi firo adanndi. Sapone (`ja`) ko firo ƴeewtaango, ina huutoree e `README.md`. Ɗemɗe 181 goɗɗe ɗee firaama e Engele.
 
-## Canonical source e generation
+## Tesko
+
+- Deftere ina daroo so GPU alaa.
+- Golle arandeere ina aawtoo NeMo e model (~1.29 GB).
+- Ojoo juutɗo ina peccitee e peeje nder mum.
+
+## Iwdi adanndi e cosgol
 
 Iwdiiji ɗi foti firteede:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ko synchronized canonical snapshot. Japanese ina jogii no reviewed translation e `locales/ja.json`, tee README snapshot mum ina copy-aa to root `README.md`.
+`locales/en.json` ko natal iwdi; `locales/ja.json` ko firo Sapone ƴeewtaango.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ko ko seerti e ordinary CI. Ordinary users e CI soklaa translation credentials.
+Toppitagol firo ina seerti e CI.
 
-## License
+## Yamiroore
 
-Notebook scaffolding e build/check scripts ko MIT licensed. Third Intelligence model redistribute-aaka ɗoo tee ko **Apache-2.0** laamii ɗum. Third-party dependencies ina joga licenses mum'en.
+Ndii mooftirde woni ko e les yamiroore MIT. Model Third Intelligence renndintaake ɗoo kadi ina woni e les **Apache-2.0**. Kuutorɗe goɗɗe ina njogii yamirooje mum en.

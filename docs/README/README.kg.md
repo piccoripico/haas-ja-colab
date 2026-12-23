@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Notebook ya Google Colab sambu na kusonika na texte audio mpi video ya Kiyapani na Third Intelligence **Haas-ja-v1.0**.
+Mukanda ya Google Colab samu na kusonika audio mpe video ya Japon ti **Haas-ja-v1.5** ya Third Intelligence.
 
-[![Kangula na Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kg.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_kg.ipynb)
 
-## Mambu yina yo lenda sala
+## Mambu ya mfunu
 
-- **Mpamba:** Ke salaka na GPU runtime ya mpamba ya Google Colab.
-- **ASR ya Kiyapani:** Ke sadilaka [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model ya pene-pene 0.6B parameters sambu na kuzaba ndinga ya Kiyapani.
-- **Nswalu:** Transcription lenda kusalama nswalu.
-- **Bilembo ya kusonika:** Model ke pesaka bilembo ya kusonika ya Kiyapani yina yo me banza.
-- **Timestamps mpi subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Kusala na bafile ya nda:** Audio mpi video file ya nda lenda mpi kusalama.
-- **Lusadisu ya Google Drive:** Upload bafile mbala mosi to tanga yo na Google Drive; output ZIP lenda kubumbama na Drive kana nge me zola.
-- **Baoutput mingi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, mpi ZIP.
+- **Ya ofele:** Ke salaka na GPU runtime ya ofele ya Google Colab.
+- **ASR ya Japon:** Ke sadilaka [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Mitindu ya kubasisa:** Soba na kati ya `intended` (ya ntete) mpe `verbatim`.
+- **Focus mode:** Tula 0.5–60 s audio ya ntubi mosi samu na kusonika yandi kaka.
+- **Dikisionere na nge mosi:** Kumisa ngolo bazina mpe bangogo ya tekiniki.
+- **Masini ya nswalu (ya kupona):** `USE_FAST_ENGINE` kele `False` na luyantiku; na Colab T4 compilation ya ntete ~2 minuta.
+- **Ntangu mpe subtitle:** `subtitle` ke salaka SRT; `none` ke katulaka ntangu.
+- **Bafishie ya nda:** Ke salaka mpe bafishie ya nda ya audio mpe video.
+- **Lusadisu ya Google Drive:** Tinda mbala mosi to tanga na Google Drive; ZIP lenda bumbama na Drive.
+- **Mabasi mingi:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest mpe ZIP.
 
 ## Mutindu ya kusadila
 
-1. Pona `INPUT_MODE` na **1. Settings** mpi soba settings ya nkaka kana yo kele mfunu.
+1. Pona `INPUT_MODE` na **1. Settings**.
 2. Pona **Runtime → Run all**.
-3. Kana `INPUT_MODE = "upload"`, pona bafile na **2. File selection / Google Drive mount**.
-4. Output ZIP ke download na yo mosi na nima ya processing.
+3. Ti `INPUT_MODE = "upload"`, pona bafishie na **2. File selection / Google Drive mount**.
+4. ZIP ke kulumuka yo mosi kana kisalu me mana.
 
-## Bamode ya timestamp
+## Mutindu ya kubasisa, focus mode mpe dikisionere
 
-- `none`: ata information ya ntangu ve.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ya ntete) kusonika ya pwelele; `verbatim` mutindu bo tubaka.
+- `USE_FAST_ENGINE`: kana `True`, ke kangulaka `haas_asr.fast.accelerate(model)` (`False` na luyantiku).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: bika mpamba samu na kutinda 0.5–60 s na kitini 2, to sonika nzila na MyDrive.
+- `CUSTOM_VOCABULARY`: sonika `Term=reading1,reading2; Term2=reading` (`=reading` ya kupona).
+
+## Mitindu ya ntangu
+
+- `none`: nsangu ya ntangu kele ve.
+- `subtitle`: SRT ti ntangu ya bandambu ya audio.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 ke sadilaka kaka TDT; CTC kele ve.
 
-## Bafile ya nda
+## Bafishie ya nda
 
-`CHUNK_SECONDS` ke kontrolaka ntangu ya internal chunk yina ke sadilama sambu na bafile ya nda. Ba value ya nene ke kitisaka boundaries mpi ke bumbaka context mingi, kansi inference konso ke kuma kilo mpi lenda kusadila GPU memory mingi. Ba value ya fioti ke salaka inference konso petepete kansi ke salaka boundaries mingi, yina lenda kubebisa recognition na pene ya bisika yina. Default kele mbote na ba kaso mingi.
+`CHUNK_SECONDS` ke yidikaka nda ya bitini. Ntalu ya luyantiku kele mbote mbala mingi.
 
-## UI ya kubalula
+## UI ya bandinga mingi
 
-ASR model yo mosi kele **kaka ya Kiyapani**. Kubalula ya README mpi Colab UI ke fukaka **183 active ISO 639 Set 1 languages** yonso (`sh` ya ntama kele ve).
+Model ya ASR kele **kaka samu na ndinga ya Japon**. Mbalula ya README mpe Colab UI ke tanga **bandinga 183 ya ISO 639 Set 1** (`sh` kele ve).
 
-Kizungu (`en`) kele canonical translation source. Kiyapani (`ja`) kele translation yina bo me tala mpi bo ke kopia yo na root ya repository bonso default `README.md`. README ya Kiyapani na root **ke sadilama ve** bonso source ya translation. Ba locale 181 ya nkaka ke balulama na machine na Kizungu.
+Kingelesi (`en`) kele nto ya ntete ya mbalula. Kijapon (`ja`) kele mbalula ya kutala mbote mpe kele `README.md`. Bandinga 181 ya nkaka me baluka katuka na Kingelesi.
 
-## Mambu ya kuyibuka
+## Mambu ya kuzaba
 
-- Notebook ke telema na ntwala ya transcription kana GPU kele ve.
-- Processing time ke landaka nda ya input, settings, mpi GPU yina Colab me pesa. Na run ya ntete, NeMo mpi model ya pene-pene 1.23 GB ke download mpi.
-- Audio ya nda ke salama na internal chunks, yo yina recognition lenda kubebisama na pene ya chunk boundaries.
+- Mukanda ke telama kana GPU kele ve.
+- Mbala ya ntete ke baka NeMo mpe model (~1.29 GB).
+- Audio ya nda ke salama na bitini na kati.
 
-## Canonical source mpi generation
+## Nto ya ntete mpe kusala
 
 Ba canonical source yina lenda kubalulama:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` kele synchronized canonical snapshot. Kiyapani ke bumbama bonso reviewed translation na `locales/ja.json`, mpi snapshot ya README na yo ke kopiama na root `README.md`.
+`locales/en.json` kele nto ya ntete; `locales/ja.json` kele mbalula ya Kijapon.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Maintenance ya translation kele ya kukabwana na CI ya kawaida. Ba user ya kawaida mpi CI ke lombaka translation credentials ve.
+Kulunda bambalula me kabwana na CI.
 
-## License
+## Nswa
 
-Notebook scaffolding mpi build/check scripts kele na license ya MIT. Third Intelligence model ke redistribuer ve awa mpi yo kele na nsi ya **Apache-2.0**. Ba dependency ya bantu ya nkaka ke bumbaka ba license na bo.
+Kisika yai ya mikanda kele na nsi ya nswa MIT. Model ya Third Intelligence ke kabulwaka ve awa diaka mpe yo kele na nsi ya **Apache-2.0**. Bisadilu ya nkaka kele na banswa na yo mosi.

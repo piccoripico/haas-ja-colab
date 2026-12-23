@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab-Notebook fir japanesch Audio a Video mat Third Intelligence **Haas-ja-v1.0** ze transkribéieren.
+Google Colab-Notizbuch fir d'Transkriptioun vu japaneschem Audio a Video mat **Haas-ja-v1.5** vun Third Intelligence.
 
-[![An Colab opmaachen](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_lb.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_lb.ipynb)
 
-## Funktiounen
+## Fonctiounen
 
-- **Gratis:** Leeft op der gratiser GPU-Runtime vu Google Colab.
-- **Japanesch ASR:** Benotzt [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), e Modell mat ongeféier 0,6B Parameteren fir japanesch Sproocherkennung.
-- **Séier:** D’Transkriptioun kann séier veraarbecht ginn.
-- **Interpunktioun:** De Modell gëtt geschaten japanesch Interpunktioun aus.
-- **Zäitstempelen an Ënnertitelen:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Veraarbechtung vu laange Fichieren:** Laang Audio- a Videofichiere kënnen och veraarbecht ginn.
-- **Google Drive-Ënnerstëtzung:** Luet Fichieren direkt erop oder liest se aus Google Drive; den Ausgabe-ZIP kann optional op Drive gespäichert ginn.
+- **Gratis:** Leeft op der gratis GPU-Laufzäit vu Google Colab.
+- **Japanesch ASR:** Benotzt [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B Parameteren) mat verbesserter Geräischresistenz a Punktatioun.
+- **Ausgabestiler:** Wiesselt tëscht `intended` (Standard) a `verbatim`.
+- **Fokusmodus:** Gitt e Referenzclip (0.5–60 s) vun engem Spriecher un, fir bei iwwerlappende Stëmmen op hien ze fokusséieren.
+- **Benotzerdefinéierte Vocabulaire:** Verstäerkt Nimm a Fachbegrëffer mat optionale Liesweisen.
+- **Optional séier Engine:** `USE_FAST_ENGINE` ass standardméisseg `False`; aktivéiert se fir laang oder Batch-Leef (~2 Minutten éischt Kompiléierung op Colab T4).
+- **Zäitstempelen an Ënnertitelen:** `subtitle` generéiert SRT mat ongeféiere Segmentgrenzen; `none` deaktivéiert d'Zäit.
+- **Laang Dateien:** Verschafft och laang Audio- a Videodateien.
+- **Google Drive-Ënnerstëtzung:** Direkt eroplueden oder aus Google Drive liesen; d'Ausgabe-ZIP kann op Drive gespäichert ginn.
 - **Méi Ausgaben:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest an ZIP.
 
 ## Benotzung
 
-1. Wielt `INPUT_MODE` ënner **1. Settings** a passt aner Astellungen un, wann néideg.
+1. Wielt `INPUT_MODE` an **1. Settings** a passt aner Astellungen un, wann néideg.
 2. Wielt **Runtime → Run all**.
-3. Mat `INPUT_MODE = "upload"` wielt Fichieren ënner **2. File selection / Google Drive mount**.
-4. Den Ausgabe-ZIP gëtt nom Veraarbechten automatesch erofgelueden.
+3. Mat `INPUT_MODE = "upload"`, wielt d'Dateien an **2. File selection / Google Drive mount**.
+4. D'Ausgabe-ZIP gëtt automatesch no der Verschaffung erofgelueden.
 
-## Zäitstempel-Modi
+## Ausgabestil, Fokusmodus a benotzerdefinéierte Vocabulaire
+
+- `OUTPUT_STYLE`: `intended` (Standard) liwwert propperen Text ouni Fëllwierder; `verbatim` transkribéiert wuertwiertlech.
+- `USE_FAST_ENGINE`: aktivéiert `haas_asr.fast.accelerate(model)` bei `True` (Standard `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: eidel loossen fir am Abschnitt 2 e Clip (0.5–60 s) eropzelueden, oder e Wee ënner MyDrive (oder absolut) uginn.
+- `CUSTOM_VOCABULARY`: gitt `Term=reading1,reading2; Term2=reading` an (Liesweise meeschtens a Kana; `=reading` ass optional).
+
+## Zäitstempelmodi
 
 - `none`: keng Zäitinformatioun.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `subtitle`: SRT mat ongeféieren Ufanks-/Ennzäite vu Segmenter (keng Wuert-Ausriichtung).
 
-## Decoder
+## Dekoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 benotzt nëmmen TDT; CTC ass net verfügbar.
 
-## Laang Fichieren
+## Laang Dateien
 
-`CHUNK_SECONDS` kontrolléiert d’intern Chunk-Dauer fir laang Fichieren. Méi grouss Wäerter reduzéieren d’Grenzen a behalen méi Kontext, maachen awer all inference méi schwéier a kënne méi GPU-Speicher benotzen. Méi kleng Wäerter maachen all inference méi liicht, erstellen awer méi Grenzen, wat d’Erkennung ronderëm dës Punkte beaflosse kann. De Standardwäert gëtt an de meeschte Fäll recommandéiert.
+`CHUNK_SECONDS` steiert d'Dauer vun den interne Stécker fir laang Dateien. De Standardwäert gëtt an de meeschte Fäll recommandéiert.
 
-## Lokaliséiert UI
+## Lokaliséiert Benotzeruewerfläch
 
-De ASR-Modell selwer ass **nëmme fir Japanesch**. D’Lokaliséierung vu README an der Colab-UI deckt **all 183 aktiv Sprooche vu ISO 639 Set 1** of (`sh` ass als veraltet ausgeschloss).
+De Modell ASR selwer ass **nëmme fir Japanesch**. D'Lokaliséierung vu README a Colab-UI deckt all **183 aktiv Sprooche vun ISO 639 Set 1** of (ouni dat veralteten `sh`).
 
-Englesch (`en`) ass déi kanonesch Iwwersetzungsquell. Japanesch (`ja`) ass eng iwwerpréift Iwwersetzung a gëtt an d’Wuerzel vum Repository kopéiert als Standard-`README.md`-Darstellung. Den japaneschen README an der Wuerzel gëtt **net** als Iwwersetzungsquell benotzt. Déi aner 181 Locale ginn maschinell aus dem Engleschen iwwersat.
+Englesch (`en`) ass déi kanonesch Iwwersetzungsquell. Japanesch (`ja`) ass eng iwwerpréift Iwwersetzung a gëtt als `README.md` kopéiert. Déi aner 181 Sprooche sinn aus dem Engleschen iwwersat.
 
-## Notizen
+## Hiwäiser
 
-- Den Notebook stoppt virun der Transkriptioun, wann kee GPU verfügbar ass.
-- D’Veraarbechtungszäit hänkt vun der Input-Längt, den Astellungen an dem GPU of, deen Colab zouweist. Beim éischte Run ginn och NeMo an de Modell vun ongeféier 1.23 GB erofgelueden.
-- Laangen Audio gëtt an internen Chunks veraarbecht, dofir kann d’Erkennung ronderëm Chunk-Grenze beaflosst ginn.
+- D'Notizbuch stoppt, wann keng GPU verfügbar ass.
+- Den éischte Laf luet NeMo an de Modell (~1.29 GB) erof.
+- Laangen Audio gëtt an interne Stécker verschafft, wat d'Erkennung un de Grenze beaflosse kann.
 
-## Kanonesch Quell a Generatioun
+## Kanonesch Quell a Generéierung
 
 Kanonesch iwwersetzbar Quellen:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ass de synchroniséierte kanonesche Snapshot. Japanesch gëtt als iwwerpréift Iwwersetzung an `locales/ja.json` ënnerhalen, an säin README-Snapshot gëtt an de Root-`README.md` kopéiert.
+`locales/en.json` ass de synchroniséierte kanonesche Snapshot. Japanesch gëtt a `locales/ja.json` gefleegt.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-D’Iwwersetzungsënnerhalt ass getrennt vum normale CI. Normal Benotzer a CI brauche keng Iwwersetzungs-Credentials.
+D'Fleeg vun den Iwwersetzungen ass getrennt vun der regulärer CI.
 
 ## Lizenz
 
-D’Notebook-Grondstruktur an d’Build/Check-Skripter stinn ënner der MIT-Lizenz. De Third Intelligence-Modell gëtt hei net nei verdeelt a steet ënner **Apache-2.0**. Drëtt-Partei-Ofhängegkeete behalen hir eege Lizenzen.
+Dëse Repository steet ënner der MIT-Lizenz. De Third Intelligence-Modell gëtt hei net weiderverdeelt an ënnerläit **Apache-2.0**. Ofhängegkeete vun Drëttubidder behalen hir eege Lizenzen.

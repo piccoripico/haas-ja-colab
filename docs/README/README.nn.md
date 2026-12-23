@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Google Colab-notatbok for transkribering av japansk lyd og video med Third Intelligence **Haas-ja-v1.0**.
+Google Colab-notatbok for transkribering av japansk lyd og video med **Haas-ja-v1.5** frå Third Intelligence.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_nn.ipynb)
 
 ## Funksjonar
 
-- **Gratis:** Kjører i Google Colabs gratis GPU-kjøretid.
-- **Japansk ASR:** Bruker [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), en modell med omtrent 0.6B parametere for japansk talegjenkjenning.
-- **Rask:** Transkribering kan behandles raskt.
-- **Tegnsetting:** Modellen gir estimert japansk tegnsetting.
-- **Tidsstempler og undertekster:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Behandling av lange filer:** Lange lyd- og videofiler kan også behandles.
-- **Google Drive-støtte:** Last opp filer direkte eller les dem fra Google Drive; utdata-ZIP kan valgfritt lagres på Drive.
-- **Flere utdataformater:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest og ZIP.
+- **Gratis:** Køyrer på Google Colab sitt gratis GPU-køyremiljø.
+- **Japansk ASR:** Bruker [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parametrar) med betre støytoleranse og teiknsetjing.
+- **Utdatastilar:** Byt mellom `intended` (standard) og `verbatim`.
+- **Fokusmodus:** Oppgje eit referanseklipp (0.5–60 s) av éin talar for å fokusere på vedkomande når stemmer overlappar.
+- **Eigendefinert ordliste:** Styrk namn og faguttrykk med valfrie lesemåtar.
+- **Valfri rask motor:** `USE_FAST_ENGINE` er `False` som standard; aktiver for lange eller bunkekøyringar (~2 minutt første kompilering på Colab T4).
+- **Tidsstempel og undertekstar:** `subtitle` genererer SRT med omtrentlege segmentgrenser; `none` slår av tidsmerking.
+- **Handsaming av lange filer:** Støttar òg lange lyd- og videofiler.
+- **Google Drive-støtte:** Last opp direkte eller les frå Google Drive; utdata-ZIP kan lagrast i Drive.
+- **Fleire utdata:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest og ZIP.
 
 ## Bruk
 
-1. Velg `INPUT_MODE` under **1. Settings** og juster andre innstillingar ved behov.
-2. Velg **Runtime → Run all**.
-3. Med `INPUT_MODE = "upload"` velger du filer under **2. File selection / Google Drive mount**.
-4. Utdata-ZIP lastes ned automatisk når behandlingen er ferdig.
+1. Vel `INPUT_MODE` i **1. Settings** og juster andre innstillingar ved behov.
+2. Vel **Runtime → Run all**.
+3. Med `INPUT_MODE = "upload"`, vel filer i **2. File selection / Google Drive mount**.
+4. Utdata-ZIP blir lasta ned automatisk etter fullført handsaming.
 
-## Tidsstempelmoduser
+## Utdatastil, fokusmodus og eigendefinert ordliste
 
-- `none`: ingen tidsinformasjon.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (standard) gjev rein tekst utan fyllord; `verbatim` transkriberer ordrett.
+- `USE_FAST_ENGINE`: aktiverer `haas_asr.fast.accelerate(model)` når `True` (`False` som standard).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: lat stå tomt for å laste opp 0.5–60 s i del 2, eller oppgje stig under MyDrive (eller absolutt stig).
+- `CUSTOM_VOCABULARY`: skriv inn `Term=reading1,reading2; Term2=reading` (lesemåtar vanlegvis i kana; `=reading` er valfritt).
 
-## Dekoder
+## Tidsstempelmodusar
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: inga tidsinformasjon.
+- `subtitle`: SRT med omtrentlege start-/sluttider for lydsegment (ikkje ordnivåjustering).
+
+## Dekodar
+
+Haas-ja-v1.5 bruker berre TDT; CTC er ikkje tilgjengeleg.
 
 ## Lange filer
 
-`CHUNK_SECONDS` styrer den interne chunkvarigheten for lange filer. Større verdier reduserer grenser og bevarer mer kontekst, men gjør hver inferens tyngre og kan øke GPU-minnebruken. Mindre verdier gjør hver inferens lettere, men skaper flere grenser, noe som kan påvirke gjenkjenningen rundt disse punktene. Standardverdien anbefales i de fleste tilfeller.
+`CHUNK_SECONDS` styrer lengda på interne segment for lange filer. Standardverdien er tilrådd i dei fleste tilfelle.
 
-## Lokalisert grensesnitt
+## Lokalisert brukargrensesnitt
 
-ASR-modellen i seg selv er **bare for japansk**. Lokaliseringen av README og Colab-grensesnittet dekker alle **183 aktive ISO 639 Set 1-språk** (utdaterte `sh` er ekskludert).
+Sjølve ASR-modellen er **berre for japansk**. Lokaliseringa av README og Colab-grensesnittet dekkjer alle **183 aktive språk i ISO 639 Set 1** (utan utgåtte `sh`).
 
-Engelsk (`en`) er den kanoniske omsetjingskjelda. Japansk (`ja`) er en gjennomgått omsetjing og kopieres til repository-roten som standardpresentasjonen `README.md`. Den japanske README-filen i roten brukes **ikke** som omsetjingskjelde. De øvrige 181 lokalene maskinomsetjast fra engelsk.
+Engelsk (`en`) er den kanoniske omsetjingskjelda. Japansk (`ja`) er ei gjennomgått omsetjing og blir kopiert som hovudfila `README.md`. Dei andre 181 språka er omsette frå engelsk.
 
 ## Merknader
 
-- Notatboken stopper før transkribering hvis en GPU ikke er tilgjengelig.
-- Behandlingstiden avhenger av inndatalengde, innstillingar og GPU-en som Colab tildeler. Første kjøring laster også ned NeMo og modellen på omtrent 1.23 GB.
-- Lang lyd behandles i interne chunks, så gjenkjenningen kan påvirkes rundt chunkgrenser.
+- Notatboka stoppar dersom ingen GPU er tilgjengeleg.
+- Første køyring lastar ned NeMo og modellen (~1.29 GB).
+- Lang lyd blir handsama i interne segment, noko som kan påverke gjenkjenninga ved grensene.
 
 ## Kanonisk kjelde og generering
 
-Kanoniske omsetjande kjelder:
+Kanoniske omsetjelege kjelder:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` er det synkroniserte kanoniske snapshotet. Japansk vedlikeholdes som gjennomgått omsetjing i `locales/ja.json`, og README-snapshotet kopieres til roten som `README.md`.
+`locales/en.json` er det synkroniserte kanoniske augeblikksbiletet. Japansk blir halde ved like i `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Oversettelsesvedlikehold er separat fra vanlig CI. Vanlige brukere og CI trenger ingen omsetjingslegitimasjon.
+Vedlikehald av omsetjingar er skilt frå vanleg CI.
 
 ## Lisens
 
-Notatbokstrukturen og build-/kontrollskriptene er MIT-lisensiert. Third Intelligence-modellen redistribueres ikke her og reguleres av **Apache-2.0**. Tredjepartsavhengigheter beholder sine egne lisenser.
+Dette arkivet er lisensiert under MIT-lisensen. Modellen frå Third Intelligence blir ikkje redistribuert her og er underlagd **Apache-2.0**. Tredjepartsavhengigheiter held på eigne lisensar.

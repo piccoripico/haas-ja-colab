@@ -1,15 +1,17 @@
 # Haas Japanese Colab
 
-Google Colab notebook for transcribing Japanese audio and video with Third Intelligence **Haas-ja-v1.0**.
+Google Colab notebook for transcribing Japanese audio and video with Third Intelligence **Haas-ja-v1.5**.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_en.ipynb)
 
 ## Features
 
 - **Free:** Runs on Google Colab's free GPU runtime.
-- **Japanese ASR:** Uses [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), an approximately 0.6B-parameter model for Japanese speech recognition.
-- **Fast:** Transcription can be processed quickly.
-- **Punctuation:** The model outputs estimated Japanese punctuation.
+- **Japanese ASR:** Uses [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5), an approximately 0.63B-parameter model for Japanese speech recognition with improved noise robustness and punctuation.
+- **Output styles:** Switch between `intended` (default, removes fillers and restarts) and `verbatim` (as spoken).
+- **Focus mode:** Optionally provide a 0.5–60 s reference clip of one speaker to focus on that speaker when voices overlap.
+- **Custom vocabulary:** Boost names and technical terms using optional readings.
+- **Optional fast inference engine:** `USE_FAST_ENGINE` is `False` by default; enable it for long or batch runs (first compilation takes about 2 minutes on Colab T4).
 - **Timestamps and subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
 - **Long-file processing:** Long audio and video files can also be processed.
 - **Google Drive support:** Upload files directly or read them from Google Drive; the output ZIP can optionally be saved to Drive.
@@ -22,6 +24,13 @@ Google Colab notebook for transcribing Japanese audio and video with Third Intel
 3. With `INPUT_MODE = "upload"`, choose files in **2. File selection / Google Drive mount**.
 4. The output ZIP is downloaded automatically after processing.
 
+## Output style, focus mode, and custom vocabulary
+
+- `OUTPUT_STYLE`: `intended` (default) produces clean text without fillers or restarts; `verbatim` transcribes everything as spoken.
+- `USE_FAST_ENGINE`: enables `haas_asr.fast.accelerate(model)` when `True` (`False` by default).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: when enabled, leave `FOCUS_SPEAKER_PATH` blank to upload a 0.5–60 s reference clip in section 2, or provide a path under MyDrive (or an absolute path).
+- `CUSTOM_VOCABULARY`: enter `Term=reading1,reading2; Term2=reading` (readings are usually kana; `=reading` may be omitted).
+
 ## Timestamp modes
 
 - `none`: no timing information.
@@ -29,7 +38,7 @@ Google Colab notebook for transcribing Japanese audio and video with Third Intel
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 uses TDT only; CTC is unavailable.
 
 ## Long files
 
@@ -39,12 +48,12 @@ Haas-ja-v1.0 uses TDT only; CTC is unavailable.
 
 The ASR model itself is **Japanese-only**. README and Colab UI localization covers all **183 active ISO 639 Set 1 languages** (deprecated `sh` excluded).
 
-English (`en`) is the canonical translation source. Japanese (`ja`) is a reviewed translation and is copied to the repository root as the default `README.md` presentation. The root Japanese README is **not** used as a translation source. The other 181 locales are machine-translated from English.
+English (`en`) is the canonical translation source. Japanese (`ja`) is a reviewed translation and is copied to the repository root as the default `README.md` presentation. The root Japanese README is **not** used as a translation source. The other 181 locales are translated from English.
 
 ## Notes
 
 - The notebook stops before transcription if a GPU is unavailable.
-- Processing time depends on input length, settings, and the GPU assigned by Colab. The first run also downloads NeMo and the approximately 1.23 GB model.
+- Processing time depends on input length, settings, and the GPU assigned by Colab. The first run also downloads NeMo and the approximately 1.29 GB model.
 - Long audio is processed in internal chunks, so recognition can be affected around chunk boundaries.
 
 ## Canonical source and generation
@@ -70,4 +79,4 @@ Translation maintenance is separate from ordinary CI. Ordinary users and CI do n
 
 ## License
 
-Notebook scaffolding and build/check scripts are MIT licensed. The Third Intelligence model is not redistributed here and is governed by **Apache-2.0**. Third-party dependencies retain their own licenses.
+This repository is licensed under the MIT License. The Third Intelligence model is not redistributed here and is governed by **Apache-2.0**. Third-party dependencies retain their own licenses.

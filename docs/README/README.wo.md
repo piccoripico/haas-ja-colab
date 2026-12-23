@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook ngir tekki audio ak video bu Japon ci mbind ak Third Intelligence **Haas-ja-v1.0**.
+Kayee Google Colab ngir bind audio ak wideo yu Sapone ak **Haas-ja-v1.5** bu Third Intelligence.
 
-[![Ubbi ci Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_wo.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_wo.ipynb)
 
-## Man-man yi
+## Màndarga yi
 
-- **Dara du fay:** Dafay dox ci GPU runtime bu Google Colab di joxe doomu xel.
-- **Japanese ASR:** Dafay jëfandikoo [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), model bu am lu tollu ci 0.6B parameters ngir Japanese speech recognition.
-- **Gaaw:** Mën nañu processing transcription bi ci gaaw.
-- **Punctuation:** Model bi dafay génne Japanese punctuation yu mu xalaat.
-- **Timestamps ak subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Processing file yu gudd:** Audio ak video files yu gudd itam mën nañu leen processing.
-- **Google Drive support:** Upload files ci saasi walla jàng leen ci Google Drive; output ZIP mën nañu ko denc ci Drive bu fekkee bëgg nañu.
-- **Outputs yu bari:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ak ZIP.
+- **Amul fay:** Dafay dox ci GPU runtime bu amul fay bu Google Colab.
+- **ASR Sapone:** Dafay jëfandikoo [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) bu gëna mëna dékku coow.
+- **Fasoŋi génne:** Tànnal ci diggante `intended` (bi njëkk) ak `verbatim`.
+- **Focus mode:** Joxe audio bu misaal (0.5–60 s) bu kenn ku wax ngir bind moom rekk su ay baat jaxasoo.
+- **Baatukaay bu kenn:** Dooleel tur yi ak baati xarala yi.
+- **Masin bu gaaw (tànn):** `USE_FAST_ENGINE` dafay `False` ci ndoorte; ci Colab T4 compilation bu njëkk ~2 simili.
+- **Waxtu ak subtitles:** `subtitle` dafay sos SRT; `none` dafay tëj waxtu.
+- **Dencukaay yu gudd:** Dafay liggéey ak dencukaay yu gudd yu audio ak wideo.
+- **Ndimbalu Google Drive:** Yeb ci saa si walla jàng ci Google Drive; ZIP mën na dencu ci Drive.
+- **Génne yu bare:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ak ZIP.
 
-## Jëfandikoo
+## Ni ñu koy jëfandikoo
 
-1. Tànn `INPUT_MODE` ci **1. Settings** te soppi yeneen settings su ko soxlaa.
-2. Tànn **Runtime → Run all**.
-3. Bu `INPUT_MODE = "upload"`, tànn files ci **2. File selection / Google Drive mount**.
-4. Output ZIP bi dina download boppam gannaaw processing bi jeexee.
+1. Tànnal `INPUT_MODE` ci **1. Settings** te soppi yeneen parameetar yi su laajee.
+2. Tànnal **Runtime → Run all**.
+3. Ak `INPUT_MODE = "upload"`, tànnal dencukaay yi ci **2. File selection / Google Drive mount**.
+4. ZIP bi dina wàcc boppam su liggéey bi jeexee.
 
-## Timestamp modes
+## Fasoŋu génne, focus mode ak baatukaay bu kenn
 
-- `none`: amul timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (bi njëkk) mbind mu set; `verbatim` baat ci baat.
+- `USE_FAST_ENGINE`: su doonee `True`, dafay ubbi `haas_asr.fast.accelerate(model)` (`False` ci ndoorte).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: bàyyi ko muy weex ngir yeb 0.5–60 s ci xaaj 2, walla joxe yoon ci MyDrive.
+- `CUSTOM_VOCABULARY`: bindal `Term=reading1,reading2; Term2=reading` (jàng mi li ci gëna bare ci kana la; `=reading` tànn la).
+
+## Fasoŋi waxtu
+
+- `none`: amul xibaaru waxtu.
+- `subtitle`: SRT ak waxtuy tàmbali/jeex yu xaaj yi (du ci baat bu nekk).
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 dafay jëfandikoo TDT rekk; CTC amul.
 
-## Files yu gudd
+## Dencukaay yu gudd
 
-`CHUNK_SECONDS` moo di saytu internal chunk duration bi ñuy jëfandikoo ci files yu gudd. Values yu mag dañuy wàññi boundaries te denc context bu bari, waaye inference bu nekk dina gëna diis te mën na yokk GPU memory usage. Values yu ndaw dañuy yombal inference bu nekk waaye dañuy sos boundaries yu bari, loolu mën na laal recognition ci wet yooyu. Default bi lañu gëna digle ci lu ëpp.
+`CHUNK_SECONDS` dafay saytu guddaayu xaaj yi ci biir. Lim bu njëkk bi moo gën ci lu bare.
 
-## UI bu lokalize
+## UI bu ay làkk yu bare
 
-ASR model bi boppam **Japanese-only** la. Localization README ak Colab UI dafay couvré lépp **183 active ISO 639 Set 1 languages** (deprecated `sh` du ci).
+Model bu ASR boppam **làkku Sapone rekk** la. Tekkib README ak Colab UI dafay dajale **183 làkk yi dox ci ISO 639 Set 1** (`sh` bokkul).
 
-English (`en`) mooy canonical translation source. Japanese (`ja`) mooy reviewed translation te ñu copy ko ci repository root ngir mu doon default `README.md` presentation. Root Japanese README **du** translation source. 181 locales yi des ñu ngi leen machine-translated ci English.
+Àngale (`en`) mooy cosaanu tekki bi. Sapone (`ja`) mooy tekki bi ñu seetaat te def ko `README.md`. Yeneen 181 làkk yi ñu ngi leen tekki jóge ci Àngale.
 
-## Kàddu yu am solo
+## Xelal yi
 
-- Notebook bi dina taxaw bala transcription su GPU amul.
-- Processing time mi aju na ci guddaayu input, settings, ak GPU bi Colab joxe. Ci run bu njëkk, NeMo ak model bi tollu ci 1.23 GB itam ñu ngi leen download.
-- Long audio ñu ngi ko processing ci internal chunks, kon recognition mën na am jafe-jafe ci chunk boundaries.
+- Kayee bi dina taxaw su GPU amul.
+- Yoon bu njëkk bi dafay wàcce NeMo ak model bi (~1.29 GB).
+- Audio bu gudd ci ay xaaj lañu koy liggéeye.
 
-## Canonical source ak generation
+## Cosaan ak sos
 
 Gongikuwaay yu sax yi ñu man a tekki:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` mooy synchronized canonical snapshot. Japanese ñu ngi ko denc ni reviewed translation ci `locales/ja.json`, te README snapshotam ñu ngi ko copy ci root `README.md`.
+`locales/en.json` mooy cosaan; `locales/ja.json` mooy tekki Sapone bi ñu seetaat.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance wuute na ak ordinary CI. Ordinary users ak CI soxlawuñu translation credentials.
+Toppatoo tekki yi dafay wuute ak CI bi.
 
 ## License
 
-Notebook scaffolding ak build/check scripts ñu ngi ci MIT licensed. Third Intelligence model bi ñu ko dul redistribute fii, te **Apache-2.0** moo koy saytu. Third-party dependencies dañuy denc seen licenses.
+Dencukaay bii mu ngi ci ron yoonu MIT. Model bu Third Intelligence duñu ko séddalewaat fii te mu ngi ci ron **Apache-2.0**. Yeneen jumtukaay yi dañuy bàyyi seen yoonu bopp.

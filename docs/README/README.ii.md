@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook ꋋꂷ Third Intelligence **Haas-ja-v1.0** ꌌ ꏣꀯꉙꑵꌠ ꌋꆀ ꃅꇭꁱꂷꄻꊿ ꄻꌠꉬ。
+Google Colab ꁧꌠꁮ Third Intelligence **Haas-ja-v1.5** ꌠꈁꉾꉌꇩꑴ audio ꆈ video ꁧꌠꅪ.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ii.ipynb)
 
-## ꐨꌠ
+## ꀋꇁꃅꑌ
 
-- **ꎆꃀꀋꐥ:** Google Colab ꆹꎆꃀꀋꐥꌠ GPU runtime ꇬꄻꉆ。
-- **ꏣꀯꉙ ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) ꌌꄻ，ꋋꆹ ꏣꀯꉙꑵꌠ ꁱꂷꄻꊿꂷꄻꌠ 0.6B-parameter ꈎꏅ model ꉬ。
-- **ꏦꄻꀘ:** transcription ꆹꃅꈎꃅꄻꉆ。
-- **ꁱꂷꏦꌠ:** model ꆹꏣꀯꉙꁱꂷꇬꏦꌠꌌ ꄻꐛꅹ ꄻꎼꌠꄉꅐ。
-- **Timestamps ꌋꆀ subtitles:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **ꅉꀕꃅꀕꌠ ꄻꊿ:** ꉙꑵꌠ ꌋꆀ ꃅꇭꅉꀕꃅꀕꌠꑌ ꄻꉆ。
-- **Google Drive ꐨꌠ:** ꅉꀕꌠꆹꋍꄷꅐꄉ upload ꄻꉆ，ꄷꀋꁧ Google Drive ꇬꐥꌠ ꊭꏓꄻꉆ；output ZIP ꑌ Drive ꇬꃅꄉ save ꄻꉆ。
-- **Output ꈎꏅ:** TXT、Markdown、JSON、CSV、XLSX、SRT、manifest ꌋꆀ ZIP。
+- **ꁧꌤꀊꄸ:** Google Colab GPU runtime ꇁꃀꅪ.
+- **ꉾꉌꇩꑴ ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters).
+- **Output styles:** `intended` (ꀉꅪꈁ) ꆈ `verbatim`.
+- **Focus mode:** 0.5–60 s reference audio ꌠꋍꇁ.
+- **Custom vocabulary:** ꑴꌠꆈ technical terms readings ꇁꅪ.
+- **Fast engine (optional):** `USE_FAST_ENGINE` `False` ꀉꅪ; Colab T4 ~2 min first compilation.
+- **Timestamps ꆈ subtitles:** `subtitle` SRT; `none` timing ꀊꅪ.
+- **Long files:** Long audio ꆈ video files ꇁꅪ.
+- **Google Drive:** Direct upload ꀊꉐ Google Drive; ZIP Drive ꇁꅪ.
+- **Outputs:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
 
-## ꄻꊿꎭꌠ
+## ꈁꐨꇁꅪ
 
-1. **1. Settings** ꇬ `INPUT_MODE` ꎹ，ꀋꄻꀋꉆꌠ setting ꑌꏦꌠꄻ。
-2. **Runtime → Run all** ꎹ。
-3. `INPUT_MODE = "upload"` ꄻꄉ，**2. File selection / Google Drive mount** ꇬꅉꀕꎹ。
-4. ꄻꊿꆏ output ZIP ꆹꋍꄷꅐꄉ download ꄻ。
+1. **1. Settings** ꇁ `INPUT_MODE` ꐨꅪ.
+2. **Runtime → Run all** ꐨꅪ.
+3. `INPUT_MODE = "upload"` ꆈ **2. File selection / Google Drive mount** ꇁ files ꐨꅪ.
+4. ZIP ꀉꅪ download ꅪ.
 
-## Timestamp mode
+## Output style, focus mode, ꆈ custom vocabulary
 
-- `none`: timing information ꀋꐥ。
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ꀉꅪꈁ) / `verbatim`.
+- `USE_FAST_ENGINE`: `True` ꆈ `haas_asr.fast.accelerate(model)` (`False` ꀉꅪ).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: section 2 upload (0.5–60 s) ꀊꉐ MyDrive path.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` (`=reading` ꐥꃅ).
+
+## Timestamp modes
+
+- `none`: timing ꀊꅪ.
+- `subtitle`: chunk SRT.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 TDT ꋍꇁ; CTC ꀊꅪ.
 
-## ꅉꀕꃅꀕꌠ
+## ꍅꁧꏓ
 
-`CHUNK_SECONDS` ꆹ ꅉꀕꃅꀕꌠ internal chunk ꍈꇬꈎꏅꌠ control ꄻ。Value ꃅꀕꌠꆹ boundary ꀋꇈꃅꄻꄉ context ꈎꏅꃅꃅꄻ，ꀋꁧ inference ꋍꂷꆹ ꃅꀕꄉ GPU memory ꑌꈎꏅꃅꄻꉆ。Value ꇬꀋꇈꌠꆹ inference ꉬꇮꃅꄻ，ꀋꁧ boundary ꈎꏅꃅꄻꅹ ꄷꀋꁧ recognition ꌠꇬꐛꀋꉆꐨꐥ。ꈎꏅꌠꇬ default ꌌꄻꌠꃅꐥ。
+`CHUNK_SECONDS` chunk duration ꇁꅪ.
 
-## ꉙꑵ UI
+## ꅪꋪꏓ UI
 
-ASR model ꋍꂷꆹ **ꏣꀯꉙꑵꌠꌌꄻꌠ** ꉬ。README ꌋꆀ Colab UI localization ꆹ **183 active ISO 639 Set 1 languages** ꐯꇯꄻ (`sh` deprecated ꌠ ꀋꐥ)。
+ASR model **ꉾꉌꇩꑴꋍꇁ**. README ꆈ Colab UI **183 active ISO 639 Set 1** (`sh` ꌐꅉ).
 
-English (`en`) ꆹ canonical translation source ꉬ。Japanese (`ja`) ꆹ reviewed translation ꉬ，repository root ꇬ default `README.md` ꃅꄉ copy ꄻ。Root Japanese README ꆹ translation source **ꀋꉬ**。ꉙꑵꆏꁏ 181 locale ꆹ English ꄉ machine-translated ꄻ。
+English (`en`) canonical source; Japanese (`ja`) reviewed (`README.md`); 181 locales translated from English.
 
-## ꃅꄷꌠ
+## ꌠꁮꇁ
 
-- GPU ꀋꐥꄉ notebook ꆹ transcription ꄻꀋꇁꌠꇬ stop ꄻ。
-- Processing time ꆹ input ꃅꀕꌠ、settings ꌋꆀ Colab GPU ꐨꅿꄉꁏꀕ。ꄻꊿꋍꑍꁢ NeMo ꌋꆀ 1.23 GB ꈎꏅ model ꆹ download ꄻ。
-- ꉙꑵꃅꀕꌠꆹ internal chunk ꌌꄻꅹ chunk boundaries ꄷꀋꁧ recognition ꐛꀋꉆꐨꐥ。
+- GPU ꀊꅪꆈ notebook ꀊꅪ.
+- First run NeMo ꆈ ~1.29 GB model download.
+- Long audio chunks ꇁꅪ.
 
-## Canonical source ꌋꆀ generation
+## Canonical source ꆈ generation
 
 ꁱꂷꄻꐨꌠꌋꆀꊭꏦꄻꉆꌠꄉꇬ:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ꆹ synchronized canonical snapshot ꉬ。Japanese ꆹ `locales/ja.json` ꇬ reviewed translation ꃅꄉꃅꐥ，ꋌꅿ README snapshot ꆹ root `README.md` ꇬ copy ꄻ。
+`locales/en.json` canonical; `locales/ja.json` reviewed Japanese.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ꆹ ordinary CI ꌋꆀꏭꏮꀋꌠꉬ。Ordinary user ꌋꆀ CI ꆹ translation credentials ꀋꑌꌠꑴꌦ。
+Translation maintenance separated from CI.
 
 ## License
 
-Notebook scaffolding ꌋꆀ build/check scripts ꆹ MIT licensed ꉬ。Third Intelligence model ꆹ ꅉꋋꇬ redistributed ꀋꄻ，**Apache-2.0** ꌌꄻ。Third-party dependencies ꆹ ꋍꍂꋍꍂꅿ license ꌌꄻ。
+ꆈꀊ repository MIT License ꅪ. Third Intelligence model ꀊꌋꅪ, **Apache-2.0** ꅪ. ꀋꌋ dependencies ꌠꅪ license.

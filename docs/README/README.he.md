@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-מחברת Google Colab לתמלול קובצי שמע ווידאו ביפנית באמצעות Third Intelligence **Haas-ja-v1.0**.
+מחברת Google Colab לתמלול אודיו ווידאו ביפנית עם **Haas-ja-v1.5** של Third Intelligence.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_he.ipynb)
 
 ## תכונות
 
-- **חינם:** يعمل على بيئة GPU الחינםة في Google Colab.
-- **ASR لليابانية:** يستخدم [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0)، وهو نموذج بحوالي 0.6B معلمة للتعرّف على الكلام الياباني.
-- **מהיר:** يمكن معالجة النسخ بسرعة.
-- **פיסוק:** ينتج النموذج علامات ترقيم يابانية مقدّرة.
-- **חותמות זמן וכתוביות:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **עיבוד קבצים ארוכים:** يمكن أيضًا معالجة ملفات الصوت والفيديو الطويلة.
-- **תמיכה ב-Google Drive:** ارفع الملفات مباشرة أو اقرأها من Google Drive؛ ويمكن حفظ ملف ZIP الناتج في Drive اختياريًا.
-- **פלטים מרובים:** TXT وMarkdown وJSON وCSV وXLSX وSRT وmanifest وZIP.
+- **חינמי:** פועל בסביבת ה-GPU החינמית של Google Colab.
+- **ASR ליפנית:** משתמש ב-[`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B פרמטרים) עם עמידות משופרת לרעש ופיסוק משופר.
+- **סגנונות פלט:** מעבר בין `intended` (ברירת מחדל) ל-`verbatim`.
+- **מצב מיקוד:** ספקו קטע ייחוס בן 0.5–60 שניות של דובר אחד כדי להתמקד בו בעת חפיפת קולות.
+- **אוצר מילים מותאם אישית:** חיזוק שמות ומונחים טכניים באמצעות קריאות אופציונליות.
+- **מנוע מהיר אופציונלי:** `USE_FAST_ENGINE` כבוי כברירת מחדל (`False`); הפעילו לעיבוד ארוך או אצווה (~2 דקות להידור ראשון ב-Colab T4).
+- **חותמות זמן וכתוביות:** `subtitle` מייצר SRT עם גבולות מקטעים משוערים; `none` מבטל תזמון.
+- **עיבוד קבצים ארוכים:** תומך גם בקובצי אודיו ווידאו ארוכים.
+- **תמיכה ב-Google Drive:** העלאה ישירה או קריאה מ-Google Drive; ניתן לשמור את קובץ ה-ZIP ב-Drive.
+- **פורמטים מרובים:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ו-ZIP.
 
-## שימוש
+## אופן השימוש
 
-1. اختر `INPUT_MODE` في **1. Settings** واضبط الإعدادات الأخرى عند الحاجة.
-2. اختر **Runtime → Run all**.
-3. عند `INPUT_MODE = "upload"`، اختر الملفات في **2. File selection / Google Drive mount**.
-4. يتم تنزيل ملف ZIP الناتج تلقائيًا بعد انتهاء المعالجة.
+1. בחרו `INPUT_MODE` בסעיף **1. Settings** והתאימו הגדרות אחרות לפי הצורך.
+2. בחרו **Runtime → Run all**.
+3. כאשר `INPUT_MODE = "upload"`, בחרו קבצים בסעיף **2. File selection / Google Drive mount**.
+4. קובץ ה-ZIP יורד אוטומטית בסיום העיבוד.
+
+## סגנון פלט, מצב מיקוד ואוצר מילים מותאם אישית
+
+- `OUTPUT_STYLE`: `intended` (ברירת מחדל) מפיק טקסט נקי ללא מילות מילוי; `verbatim` מתמלל מילה במילה.
+- `USE_FAST_ENGINE`: מפעיל את `haas_asr.fast.accelerate(model)` כאשר ערכו `True` (`False` כברירת מחדל).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: השאירו ריק להעלאת קטע (0.5–60 שניות) בסעיף 2, או ספקו נתיב ב-MyDrive (או נתיב מוחלט).
+- `CUSTOM_VOCABULARY`: הזינו `Term=reading1,reading2; Term2=reading` (הקריאות בדרך כלל בקאנה; ניתן להשמיט `=reading`).
 
 ## מצבי חותמות זמן
 
-- `none`: بدون معلومات زمنية.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `none`: ללא מידע תזמון.
+- `subtitle`: קובץ SRT עם זמני התחלה/סיום משוערים של מקטעים (לא יישור ברמת מילה).
 
 ## מפענח
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 משתמש ב-TDT בלבד; CTC אינו זמין.
 
 ## קבצים ארוכים
 
-يتحكم `CHUNK_SECONDS` في مدة الجزء الداخلي المستخدمة للملفات الطويلة. تقلل القيم الأكبر عدد الحدود وتحافظ على سياق أكبر، لكنها تجعل كل استدلال أثقل وقد تزيد استخدام ذاكرة GPU. تجعل القيم الأصغر كل استدلال أخف لكنها تنشئ حدودًا أكثر، مما قد يؤثر في التعرّف حول تلك النقاط. يوصى بالقيمة الافتراضية في معظم الحالات.
+`CHUNK_SECONDS` שולט במשך המקטעים הפנימיים עבור קבצים ארוכים. ברוב המקרים מומלץ להשאיר את ערך ברירת המחדל.
 
-## ממשק מותאם
+## ממשק משתמש מתורגם
 
-نموذج ASR نفسه **مخصص لليابانية فقط**. تغطي ترجمة README وواجهة Colab جميع **اللغات النشطة الـ183 في ISO 639 Set 1** (مع استبعاد `sh` المهجورة).
+מודל ה-ASR עצמו מיועד **ליפנית בלבד**. תרגום ה-README וממשק Colab מכסה את כל **183 השפות הפעילות ב-ISO 639 Set 1** (למעט `sh` שהוצאה משימוש).
 
-الإنجليزية (`en`) هي مصدر الترجمة القانوني. اليابانية (`ja`) ترجمة مراجعة وتُنسخ إلى جذر المستودع كعرض `README.md` الافتراضي. ملف README الياباني في الجذر **لا** يُستخدم كمصدر للترجمة. تتم ترجمة اللغات الـ181 الأخرى آليًا من الإنجليزية.
+אנגלית (`en`) היא מקור התרגום הקנוני. יפנית (`ja`) היא תרגום מבוקר ומועתקת לשורש כ-`README.md`. יתר 181 השפות מתורגמות מאנגלית.
 
 ## הערות
 
-- يتوقف الدفتر قبل النسخ إذا لم تكن GPU متاحة.
-- يعتمد وقت المعالجة على طول الإدخال والإعدادات وGPU التي يخصصها Colab. كما يقوم التشغيل الأول بتنزيل NeMo والنموذج بحجم يقارب 1.23 GB.
-- تتم معالجة الصوت الطويل في أجزاء داخلية، لذلك قد يتأثر التعرّف قرب حدود الأجزاء.
+- המחברת נעצרת אם אין GPU זמין.
+- ההרצה הראשונה מורידה את NeMo ואת המודל (~1.29 GB).
+- אודיו ארוך מעובד במקטעים פנימיים, מה שעלול להשפיע על הזיהוי בגבולות.
 
-## מקור קנוני ויצירה
+## מקור קנוני והפקה
 
-المصادر القانونية القابلة للترجمة:
+מקורות קנוניים לתרגום:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` هو snapshot القانوني المتزامن. تتم صيانة اليابانية كترجمة مراجعة في `locales/ja.json`، وتُنسخ لقطة README الخاصة بها إلى الجذر باسم `README.md`.
+`locales/en.json` הוא העותק הקנוני המסונכרן. יפנית מתוחזקת ב-`locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-صيانة الترجمات منفصلة عن CI العادي. لا يحتاج المستخدمون العاديون ولا CI إلى بيانات اعتماد للترجمة.
+תחזוקת התרגומים מופרדת מ-CI רגיל.
 
 ## רישיון
 
-هيكل الدفتر ونصوص build/check مرخّصة بموجب MIT. لا تتم إعادة توزيع نموذج Third Intelligence هنا ويخضع لـ **Apache-2.0**. تحتفظ تبعيات الأطراف الثالثة بتراخيصها الخاصة.
+מאגר זה מופץ תחת רישיון MIT. המודל של Third Intelligence אינו מופץ כאן מחדש וכפוף לרישיון **Apache-2.0**. תלויות צד שלישי שומרות על הרישיונות שלהן.

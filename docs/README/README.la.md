@@ -1,51 +1,60 @@
 # Haas Japanese Colab
 
-Commentarium Google Colab ad sonum et imagines moventes Iaponicas transcribendas cum Third Intelligence **Haas-ja-v1.0**.
+Libellus Google Colab ad sonum et imaginem Iaponicam transcribendam cum **Haas-ja-v1.5** societatis Third Intelligence.
 
-[![Aperi in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_la.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_la.ipynb)
 
 ## Proprietates
 
-- **Gratis:** In gratuito GPU runtime Google Colab currit.
-- **ASR Iaponicum:** Utitur [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), exemplo circiter 0.6B parametrorum ad sermonem Iaponicum agnoscendum.
-- **Celer:** Transscriptio celeriter tractari potest.
-- **Interpunctio:** Exemplum interpunctuationem Iaponicam aestimatam producit.
-- **Notae temporis et subtituli:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Tractatio fasciculorum longorum:** Fasciculi sonori et video longi quoque tractari possunt.
-- **Google Drive adiumentum:** Fasciculos directe mitte aut eos ex Google Drive lege; ZIP exitus pro arbitrio in Drive servari potest.
-- **Exitus multiplices:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, et ZIP.
+- **Gratuitus:** In ambiente GPU gratuito Google Colab currit.
+- **ASR Iaponica:** Utitur [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parametris) cum meliore tolerantia strepitus et interpunctione.
+- **Styli exitus:** Muta inter `intended` (praedefinitum) et `verbatim`.
+- **Modus intentionis:** Praebe fragmentum referentiae 0.5–60 s unius oratoris ut in eum intendatur cum voces miscentur.
+- **Vocabularium proprium:** Confirma nomina et terminos technicos cum lectionibus optionalibus.
+- **Machina celerrima optionalis:** `USE_FAST_ENGINE` praedefinito `False` est; aperi pro operibus longis vel multis (~2 minutae primae compilationi in Colab T4).
+- **Notae temporis et subtituli:** `subtitle` SRT cum finibus approximatis segmentorum generat; `none` tempus removet.
+- **Fasciculi longi:** Etiam fasciculos longos soni et imaginis tractat.
+- **Auxilium Google Drive:** Directe impone vel ex Google Drive lege; ZIP exitus in Drive servari potest.
+- **Plures exitus:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest et ZIP.
 
 ## Usus
 
-1. Elige `INPUT_MODE` in **1. Configurationes** et alias configurationes, si opus est, compone.
+1. Elige `INPUT_MODE` in **1. Settings** et alias optiones accommoda si opus est.
 2. Elige **Runtime → Run all**.
-3. Cum `INPUT_MODE = "upload"`, fasciculos in **2. Electio fasciculorum / coniunctio Google Drive** elige.
-4. ZIP exitus post tractationem perfectam automatice deponitur.
+3. Cum `INPUT_MODE = "upload"`, elige fasciculos in **2. File selection / Google Drive mount**.
+4. Archivum ZIP exitus automatice post finem deponitur.
+
+## Stylus exitus, modus intentionis et vocabularium proprium
+
+- `OUTPUT_STYLE`: `intended` (praedefinitum) textum purum sine verbis supervacaneis reddit; `verbatim` ad litteram transcribit.
+- `USE_FAST_ENGINE`: aperit `haas_asr.fast.accelerate(model)` cum `True` est (`False` praedefinito).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: vacuum relinque ad imponendum 0.5–60 s in sectione 2 vel viam sub MyDrive (aut absolutam) indica.
+- `CUSTOM_VOCABULARY`: inscribe `Term=reading1,reading2; Term2=reading` (lectiones plerumque in kana; `=reading` omitti potest).
 
 ## Modi notarum temporis
 
 - `none`: nulla informatio temporis.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `subtitle`: SRT cum temporibus approximatis initii/finis segmentorum (non per verbum).
 
 ## Decodificator
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 solo TDT utitur; CTC non adest.
 
 ## Fasciculi longi
 
-`CHUNK_SECONDS` durationem partium internarum pro fasciculis longis regit. Valores maiores fines partium minuunt et plus contextus servant, sed unaquaeque inferentia gravior est et plus memoriae GPU uti potest. Valores minores inferentiam leviorem faciunt sed plures fines creant, qui agnitionem circa eos locos afficere possunt. Valor praedefinitus in plurimis casibus commendatur.
+`CHUNK_SECONDS` durationem segmentorum internorum pro fasciculis longis regit. Valor praedefinitus plerumque commendatur.
 
-## Interfacies localizata
+## Interfacies localisata
 
-Exemplum ASR ipsum **solum Iaponicum** est. Localizatio README et interfaciei Colab omnes **183 linguas activas ISO 639 Set 1** complectitur (`sh` obsoleta exclusa).
+Exemplar ASR ipsum **soli linguae Iaponicae** destinatum est. Localisatio README et interfaciei Colab omnes **183 linguas activas ISO 639 Set 1** (`sh` exclusa) complectitur.
 
-Anglica (`en`) est fons translationis canonicus. Iaponica (`ja`) est translatio recognita et ad radicem repositorii ut praesentatio praedefinita `README.md` copiatur. README Iaponicum radicis **non** ut fons translationis adhibetur. Reliquae 181 locales machinaliter ex Anglica transferuntur.
+Anglica (`en`) fons canonicus translationis est. Iaponica (`ja`) translatio recognita est et ut `README.md` principalis exscribitur. Ceterae 181 linguae ex Anglica translatae sunt.
 
 ## Notae
 
-- Commentarium ante transcriptionem subsistit si GPU praesto non est.
-- Tempus tractationis a longitudine input, configurationibus, et GPU a Colab assignata pendet. Prima executio etiam NeMo et exemplum circiter 1.23 GB deponit.
-- Sonus longus in partes internas tractatur, itaque agnitio circa fines partium affici potest.
+- Libellus sistit si GPU non adest.
+- Primus cursus NeMo et exemplar (~1.29 GB) deponit.
+- Sonus longus in segmentis internis tractatur, quod agnitionem ad fines afficere potest.
 
 ## Fons canonicus et generatio
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` est imago canonica synchronizata. Iaponica ut translatio recognita in `locales/ja.json` conservatur, eiusque imago README ad radicem `README.md` copiatur.
+`locales/en.json` exemplar canonicum synchronizatum est. Iaponica in `locales/ja.json` servatur.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Conservatio translationum a CI ordinaria separata est. Usoribus ordinariis et CI documenta secreta translationis non opus sunt.
+Cura translationum a CI ordinario separata est.
 
 ## Licentia
 
-Structura commentarii et scripta build/check licentia MIT reguntur. Exemplum Third Intelligence hic non redistribuitur et **Apache-2.0** regitur. Dependentiae tertiarum partium suas licentias servant.
+Hoc repositorium sub licentia MIT est. Exemplar Third Intelligence hic non redistribuitur et sub **Apache-2.0** regitur. Aliae dependentiae suas licentias retinent.

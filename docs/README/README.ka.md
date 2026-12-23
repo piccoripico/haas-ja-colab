@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Third Intelligence **Haas-ja-v1.0** ilə yapon audio və video fayllarını transkripsiya etmək üçün Google Colab-ის ნოუთბუქი.
+Google Colab ბლოკნოტი იაპონური აუდიოსა და ვიდეოს ტრანსკრიფციისთვის Third Intelligence-ის **Haas-ja-v1.5** მოდელით.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ka.ipynb)
 
-## შესაძლებლობები
+## ფუნქციები
 
-- **უფასო:** Google Colab-ın pulsuz GPU mühitində işləyir.
-- **Yapon ASR:** Yapon nitqinin tanınması üçün təxminən 0.6B parametrli [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) modelindən istifadə edir.
-- **სწრაფი:** Transkripsiya sürətlə emal edilə bilər.
-- **პუნქტუაცია:** Model təxmini yapon durğu işarələri çıxarır.
-- **დროის ნიშნები და სუბტიტრები:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **გრძელი ფაილების დამუშავება:** Uzun audio və video faylları da emal edilə bilər.
-- **Google Drive მხარდაჭერა:** Faylları birbaşa yükləyin və ya Google Drive-dan oxuyun; çıxış ZIP-i istəyə görə Drive-a saxlanıla bilər.
-- **Çoxsaylı çıxışlar:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest və ZIP.
+- **უფასო:** მუშაობს Google Colab-ის უფასო GPU გარემოში.
+- **იაპონური ASR:** იყენებს [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B პარამეტრი) გაუმჯობესებული ხმაურგამძლეობითა და პუნქტუაციით.
+- **გამოტანის სტილები:** გადართეთ `intended` (ნაგულისხმევი) და `verbatim` შორის.
+- **ფოკუსის რეჟიმი:** მიუთითეთ ერთი სპიკერის 0.5–60 წმ საცნობარო ჩანაწერი ხმების გადაფარვისას მასზე ფოკუსირებისთვის.
+- **მომხმარებლის ლექსიკონი:** გააძლიერეთ სახელებისა და ტექნიკური ტერმინების ამოცნობა არჩევითი წაკითხვებით.
+- **არჩევითი სწრაფი ძრავა:** `USE_FAST_ENGINE` ნაგულისხმევად `False`-ია; ჩართეთ გრძელი ან ჯგუფური გაშვებებისთვის (~2 წუთი პირველი კომპილაცია Colab T4-ზე).
+- **დროის ნიშნულები და სუბტიტრები:** `subtitle` ქმნის SRT-ს სეგმენტების მიახლოებითი საზღვრებით; `none` თიშავს დროს.
+- **გრძელი ფაილების დამუშავება:** მხარს უჭერს გრძელ აუდიო და ვიდეო ფაილებს.
+- **Google Drive მხარდაჭერა:** პირდაპირი ატვირთვა ან წაკითხვა Google Drive-დან; ZIP შეიძლება შეინახოს Drive-ში.
+- **მრავალი გამოსავალი:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest და ZIP.
 
 ## გამოყენება
 
-1. **1. Settings** bölməsində `INPUT_MODE` seçin və lazım olduqda digər parametrləri tənzimləyin.
-2. **Runtime → Run all** seçin.
-3. `INPUT_MODE = "upload"` olduqda **2. File selection / Google Drive mount** bölməsində faylları seçin.
-4. Emal bitdikdən sonra çıxış ZIP avtomatik endirilir.
+1. აირჩიეთ `INPUT_MODE` განყოფილებაში **1. Settings** და საჭიროებისამებრ დააკორექტირეთ სხვა პარამეტრები.
+2. აირჩიეთ **Runtime → Run all**.
+3. როცა `INPUT_MODE = "upload"`, აირჩიეთ ფაილები განყოფილებაში **2. File selection / Google Drive mount**.
+4. დასრულების შემდეგ ZIP ავტომატურად ჩამოიტვირთება.
 
-## დროის ნიშნების რეჟიმები
+## გამოტანის სტილი, ფოკუსის რეჟიმი და მომხმარებლის ლექსიკონი
 
-- `none`: vaxt məlumatı yoxdur.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ნაგულისხმევი) იძლევა სუფთა ტექსტს პარაზიტი სიტყვების გარეშე; `verbatim` სიტყვასიტყვით ტრანსკრიბირებს.
+- `USE_FAST_ENGINE`: `True`-ზე რთავს `haas_asr.fast.accelerate(model)`-ს (ნაგულისხმევად `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: დატოვეთ ცარიელი მე-2 ნაწილში 0.5–60 წმ კლიპის ასატვირთად, ან მიუთითეთ გზა MyDrive-ში (ან აბსოლუტური გზა).
+- `CUSTOM_VOCABULARY`: შეიყვანეთ `Term=reading1,reading2; Term2=reading` (წაკითხვები ჩვეულებრივ კანაშია; `=reading` არჩევითია).
+
+## დროის ნიშნულების რეჟიმები
+
+- `none`: დროის ინფორმაციის გარეშე.
+- `subtitle`: SRT მონაკვეთების მიახლოებითი დაწყება/დასრულების დროებით (არა სიტყვის დონეზე).
 
 ## დეკოდერი
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 იყენებს მხოლოდ TDT-ს; CTC მიუწვდომელია.
 
 ## გრძელი ფაილები
 
-`CHUNK_SECONDS` uzun fayllar üçün daxili hissənin müddətini idarə edir. Böyük dəyərlər sərhədləri azaldır və daha çox kontekst saxlayır, lakin hər inferensiyanı ağırlaşdırır və GPU yaddaş istifadəsini artıra bilər. Kiçik dəyərlər hər inferensiyanı yüngülləşdirir, lakin daha çox sərhəd yaradır və bu nöqtələr ətrafında tanımaya təsir edə bilər. Əksər hallarda standart dəyər tövsiyə olunur.
+`CHUNK_SECONDS` აკონტროლებს შიდა მონაკვეთების ხანგრძლივობას გრძელი ფაილებისთვის. უმეტეს შემთხვევაში რეკომენდებულია ნაგულისხმევი მნიშვნელობა.
 
 ## ლოკალიზებული ინტერფეისი
 
-ASR modelinin özü **yalnız yapon dili üçündür**. README və Colab interfeysinin lokallaşdırılması bütün **183 aktiv ISO 639 Set 1 dilini** əhatə edir (köhnəlmiş `sh` istisnadır).
+თავად ASR მოდელი **მხოლოდ იაპონური ენისთვისაა**. README-ისა და Colab ინტერფეისის ლოკალიზაცია მოიცავს **ISO 639 Set 1-ის ყველა 183 აქტიურ ენას** (`sh`-ის გარდა).
 
-İngilis dili (`en`) kanonik tərcümə mənbəyidir. Yapon dili (`ja`) yoxlanılmış tərcümədir və standart `README.md` təqdimatı kimi repository kökünə kopyalanır. Kökdəki yapon README-si **tərcümə mənbəyi kimi istifadə edilmir**. Qalan 181 locale ingilis dilindən maşın tərcüməsi olunur.
+ინგლისური (`en`) კანონიკური სათარგმნი წყაროა. იაპონური (`ja`) გადამოწმებული თარგმანია და კოპირდება მთავარ `README.md`-ში. დანარჩენი 181 ენა ნათარგმნია ინგლისურიდან.
 
 ## შენიშვნები
 
-- GPU mövcud deyilsə, notebook transkripsiyadan əvvəl dayanır.
-- Emal müddəti giriş uzunluğundan, parametrlərdən və Colab tərəfindən ayrılan GPU-dan asılıdır. İlk işə salınmada NeMo və təxminən 1.23 GB model də endirilir.
-- Uzun audio daxili hissələrdə emal olunur, buna görə hissə sərhədləri yaxınlığında tanıma təsirlənə bilər.
+- GPU-ის არარსებობისას ბლოკნოტი ჩერდება.
+- პირველ გაშვებაზე იტვირთება NeMo და მოდელი (~1.29 GB).
+- გრძელი აუდიო მუშავდება შიდა მონაკვეთებად, რაც შეიძლება აისახოს საზღვრებზე.
 
 ## კანონიკური წყარო და გენერაცია
 
-Kanonik tərcümə olunan mənbələr:
+სათარგმნი კანონიკური წყაროები:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` sinxronlaşdırılmış kanonik snapshot-dır. Yapon dili `locales/ja.json` daxilində yoxlanılmış tərcümə kimi saxlanılır və onun README snapshot-u `README.md` kimi kökə kopyalanır.
+`locales/en.json` სინქრონიზებული კანონიკური ასლია. იაპონური ინახება `locales/ja.json`-ში.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Tərcümə baxımı adi CI-dən ayrıdır. Adi istifadəçilər və CI üçün tərcümə etimadnamələri tələb olunmur.
+თარგმანების მოვლა გამოყოფილია ჩვეულებრივი CI-სგან.
 
 ## ლიცენზია
 
-Notebook skeleti və build/check skriptləri MIT lisenziyalıdır. Third Intelligence modeli burada yenidən paylanmır və **Apache-2.0** ilə tənzimlənir. Üçüncü tərəf asılılıqları öz lisenziyalarını saxlayır.
+ეს რეპოზიტორიუმი ვრცელდება MIT ლიცენზიით. Third Intelligence-ის მოდელი აქ არ ვრცელდება ხელახლა და ექვემდებარება **Apache-2.0**-ს. მესამე მხარის დამოკიდებულებები ინარჩუნებენ საკუთარ ლიცენზიებს.

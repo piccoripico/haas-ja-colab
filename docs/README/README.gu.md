@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab નોટબુક, Third Intelligence **Haas-ja-v1.0** વડે જાપાની ઑડિયો અને વિડિયોનું ટ્રાન્સક્રિપ્શન કરવા માટે.
+Third Intelligence ના **Haas-ja-v1.5** દ્વારા જાપાનીઝ ઓડિયો અને વિડિયો ટ્રાન્સક્રાઇબ કરવા માટે Google Colab નોટબુક.
 
-[![Colab માં ખોલો](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_gu.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_gu.ipynb)
 
 ## વિશેષતાઓ
 
 - **મફત:** Google Colab ના મફત GPU રનટાઇમ પર ચાલે છે.
-- **જાપાની ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) નો ઉપયોગ કરે છે, જે જાપાની વાણી ઓળખ માટે અંદાજે 0.6B પેરામીટર ધરાવતું મોડેલ છે.
-- **ઝડપી:** ટ્રાન્સક્રિપ્શન ઝડપથી પ્રક્રિયા કરી શકાય છે.
-- **વિરામચિહ્નો:** મોડેલ અંદાજિત જાપાની વિરામચિહ્નો આઉટપુટ કરે છે.
-- **ટાઇમસ્ટેમ્પ અને સબટાઇટલ:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **લાંબી ફાઇલ પ્રક્રિયા:** લાંબી ઑડિયો અને વિડિયો ફાઇલો પણ પ્રક્રિયા કરી શકાય છે.
-- **Google Drive સપોર્ટ:** ફાઇલો સીધી અપલોડ કરો અથવા Google Drive માંથી વાંચો; આઉટપુટ ZIP ને ઇચ્છા મુજબ Drive પર સાચવી શકાય છે.
-- **ઘણા આઉટપુટ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest અને ZIP.
+- **જાપાનીઝ ASR:** સુધારેલ ઘોંઘાટ પ્રતિકાર અને વિરામચિહ્નો સાથે [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B પેરામીટર) વાપરે છે.
+- **આઉટપુટ શૈલીઓ:** `intended` (ડિફૉલ્ટ) અને `verbatim` વચ્ચે બદલો.
+- **ફોકસ મોડ:** અવાજો ભેગા થાય ત્યારે એક વક્તા પર ધ્યાન કેન્દ્રિત કરવા 0.5–60 સેકન્ડની રેફરન્સ ક્લિપ આપો.
+- **કસ્ટમ શબ્દભંડોળ:** નામો અને ટેકનિકલ શબ્દોની ઓળખ સુધારો.
+- **વૈકલ્પિક ઝડપી એન્જિન:** `USE_FAST_ENGINE` ડિફૉલ્ટ રીતે `False` છે; લાંબી કે બેચ ફાઇલો માટે ચાલુ કરો (Colab T4 પર પ્રથમ કમ્પાઇલેશન ~2 મિનિટ).
+- **ટાઇમસ્ટેમ્પ અને સબટાઇટલ:** `subtitle` અંદાજિત ભાગોની મર્યાદા સાથે SRT બનાવે છે; `none` સમય બંધ કરે છે.
+- **લાંબી ફાઇલો:** લાંબી ઓડિયો અને વિડિયો ફાઇલો પણ પ્રોસેસ થઈ શકે છે.
+- **Google Drive સપોર્ટ:** સીધી અપલોડ કરો અથવા Google Drive માંથી વાંચો; આઉટપુટ ZIP Drive માં સાચવી શકાય છે.
+- **અનેક આઉટપુટ:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest અને ZIP.
 
-## ઉપયોગ
+## ઉપયોગની રીત
 
-1. **1. Settings** માં `INPUT_MODE` પસંદ કરો અને જરૂર હોય તો અન્ય સેટિંગ્સ સમાયોજિત કરો.
+1. **1. Settings** માં `INPUT_MODE` પસંદ કરો અને જરૂર મુજબ અન્ય સેટિંગ્સ ગોઠવો.
 2. **Runtime → Run all** પસંદ કરો.
 3. `INPUT_MODE = "upload"` સાથે **2. File selection / Google Drive mount** માં ફાઇલો પસંદ કરો.
 4. પ્રક્રિયા પૂર્ણ થયા પછી આઉટપુટ ZIP આપમેળે ડાઉનલોડ થાય છે.
 
-## ટાઇમસ્ટેમ્પ મોડ
+## આઉટપુટ શૈલી, ફોકસ મોડ અને કસ્ટમ શબ્દભંડોળ
 
-- `none`: સમય સંબંધિત કોઈ માહિતી નહીં.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (ડિફૉલ્ટ) સ્વચ્છ અને વાંચી શકાય તેવું લખાણ આપે છે; `verbatim` જેમ બોલાયું તેમ લખે છે.
+- `USE_FAST_ENGINE`: `True` હોય ત્યારે `haas_asr.fast.accelerate(model)` સક્રિય કરે છે (ડિફૉલ્ટ `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: વિભાગ 2 માં 0.5–60 સેકન્ડની ક્લિપ અપલોડ કરવા ખાલી રાખો અથવા MyDrive નો પાથ (અથવા પૂર્ણ પાથ) આપો.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` લખો (ઉચ્ચારણ સામાન્ય રીતે કાનામાં; `=reading` વૈકલ્પિક છે).
 
-## ડિકોડર
+## ટાઇમસ્ટેમ્પ મોડ્સ
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+- `none`: સમયની કોઈ માહિતી નહીં.
+- `subtitle`: ભાગોના અંદાજિત શરૂઆત/અંત સમય સાથે SRT (શબ્દ-સ્તરનું સંરેખણ નથી).
+
+## ડીકોડર
+
+Haas-ja-v1.5 માત્ર TDT વાપરે છે; CTC ઉપલબ્ધ નથી.
 
 ## લાંબી ફાઇલો
 
-`CHUNK_SECONDS` લાંબી ફાઇલો માટે ઉપયોગમાં લેવાતા આંતરિક chunk ની અવધિ નિયંત્રિત કરે છે. મોટા મૂલ્યો સીમાઓ ઘટાડે છે અને વધુ context જાળવે છે, પરંતુ દરેક inference ભારે બને છે અને GPU memory નો વધુ ઉપયોગ કરી શકે છે. નાના મૂલ્યો દરેક inference ને હળવો બનાવે છે, પરંતુ વધુ સીમાઓ બનાવે છે, જે તે બિંદુઓની આસપાસ ઓળખ પર અસર કરી શકે છે. મોટા ભાગના કિસ્સામાં ડિફૉલ્ટ મૂલ્યની ભલામણ થાય છે.
+`CHUNK_SECONDS` લાંબી ફાઇલો માટે આંતરિક ભાગની અવધિ નિયંત્રિત કરે છે. મોટા ભાગના કિસ્સાઓમાં ડિફૉલ્ટ મૂલ્ય ભલામણ કરાય છે.
 
 ## સ્થાનિકીકૃત UI
 
-ASR મોડેલ પોતે **ફક્ત જાપાની માટે** છે. README અને Colab UI નું સ્થાનિકીકરણ **ISO 639 Set 1 ની તમામ 183 સક્રિય ભાષાઓ** આવરી લે છે (deprecated `sh` સિવાય).
+ASR મોડેલ પોતે **માત્ર જાપાનીઝ માટે** છે. README અને Colab UI નું સ્થાનિકીકરણ તમામ **183 સક્રિય ISO 639 Set 1 ભાષાઓ** (`sh` સિવાય) આવરી લે છે.
 
-અંગ્રેજી (`en`) canonical અનુવાદ સ્ત્રોત છે. જાપાની (`ja`) સમીક્ષિત અનુવાદ છે અને ડિફૉલ્ટ `README.md` પ્રસ્તુતિ તરીકે repository root પર નકલ થાય છે. root પરનો જાપાની README **અનુવાદ સ્ત્રોત તરીકે ઉપયોગમાં લેવાતો નથી**. બાકીના 181 locale અંગ્રેજીમાંથી machine translation થાય છે.
+અંગ્રેજી (`en`) મુખ્ય અનુવાદ સ્ત્રોત છે. જાપાનીઝ (`ja`) સમીક્ષિત અનુવાદ છે અને મુખ્ય `README.md` તરીકે કૉપિ થાય છે. બાકીની 181 ભાષાઓ અંગ્રેજીમાંથી અનુવાદિત છે.
 
-## નોંધો
+## નોંધ
 
-- GPU ઉપલબ્ધ ન હોય તો notebook ટ્રાન્સક્રિપ્શન પહેલાં બંધ થઈ જાય છે.
-- પ્રક્રિયા સમય input ની લંબાઈ, settings અને Colab દ્વારા ફાળવેલા GPU પર આધારિત છે. પ્રથમ run માં NeMo અને અંદાજે 1.23 GB નું મોડેલ પણ ડાઉનલોડ થાય છે.
-- લાંબો ઑડિયો આંતરિક chunks માં પ્રક્રિયા થાય છે, તેથી chunk સીમાઓની આસપાસ ઓળખ પર અસર થઈ શકે છે.
+- GPU ઉપલબ્ધ ન હોય તો નોટબુક અટકી જાય છે.
+- પ્રથમ વખત ચલાવતી વખતે NeMo અને મોડેલ (~1.29 GB) ડાઉનલોડ થાય છે.
+- લાંબો ઓડિયો આંતરિક ભાગોમાં પ્રોસેસ થાય છે, જે સીમાઓ પર ઓળખને અસર કરી શકે છે.
 
-## Canonical સ્ત્રોત અને generation
+## મુખ્ય સ્ત્રોત અને નિર્માણ
 
 Canonical અનુવાદયોગ્ય સ્ત્રોત:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot છે. જાપાની `locales/ja.json` માં reviewed translation તરીકે જાળવવામાં આવે છે, અને તેનો README snapshot root `README.md` પર નકલ થાય છે.
+`locales/en.json` સમન્વયિત મુખ્ય સ્નેપશોટ છે. જાપાનીઝ `locales/ja.json` માં જાળવવામાં આવે છે.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-અનુવાદ જાળવણી સામાન્ય CI થી અલગ છે. સામાન્ય users અને CI ને translation credentials ની જરૂર નથી.
+અનુવાદ જાળવણી સામાન્ય CI થી અલગ છે.
 
 ## લાઇસન્સ
 
-Notebook scaffolding અને build/check scripts MIT લાઇસન્સ હેઠળ છે. Third Intelligence મોડેલ અહીં ફરી વહેંચાતું નથી અને **Apache-2.0** હેઠળ સંચાલિત થાય છે. Third-party dependencies પોતાના લાઇસન્સ જાળવે છે.
+આ રિપોઝિટરી MIT લાઇસન્સ હેઠળ છે. Third Intelligence મોડેલ અહીં પુનઃવિતરિત કરવામાં આવતું નથી અને તે **Apache-2.0** ને આધીન છે. તૃતીય-પક્ષ નિર્ભરતાઓના પોતાના લાઇસન્સ લાગુ રહે છે.

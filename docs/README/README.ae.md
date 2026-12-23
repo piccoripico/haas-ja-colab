@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Google Colab notebook yaozdāna- Japon audio ud video transcribe-kərəna, Third Intelligence **Haas-ja-v1.0** frāyōzaṇt.
+Google Colab notebook Third Intelligence **Haas-ja-v1.5** vācō nipponica audio ca video nipišta-āi.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ae.ipynb)
 
-## Hu-šyaoθna
+## Višēša
 
-- **Aṣ̌a-xšaθra:** Google Colab free GPU runtime andar šyaoθna kərənaoiti.
-- **Japon ASR:** [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) frāyōzaṇt, Japon vaca-āšnāna model, 0.6B parameter-ō.
-- **Tūirya:** Transcription tūirya kərəna vīspəm.
-- **Punctuation:** Model Japon punctuation fraošaiti, anumāna-kərəta.
-- **Timestamp ud subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Darəga file šyaoθna:** Darəga audio ud video file-ča šyaoθna kərəna vīspəm.
-- **Google Drive upastāna:** File direct upload kərəna vā Google Drive haca paθa; output ZIP Drive andar nizaŋha pairi-rakšaiti.
-- **Pouru output:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
+- **Free:** Google Colab free GPU runtime-aēšva karōiti.
+- **Nipponica ASR:** [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5), 0.63B parameter model.
+- **Output styles:** `intended` (paoirya) ca `verbatim` antarə vīcinaōiti.
+- **Focus mode:** 0.5–60 s reference audio aēva mraōtar-āi.
+- **Custom vocabulary:** Nāman ca technical terms readings-ca.
+- **Optional fast inference engine:** `USE_FAST_ENGINE` paoirya `False`; Colab T4 paoirya compilation ~2 min.
+- **Timestamps ca subtitles:** `subtitle` chunk SRT; `none` zrūna-anā.
+- **Darəγa files:** Darəγa audio ca video files karōiti.
+- **Google Drive:** Direct upload vā Google Drive; ZIP Drive-aēšva dāta.
+- **Outputs:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ZIP.
 
-## Frāyōzana
+## Upayoga
 
-1. `INPUT_MODE` **1. Settings** andar vīcina, anya settings yadi xšnūta fraša kərəna.
-2. **Runtime → Run all** vīcina.
-3. `INPUT_MODE = "upload"` yadi asti, file **2. File selection / Google Drive mount** andar vīcina.
-4. Šyaoθna para, output ZIP xvaθra download kərənaoiti.
+1. **1. Settings** antarə `INPUT_MODE` vīcinaōiti.
+2. **Runtime → Run all** vīcinaōiti.
+3. `INPUT_MODE = "upload"` haca **2. File selection / Google Drive mount** files vīcinaōiti.
+4. Pasca kārya, ZIP download bavaiti.
 
-## Timestamp mode
+## Output style, focus mode, ca custom vocabulary
 
-- `none`: kāla-dāta nāsti.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (paoirya) vā `verbatim`.
+- `USE_FAST_ENGINE`: `True` haca `haas_asr.fast.accelerate(model)` (`False` paoirya).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: Section 2 upload (0.5–60 s) vā MyDrive path.
+- `CUSTOM_VOCABULARY`: `Term=reading1,reading2; Term2=reading` (`=reading` icchāya).
+
+## Timestamp modes
+
+- `none`: zrūna nōit asti.
+- `subtitle`: chunk SRT.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 TDT aēva; CTC nōit asti.
 
-## Darəga file
+## Darəγa files
 
-`CHUNK_SECONDS` darəga file-āi internal chunk kāla pairi-kərənaoiti. Mašya value boundary kamaiti ud context pouru pairi-rakšaiti, aŋhat inference gouru kərənaoiti ud GPU memory pouru yōzaṇt. Kasyā value inference laghu kərənaoiti aŋhat boundary pouru frajanaiti, yō recognition tatra pairi-bāδaiti. Aŋhu pouru, default huda asti.
+`CHUNK_SECONDS` chunk zrūna karōiti. Paoirya value vohū asti.
 
-## Paourui.dāna UI
+## Vīspā-hizva UI
 
-ASR model xva **Japon vaca-ēva** asti. README ud Colab UI localization **183 active ISO 639 Set 1 vaca** vīspā cover kərənaoiti (`sh` apākərəta).
+ASR model **Nipponica aēva** asti. README ca Colab UI **183 active ISO 639 Set 1** hizvā (`sh` apabarata).
 
-English (`en`) canonical translation source asti. Japon (`ja`) reviewed translation asti ud repository root andar default `README.md` daršana-āi copy kərənaoiti. Root Japon README **translation source nōit frāyōzaṇt**. Anya 181 locale English haca machine-translate kərənaoiti.
+English (`en`) canonical source asti. Japanese (`ja`) reviewed translation `README.md`-aēšva asti. Anya 181 locales English-haca translated.
 
-## Niyāyəm
+## Sūcanā
 
-- GPU nāsti yadi, notebook transcription paouru para staṇt.
-- Processing kāla input darəga, settings, ud Colab-dāta GPU pairi-bāδaiti. Fratəma run NeMo ud 1.23 GB model download kərənaoiti.
-- Darəga audio internal chunk andar šyaoθna kərənaoiti, yō recognition chunk boundary narə pairi-bāδaiti.
+- GPU nōit asti, notebook stāiti.
+- Paoirya run NeMo ca 1.29 GB model download karōiti.
+- Darəγa audio chunk-bāga karōiti.
 
-## Canonical source ud generation
+## Canonical source ca generation
 
-Canonical translate-ya source:
+Mūla-parivartana-srotāṃsi:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` synchronized canonical snapshot asti. Japon `locales/ja.json` andar reviewed translation pairi-rakšaiti, ud README snapshot root `README.md` andar copy kərənaoiti.
+`locales/en.json` canonical snapshot; `locales/ja.json` reviewed Japanese translation.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance ordinary CI haca fraša asti. Ordinary users ud CI translation credentials nōit xšaēta.
+Translation maintenance CI-haca vīcina.
 
 ## License
 
-Notebook scaffolding ud build/check scripts MIT license asti. Third Intelligence model ita nōit redistributem, **Apache-2.0** gubarə. Third-party dependencies xva license pairi-rakšaiti.
+Imat repository MIT License adha asti. Third Intelligence model idha na-parā-dāta, **Apache-2.0** adha asti. Anya-dependencia svayam license dārayanti.

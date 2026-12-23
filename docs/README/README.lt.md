@@ -1,62 +1,71 @@
 # Haas Japanese Colab
 
-Google Colab užrašinė japoniškam garsui ir vaizdui transkribuoti ar Third Intelligence **Haas-ja-v1.0**.
+Google Colab užrašinė japonų kalbos garso ir vaizdo failams transkribuoti naudojant Third Intelligence **Haas-ja-v1.5**.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_lt.ipynb)
 
 ## Funkcijos
 
-- **Nemokama:** Veikia Google Colab bezmaksas GPU izpildvidē.
-- **Japonų ASR:** Izmanto [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), aptuveni 0.6B parametru modeli japāņu runas atpazīšanai.
-- **Greita:** Transkripciju var apstrādāt ātri.
-- **Skyryba:** Modelis izvada prognozētas japāņu pieturzīmes.
-- **Laiko žymos ir subtitrai:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Ilgų failų apdorojimas:** Var apstrādāt arī garus audio un video failus.
-- **Google Drive palaikymas:** Augšupielādējiet failus tieši vai lasiet tos no Google Drive; izvades ZIP pēc izvēles var saglabāt Drive.
-- **Keli išvesties formatai:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifests un ZIP.
+- **Nemokama:** Veikia nemokamoje Google Colab GPU aplinkoje.
+- **Japonų ASR:** Naudoja [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parametrų) su geresniu atsparumu triukšmui ir skyryba.
+- **Išvesties stiliai:** Perjunkite tarp `intended` (numatytasis) ir `verbatim`.
+- **Fokusavimo režimas:** Pateikite 0.5–60 s vieno kalbėtojo garso pavyzdį, kad persidengiant balsams būtų sutelkta į jį.
+- **Pasirinktinis žodynas:** Sustiprinkite vardų ir techninių terminų atpažinimą nurodydami skaitymus.
+- **Pasirinktinis greitasis variklis:** `USE_FAST_ENGINE` numatytai yra `False`; įjunkite ilgiems ar paketiniams darbams (~2 min. pirmojo kompiliavimo Colab T4).
+- **Laiko žymos ir subtitrai:** `subtitle` generuoja SRT su apytikslėmis atkarpų ribomis; `none` išjungia laiką.
+- **Ilgų failų apdorojimas:** Palaiko ir ilgus garso bei vaizdo failus.
+- **Google Drive palaikymas:** Įkelkite tiesiogiai arba skaitykite iš Google Drive; ZIP galima išsaugoti Drive.
+- **Kelios išvestys:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest ir ZIP.
 
 ## Naudojimas
 
-1. Izvēlieties `INPUT_MODE` sadaļā **1. Settings** un vajadzības gadījumā pielāgojiet citus iestatījumus.
-2. Izvēlieties **Runtime → Run all**.
-3. Ja `INPUT_MODE = "upload"`, izvēlieties failus sadaļā **2. File selection / Google Drive mount**.
-4. Izvades ZIP tiek automātiski lejupielādēts pēc apstrādes pabeigšanas.
+1. Pasirinkite `INPUT_MODE` skyriuje **1. Settings** ir prireikus pakoreguokite kitus nustatymus.
+2. Pasirinkite **Runtime → Run all**.
+3. Su `INPUT_MODE = "upload"` pasirinkite failus skyriuje **2. File selection / Google Drive mount**.
+4. Išvesties ZIP atsisiunčiamas automatiškai pasibaigus apdorojimui.
+
+## Išvesties stilius, fokusavimo režimas ir pasirinktinis žodynas
+
+- `OUTPUT_STYLE`: `intended` (numatytasis) sukuria švarų tekstą be užpildymo žodžių; `verbatim` transkribuoja pažodžiui.
+- `USE_FAST_ENGINE`: įjungia `haas_asr.fast.accelerate(model)`, kai `True` (`False` numatytai).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: palikite tuščią, kad 2 skyriuje įkeltumėte 0.5–60 s klipą, arba nurodykite kelią MyDrive (arba absoliutų kelią).
+- `CUSTOM_VOCABULARY`: įveskite `Term=reading1,reading2; Term2=reading` (skaitymai paprastai kana; `=reading` neprivaloma).
 
 ## Laiko žymų režimai
 
-- `none`: nav laika informācijas.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `none`: jokios laiko informacijos.
+- `subtitle`: SRT su apytiksliais garso atkarpų pradžios/pabaigos laikais (ne žodžių lygio lygiavimas).
 
 ## Dekoderis
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 naudoja tik TDT; CTC nepasiekiamas.
 
 ## Ilgi failai
 
-`CHUNK_SECONDS` nosaka iekšējā fragmenta ilgumu gariem failiem. Lielākas vērtības samazina robežu skaitu un saglabā vairāk konteksta, bet padara katru inferenci smagāku un var palielināt GPU atmiņas izmantošanu. Mazākas vērtības padara inferenci vieglāku, taču rada vairāk robežu, kas var ietekmēt atpazīšanu šo punktu tuvumā. Vairumā gadījumu ieteicama noklusējuma vērtība.
+`CHUNK_SECONDS` kontroliuoja vidinių atkarpų trukmę ilgiems failams. Daugeliu atvejų rekomenduojama numatytoji reikšmė.
 
 ## Lokalizuota sąsaja
 
-Pats ASR modelis ir **tikai japāņu valodai**. README un Colab interfeisa lokalizācija aptver visas **183 aktīvās ISO 639 Set 1 valodas** (novecojušais `sh` ir izslēgts).
+Pats ASR modelis skirtas **tik japonų kalbai**. README ir Colab sąsajos lokalizacija apima visas **183 aktyvias ISO 639 Set 1 kalbas** (išskyrus pasenusią `sh`).
 
-Angļu valoda (`en`) ir kanoniskais tulkošanas avots. Japāņu valoda (`ja`) ir pārskatīts tulkojums, kas tiek kopēts repozitorija saknē kā noklusējuma `README.md` attēlojums. Saknes japāņu README **netiek** izmantots kā tulkošanas avots. Pārējās 181 locales tiek mašīntulkotas no angļu valodas.
+Anglų (`en`) yra kanoninis vertimo šaltinis. Japonų (`ja`) yra peržiūrėtas vertimas, kopijuojamas į pagrindinį `README.md`. Kitos 181 kalbos išverstos iš anglų kalbos.
 
 ## Pastabos
 
-- Piezīmju grāmata apstājas pirms transkripcijas, ja GPU nav pieejams.
-- Apstrādes laiks ir atkarīgs no ievades garuma, iestatījumiem un Colab piešķirtā GPU. Pirmajā palaišanas reizē tiek lejupielādēts arī NeMo un aptuveni 1.23 GB modelis.
-- Garš audio tiek apstrādāts iekšējos fragmentos, tāpēc atpazīšana var pasliktināties fragmentu robežu tuvumā.
+- Užrašinė sustoja, jei nėra GPU.
+- Pirmasis paleidimas atsisiunčia NeMo ir modelį (~1.29 GB).
+- Ilgas garsas apdorojamas vidinėmis atkarpomis, o tai gali paveikti atpažinimą ties ribomis.
 
 ## Kanoninis šaltinis ir generavimas
 
-Kanoniskie tulkojamie avoti:
+Kanoniniai verčiami šaltiniai:
 
 ```text
 source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` ir sinhronizētais kanoniskais snapshot. Japāņu valoda tiek uzturēta kā pārskatīts tulkojums failā `locales/ja.json`, un tās README snapshot tiek kopēts uz sakni kā `README.md`.
+`locales/en.json` yra sinchronizuotas kanoninis vaizdas. Japonų kalba palaikoma `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Tulkojumu uzturēšana ir atdalīta no parastās CI. Parastajiem lietotājiem un CI nav vajadzīgi tulkošanas akreditācijas dati.
+Vertimų priežiūra atskirta nuo įprasto CI.
 
 ## Licencija
 
-Piezīmju grāmatas struktūra un build/pārbaudes skripti ir licencēti ar MIT licenci. Third Intelligence modelis šeit netiek tālāk izplatīts, un uz to attiecas **Apache-2.0**. Trešo pušu atkarības saglabā savas licences.
+Ši saugykla licencijuota pagal MIT licenciją. Third Intelligence modelis čia neplatinamas iš naujo ir jam taikoma **Apache-2.0**. Trečiųjų šalių priklausomybėms galioja jų pačių licencijos.

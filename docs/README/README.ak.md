@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Google Colab notebook a wɔde Third Intelligence **Haas-ja-v1.0** di dwuma de kyerɛw Japan kasa audio ne video ase.
+Google Colab nwoma a wɔde Third Intelligence **Haas-ja-v1.5** kyerɛw Japan kasa nne ne video.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_ak.ipynb)
 
-## Nneɛma a ɛwom
+## Nneɛma titiriw
 
-- **Kwa:** Ɛyɛ adwuma wɔ Google Colab free GPU runtime so.
-- **Japan ASR:** Ɛde [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0) di dwuma, model a ɛwɔ bɛyɛ 0.6B parameter a wɔayɛ ama Japan kasa ahyɛnsode.
-- **Ntɛm:** Wobetumi ayɛ transcription no ntɛm.
-- **Punctuation:** Model no de Japan punctuation a wɔabu ho akontaa ba.
-- **Timestamp ne subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **File tenten ho adwuma:** Wobetumi ayɛ audio ne video file tenten nso.
-- **Google Drive mmoa:** Upload file tẽẽ anaa kenkan fi Google Drive; wubetumi de output ZIP akɔsie Drive mu.
-- **Output ahorow pii:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ne ZIP.
+- **Kwa:** Ɛyɛ adwuma wɔ Google Colab GPU runtime a ɛyɛ kwa so.
+- **Japan kasa ASR:** Ɛde [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5), model a ɛwɔ bɛyɛ 0.63B parameters di dwuma.
+- **Akyerɛw kwan:** Sesa wɔ `intended` (mfiase) ne `verbatim` ntam.
+- **Focus mode:** Fa 0.5–60 s ɔkasafo nne tiawa ka ho na twe adwene si saa ɔkasafo no so.
+- **Wo ankasa nsɛmfua:** Hyɛ din ne adwuma mu nsɛmfua den.
+- **Inference engine a ɛyɛ ntɛm (wopɛ a):** `USE_FAST_ENGINE` yɛ `False` mfiase; bue ma adwuma tenten anaa pii (Colab T4 so compilation a edi kan di bɛyɛ simma 2).
+- **Bere ne subtitles:** `subtitle` yɛ SRT de chunk ahye bere; `none` yi bere fi mu.
+- **Fael tenten:** Ɛtumi di nne ne video fael tenten ho dwuma.
+- **Google Drive mmoa:** Fa fael kɔ soro tẽẽ anaa kenkan fi Google Drive; wubetumi de ZIP asie Drive so.
+- **Akyerɛw ahorow:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, ne ZIP.
 
 ## Sɛnea wɔde di dwuma
 
-1. Paw `INPUT_MODE` wɔ **1. Settings** mu na sesa settings foforo sɛ ɛho hia.
+1. Paw `INPUT_MODE` wɔ **1. Settings** mu.
 2. Paw **Runtime → Run all**.
-3. Sɛ `INPUT_MODE = "upload"` a, paw file wɔ **2. File selection / Google Drive mount** mu.
-4. Sɛ processing no wie a, output ZIP no bɛdownload ne ho ara.
+3. Sɛ `INPUT_MODE = "upload"` a, paw fael wɔ **2. File selection / Google Drive mount**.
+4. Adwuma wie a, ZIP fael bɛba wo afiri so ankasa.
 
-## Timestamp mode
+## Akyerɛw kwan, focus mode, ne wo ankasa nsɛmfua
 
-- `none`: bere ho nsɛm biara nni hɔ.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (mfiase) ma akyerɛw a ɛho tew; `verbatim` kyerɛw sɛnea wɔkae.
+- `USE_FAST_ENGINE`: sɛ `True` a ɛbue `haas_asr.fast.accelerate(model)` (mfiase `False`).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: gyaw no kwa na fa 0.5–60 s nne kɔ soro wɔ ɔfã 2, anaa kyerɛ MyDrive kwan.
+- `CUSTOM_VOCABULARY`: kyerɛw `Term=reading1,reading2; Term2=reading` (`=reading` nyɛ nhyɛ).
+
+## Bere nhyehyɛe
+
+- `none`: bere ho nsɛm biara nni mu.
+- `subtitle`: SRT a ɛde chunk mfiase/awie bere di dwuma.
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 de TDT nkutoo di dwuma; CTC nni hɔ.
 
-## File tenten
+## Fael tenten
 
-`CHUNK_SECONDS` hwɛ internal chunk bere a wɔde yɛ file tenten. Value kɛse ma boundary no so tew na ɛkora context pii so, nanso ɛma inference biara yɛ den na ebetumi de GPU memory pii adi dwuma. Value ketewa ma inference yɛ hare nanso ɛyɛ boundary pii, a ebetumi aka recognition wɔ saa mmeae no. Mpɛn pii no, default no yɛ nea wɔkamfo kyerɛ.
+`CHUNK_SECONDS` kyerɛ bere a wɔkyekyɛ fael tenten mu. Wɔtaa kamfo mfiase bo no.
 
-## UI a wɔayɛ no kasa mu
+## Kasa ahorow UI
 
-ASR model no ankasa yɛ **Japan kasa nko ara**. README ne Colab UI localization no kata **ISO 639 Set 1 kasa 183 a ɛreyɛ adwuma nyinaa** so (`sh` a wɔagyae no nka ho).
+ASR model no ankasa yɛ **Japan kasa nkutoo**. README ne Colab UI kasa ahorow kata **183 active ISO 639 Set 1** kasa nyinaa so (`sh` nka ho).
 
-Borɔfo (`en`) ne canonical translation source. Japan kasa (`ja`) yɛ reviewed translation, na wɔcopy kɔ repository root sɛ default `README.md` presentation. Root Japan README no **wɔmfa nyɛ translation source**. Locale 181 a aka no yɛ machine-translate fi Borɔfo mu.
+Borɔfo (`en`) ne nkyerɛase fibea titiriw. Japan kasa (`ja`) yɛ nkyerɛase a wɔahwɛ mu na wɔde ayɛ `README.md`. Kasa 181 a aka no fi Borɔfo mu.
 
-## Nhyɛso
+## Nsɛm a ɛho hia
 
-- Sɛ GPU nni hɔ a, notebook no gyina ansa na transcription afi ase.
-- Processing bere gyina input tenten, settings, ne GPU a Colab de ama no so. Run a edi kan no nso download NeMo ne model a ne kɛse bɛyɛ 1.23 GB.
-- Wɔyɛ audio tenten wɔ internal chunk mu, enti recognition betumi anya nsunsuanso wɔ chunk boundary ho.
+- Sɛ GPU nni hɔ a nwoma no gyina.
+- Mfiase dwumadi twe NeMo ne bɛyɛ 1.29 GB model.
+- Wɔkyekyɛ nne tenten mu nketenkete wɔ mu.
 
-## Canonical source ne generation
+## Fibea titiriw ne yɛ
 
 Canonical source a wobetumi akyerɛ ase:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-`locales/en.json` yɛ synchronized canonical snapshot. Wɔhwɛ Japan kasa so sɛ reviewed translation wɔ `locales/ja.json` mu, na wɔcopy ne README snapshot kɔ root `README.md`.
+`locales/en.json` yɛ Borɔfo fibea; `locales/ja.json` yɛ Japan kasa nkyerɛase a wɔahwɛ mu.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-Translation maintenance yɛ soronko fi ordinary CI ho. Ordinary users ne CI nhia translation credentials.
+Nkyerɛase hwɛ ne CI yɛ soronko.
 
 ## Tumi krataa
 
-Notebook scaffolding ne build/check scripts wɔ MIT license ase. Wɔmfa Third Intelligence model no nkyekyɛ bio wɔ ha, na ɛwɔ **Apache-2.0** ase. Third-party dependencies kora wɔn ankasa license so.
+Saa repository yi wɔ MIT License ase. Third Intelligence model no, wɔnkyekyɛ no bio wɔ ha na ɛwɔ **Apache-2.0** ase. Mfiridwuma afoforo a ɛka ho no kura wɔn ankasa tumi krataa.

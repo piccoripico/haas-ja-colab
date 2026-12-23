@@ -1,53 +1,62 @@
 # Haas Japanese Colab
 
-Ko ha Google Colab notebook ke liliu ʻa e Japanese audio mo e video ki he text ʻaki ʻa e Third Intelligence **Haas-ja-v1.0**.
+Tohi Google Colab ke hiki ʻa e leʻo mo e vitiō faka-Siapaní ʻaki ʻa e **Haas-ja-v1.5** mei he Third Intelligence.
 
-[![Fakaava ʻi Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_to.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/piccoripico/haas-ja-colab/blob/main/notebooks/Haas_Japanese_Colab_to.ipynb)
 
-## Ngaahi meʻa ʻoku malava
+## Ngaahi Meʻa Mahuʻinga
 
-- **Taʻetotongi:** ʻOku lele ʻi he GPU runtime taʻetotongi ʻa Google Colab.
-- **Japanese ASR:** ʻOku ngāue ʻaki ʻa e [`third-intelligence/Haas-ja-v1.0`](https://huggingface.co/third-intelligence/Haas-ja-v1.0), ko ha model ʻoku meimei 0.6B-parameter ki he Japanese speech recognition.
-- **Vave:** ʻE lava ke process vave ʻa e transcription.
-- **Punctuation:** ʻOku output ʻe he Model ʻa e Japanese punctuation ʻoku fakafuofuaʻi.
-- **Timestamp mo subtitle:** `subtitle` generates SRT with approximate chunk-boundary timestamps; `none` disables timing. Native word/character timestamps are unavailable.
-- **Long-file processing:** ʻE lava foki ke process ʻa e audio mo e video file lōloa.
-- **Google Drive support:** Upload fakahangatonu ʻa e file pe lau mei Google Drive; ʻe lava ke save ʻa e output ZIP ki Drive kapau ʻe fili.
-- **Output kehekehe:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest, mo ZIP.
+- **Taʻetotongi:** ʻOku lele ʻi he GPU runtime taʻetotongi ʻa e Google Colab.
+- **ASR faka-Siapani:** ʻOku ngāueʻaki ʻa e [`third-intelligence/Haas-ja-v1.5`](https://huggingface.co/third-intelligence/Haas-ja-v1.5) (~0.63B parameters) kuo fakaleleiʻi ʻene matuʻuaki ʻa e longoaʻá mo e fakaʻilonga tohí.
+- **Ngaahi sīpinga tohí:** Fili ʻi he vahaʻa ʻo e `intended` (tuʻumaʻu) mo e `verbatim`.
+- **Focus mode:** Fakahū ha leʻo sīpinga (0.5–60 s) ʻo ha tokotaha lea ʻe taha ke tokanga pē kiate ia ʻi he taimi ʻoku fio ai ʻa e leʻó.
+- **Lisi lea makehe:** Fakamālohia ʻa e ngaahi hingoá mo e ngaahi lea fakatekinikalé ʻaki ʻa e founga laú.
+- **Mīsini vave (fili pē):** `USE_FAST_ENGINE` ko e `False` ʻi he kamataʻangá; fakamoʻui ki he ngaahi faile lōloa pe lahi (~miniti ʻe 2 ʻuluaki compilation ʻi Colab T4).
+- **Fakaʻilonga taimi mo e subtitles:** ʻOku faʻu ʻe he `subtitle` ʻa e SRT; ʻoku tāmateʻi ʻe he `none` ʻa e taimí.
+- **Ngaahi faile lōloa:** ʻOku poupouʻi foki ʻa e ngaahi faile leʻo mo e vitiō lōloa.
+- **Poupou Google Drive:** Fakahū hangatonu pe lau mei he Google Drive; ʻe lava ke tauhi ʻa e ZIP ʻi Drive.
+- **Ngaahi ola kehekehe:** TXT, Markdown, JSON, CSV, XLSX, SRT, manifest mo e ZIP.
 
-## Founga ngāue
+## Founga Ngāueʻakí
 
-1. Fili ʻa e `INPUT_MODE` ʻi he **1. Settings** pea liliu ʻa e setting kehe kapau ʻoku fie maʻu.
+1. Fili ʻa e `INPUT_MODE` ʻi he **1. Settings** pea liliu ʻa e ngaahi fokotuʻutuʻu kehé.
 2. Fili ʻa e **Runtime → Run all**.
-3. Kapau `INPUT_MODE = "upload"`, fili ʻa e file ʻi he **2. File selection / Google Drive mount**.
-4. ʻI he ʻosi ʻa e processing, ʻe download fakangāue pē ʻa e output ZIP.
+3. ʻI he `INPUT_MODE = "upload"`, fili ʻa e ngaahi failé ʻi he **2. File selection / Google Drive mount**.
+4. ʻE hiki hifo pē ʻiate ia ʻa e ZIP ʻi he ʻosi ʻa e ngāué.
 
-## Timestamp modes
+## Sīpinga tohí, focus mode mo e lisi lea makehe
 
-- `none`: ʻoku ʻikai ha timing information.
-- `subtitle`: SRT with approximate audio-chunk start/end times (not word-level alignment).
+- `OUTPUT_STYLE`: `intended` (tuʻumaʻu) tohi maʻa; `verbatim` foʻi lea ki he foʻi lea.
+- `USE_FAST_ENGINE`: kapau ko e `True`, ʻoku fakamoʻui ʻa e `haas_asr.fast.accelerate(model)` (`False` ʻi he kamataʻangá).
+- `ENABLE_FOCUS_MODE` / `FOCUS_SPEAKER_PATH`: tuku ke maha ke fakahū 0.5–60 s ʻi he konga 2, pe tohi ha hala ʻi MyDrive.
+- `CUSTOM_VOCABULARY`: tohi `Term=reading1,reading2; Term2=reading` (ko e laú ʻoku faʻa ʻi he kana; `=reading` ko e fili pē).
+
+## Ngaahi founga taimi
+
+- `none`: ʻikai ha fakamatala taimi.
+- `subtitle`: SRT mo e taimi fakafuofua ʻo e ngaahi kongá (ʻikai ko e foʻi lea takitaha).
 
 ## Decoder
 
-Haas-ja-v1.0 uses TDT only; CTC is unavailable.
+Haas-ja-v1.5 ʻoku ngāueʻaki pē ʻa e TDT; ʻoku ʻikai ha CTC.
 
-## File lōloa
+## Ngaahi faile lōloa
 
-ʻOku puleʻi ʻe `CHUNK_SECONDS` ʻa e lōloa ʻo e internal chunk ʻoku ngāue ʻaki ki he file lōloa. ʻOku fakasiʻisiʻi ʻe he value lalahi ʻa e boundary pea tauhi ʻa e context lahi ange, ka ʻoku mamafa ange ʻa e inference takitaha pea ʻe lava ke lahi ange ʻa e GPU memory. ʻOku maʻamaʻa ange ʻa e inference ʻi he value siʻisiʻi, ka ʻoku faʻu boundary lahi ange, ʻa ia ʻe lava ke uesia ʻa e recognition ʻi he ngaahi feituʻu ko iá. ʻOku fokotuʻu ʻa e default ʻi he ngaahi tuʻunga lahi.
+`CHUNK_SECONDS` ʻoku puleʻi ai ʻa e lōloa ʻo e ngaahi konga ʻi lotó. ʻOku fokotuʻu atu ʻa e fika tuʻumaʻú ʻi he lahi taha ʻo e ngaahi taimí.
 
-## UI kuo fakaliliu
+## UI ʻi he ngaahi lea lahi
 
-Ko e ASR model pē ʻoku **Japanese-only**. ʻOku kāpui ʻe he README mo e Colab UI localization ʻa e **183 active ISO 639 Set 1 languages** kotoa (ʻikai kau ʻa e deprecated `sh`).
+Ko e mōtolo ASR ko e **lea faka-Siapani pē**. Ko hono liliu ʻo e README mo e Colab UI ʻoku aʻu ki he **ngaahi lea ʻe 183 kotoa ʻo e ISO 639 Set 1** (tukukehe ʻa e `sh`).
 
-Ko English (`en`) ʻa e canonical translation source. Ko Japanese (`ja`) ko ha reviewed translation pea ʻoku copy ki he repository root ko e default `README.md` presentation. Ko e root Japanese README ʻoku **ʻikai ngāue ʻaki** ko ha translation source. Ko e 181 locale kehe ʻoku machine-translated mei English.
+Lea faka-Pilitānia (`en`) ko e matavai tefito ia ʻo e liliú. Lea faka-Siapani (`ja`) ko e liliu kuo vakaiʻi pea ʻoku hoko ko e `README.md`. Ko e ngaahi lea kehe ʻe 181 naʻe liliu ia mei he lea faka-Pilitāniá.
 
-## Ngaahi fakatokanga
+## Fakatokanga
 
-- ʻOku tuʻu ʻa e notebook kimuʻa ʻi he transcription kapau ʻoku ʻikai ha GPU.
-- ʻOku fakafalala ʻa e processing time ki he lōloa ʻo e input, setting, mo e GPU ʻoku ʻoatu ʻe Colab. ʻI he run ʻuluaki ʻoku download foki ʻa e NeMo mo e model ʻoku meimei 1.23 GB.
-- ʻOku process ʻa e audio lōloa ʻi he internal chunks, ko ia ʻe lava ke uesia ʻa e recognition ʻi he chunk boundaries.
+- ʻE tuʻu ʻa e tohí kapau ʻoku ʻikai ha GPU.
+- ʻOku hiki hifo ʻi he ʻuluaki taimí ʻa e NeMo mo e mōtoló (~1.29 GB).
+- ʻOku ngāueʻaki ʻa e leʻo lōloá ʻi ha ngaahi konga ʻi loto.
 
-## Canonical source mo generation
+## Matavai tefito mo e faʻú
 
 Maʻuʻanga fakavae ʻe lava ke liliu lea:
 
@@ -56,7 +65,7 @@ source/README.en.md
 notebooks/Haas_Japanese_Colab_en.ipynb
 ```
 
-Ko `locales/en.json` ʻa e synchronized canonical snapshot. ʻOku tauhi ʻa e Japanese ko ha reviewed translation ʻi he `locales/ja.json`, pea ʻoku copy hono README snapshot ki he root `README.md`.
+`locales/en.json` ko e tatau tefito ia. ʻOku tauhi ʻa e lea faka-Siapaní ʻi he `locales/ja.json`.
 
 ```bash
 python scripts/sync_from_english.py
@@ -66,8 +75,8 @@ python scripts/build_readmes.py
 python scripts/check_repository.py
 ```
 
-ʻOku kehe ʻa e translation maintenance mei he ordinary CI. ʻOku ʻikai fie maʻu ʻe he ordinary users mo CI ha translation credentials.
+Ko hono tauhi ʻo e liliú ʻoku mavahe ia mei he CI angamahení.
 
-## License
+## Laiseni
 
-Ko e notebook scaffolding mo e build/check scripts ʻoku MIT licensed. ʻOku ʻikai redistributed heni ʻa e Third Intelligence model pea ʻoku puleʻi ʻe he **Apache-2.0**. ʻOku tauhi ʻe he third-party dependencies honau licenses.
+Ko e tukuʻanga failé ni ʻoku ʻi he malumalu ʻo e Laiseni MIT. ʻOku ʻikai toe tufaki atu heni ʻa e mōtolo Third Intelligence pea ʻoku ʻi he malumalu ia ʻo e **Apache-2.0**. ʻOku tauhi pē ʻe he ngaahi meʻa kehé ʻenau laiseni totonú.
